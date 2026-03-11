@@ -1,0 +1,20 @@
+{
+  "name": "info-screens",
+  "version": "1.0.0",
+  "description": "Race track monitoring project",
+  "repository": {
+    "type": "git",
+    "url": "https://gitea.kood.tech/marttikoivisto/info-screens.git"
+  },
+  "license": "ISC",
+  "author": "Martti Koivisto and Jenni Pihkanen",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
