@@ -1,0 +1,11 @@
+:root {
+  /* Fonts */
+  --font-primary: Nexa, Poppins, sans-serif;
+  --font-heading: 'Merriweather', Georgia, serif;
+}
+
+.view-link {
+    color: tomato;
+    text-decoration: none;
+    font-weight: bold;
+}
