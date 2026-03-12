@@ -1,0 +1,35 @@
+:root {
+  /* Fonts */
+  --font-primary: 'Mulish', sans-serif;
+  --font-heading: 'Merriweather', Georgia, serif;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading);
+}
+
+body {
+    font-family: var(--font-primary);
+}
+
+.mulish-body {
+  font-family: "Mulish", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.merriweather-title {
+  font-family: "Merriweather", serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+.view-link {
+    color: tomato;
+    text-decoration: none;
+    font-weight: bold;
+}
