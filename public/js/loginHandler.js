@@ -1,13 +1,13 @@
 
 
-const loginHandler = async () => {
+const loginHandler = async ( role ) => {
 
     const keyInput = document.getElementById('access-key').value;
 
-    const response = await fetch('/verify-key', {
+    const response = await fetch('/auth/verify-key', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: keyInput })
+        body: JSON.stringify({ role: role, key: keyInput })
     });
 
     const data = await response.json();

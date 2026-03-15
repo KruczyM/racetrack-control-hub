@@ -1,7 +1,10 @@
-const express = require("express");
-const path = require("path");
+import express from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const router = express.Router();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // go up from server/routes -> project root -> views
 const viewsPath = path.join(__dirname, "..", "..", "views");
@@ -38,4 +41,4 @@ router.get("/race-flags", (req, res) => {
   res.sendFile(path.join(viewsPath, "race-flags.html"));
 });
 
-module.exports = router;
+export default router;
