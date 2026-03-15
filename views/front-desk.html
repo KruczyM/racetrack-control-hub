@@ -6,7 +6,20 @@
 <body>
 
 <h1>Front Desk Screen</h1>
-<p>Link is working.</p>
+
+<div id="login-container">
+    <input type="password" id="access-key" placeholder="password">
+    <button id="login-btn" onclick="loginHandler()">Login</button>
+    <p id="error-message"></p>
+</div>
+
+<script src="/js/loginHandler.js"></script>
+
+<div id="display-view" style="display: none;">
+  <p>Link is working.</p>
+
+</div>
+
 
 </body>
 </html>
