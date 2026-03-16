@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Race Control</title>
+</head>
+<body data-role="race-control">
+
+<h1>Race Control</h1>
+
+<div id="login-container">
+    <input id="access-key" placeholder="password">
+    <button id="login-btn" onclick="loginHandler('race-control')">Login</button>
+    <p id="error-message"></p>
+</div>
+
+
+<div id="display-view" style="display: none;">
+  <p>Link is working.</p>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script src="/js/loginHandler.js"></script>
+</body>
+</html>

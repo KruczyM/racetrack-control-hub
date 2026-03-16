@@ -1,16 +1,56 @@
-const express = require("express");
-const pagesRouter = require("./routes/pages");
+// Check if environmetal variables exists
+import express from "express";
+import path from "node:path";
+import { loadEnvFile } from "node:process";
+import { fileURLToPath } from "node:url";
+import { existsSync } from "node:fs";
+import cookieParser from "cookie-parser";
+import { authorizeRoleMiddleware } from "./security/authMiddleware.js";
+import pagesRouter from "./routes/pages.js";
+import authRouter from "./routes/auth.js";
+
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const pathEnv = path.join(__dirname, "..", ".env");
+//resovle problem when env file not exists
+if (!existsSync(pathEnv)) {
+    console.error("Missing .env file");
+    console.error(`Expected file at: ${pathEnv}`);
+    process.exit(1);
+}
+loadEnvFile(pathEnv);
+
+// check if all required keys are set
+const requiredKeys = ['FRONT_DESK_KEY', 'RACE_CONTROL_KEY', 'TRACKER_KEY'];
+const missingKeys = requiredKeys.filter(key => !process.env[key]);
+
+if (missingKeys.length > 0) {
+    console.error("Missing environment variables:");
+    missingKeys.forEach(key => console.error(`   - ${key}`));
+    console.error("The server cannot start without these keys.");
+    process.exit(1);
+}
 
 const app = express();
 const PORT = 3030;
 
+// Middleware to parse JSON bodies from incoming requests
+app.use(express.json());
+
+// This parses the Cookie header and populates req.cookies
+app.use(cookieParser('L34rningSignedCookie'));
+
 // serve static files from /public
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "..", "public")));
 
 // page routes
 app.use("/", pagesRouter);
+app.use("/auth", authRouter);
+
 
 // start the server
 const server = app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`)
-})
+    console.log(`Server running at http://localhost:${PORT}`);
+
+});

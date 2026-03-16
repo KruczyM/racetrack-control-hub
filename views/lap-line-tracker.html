@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lap-line-tracker</title>
+</head>
+<body data-role="lap-line-tracker">
+
+<h1>Lap-line tracker</h1>
+
+<div id="login-container">
+    <input id="access-key" placeholder="password">
+    <button id="login-btn" onclick="loginHandler('lap-line-tracker')">Login</button>
+    <p id="error-message"></p>
+</div>
+
+<div id="display-view" style="display: none;">
+  <p>Link is working.</p>
+  <button onclick="logout()">Logout</button>
+</div>
+
+
+<script src="/js/loginHandler.js"></script>
+</body>
+</html>

@@ -3,10 +3,22 @@
 <head>
   <title>Front Desk Screen</title>
 </head>
-<body>
+<body data-role="front-desk">
 
 <h1>Front Desk Screen</h1>
-<p>Link is working.</p>
 
+<div id="login-container">
+    <input id="access-key" placeholder="password" />
+    <button id="login-btn" onclick="loginHandler('front-desk')">Login</button>
+    <p id="error-message"></p>
+</div>
+
+
+<div id="display-view" style="display: none;">
+  <p>Link is working.</p>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script src="/js/loginHandler.js"></script>
 </body>
 </html>
