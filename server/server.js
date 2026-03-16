@@ -5,7 +5,7 @@ import { loadEnvFile } from "node:process";
 import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
 import cookieParser from "cookie-parser";
-
+import { authorizeRoleMiddleware } from "./security/authMiddleware.js";
 import pagesRouter from "./routes/pages.js";
 import authRouter from "./routes/auth.js";
 

@@ -7,6 +7,16 @@ const cookieOptions = {
         path: '/',
     };
 
-export const setAuthCookie = (res,role) => {
-    res.cookie('auth_token', role, cookieOptions)
-}
+
+export const setAuthCookie = (res, role) => {
+    res.cookie(role, "authorized", cookieOptions);
+};
+
+export const clearAuthCookie = (res, role) => {
+    res.clearCookie(role, cookieOptions);
+};
+
+// Only one user can be logged in at a time
+// export const setAuthCookie = (res,role) => {
+//     res.cookie('auth_token', role, cookieOptions)
+// }

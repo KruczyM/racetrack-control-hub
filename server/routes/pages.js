@@ -1,6 +1,8 @@
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { authorizeRoleMiddleware } from "../security/authMiddleware.js";
+
 
 const router = express.Router();
 const __filename = fileURLToPath(import.meta.url);
@@ -16,6 +18,8 @@ router.get("/", (req, res) => {
 router.get("/front-desk", (req, res) => {
   res.sendFile(path.join(viewsPath, "front-desk.html"));
 });
+
+
 
 router.get("/lap-line-tracker", (req, res) => {
   res.sendFile(path.join(viewsPath, "lap-line-tracker.html"));
