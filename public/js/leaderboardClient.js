@@ -1,7 +1,7 @@
 const socket = io();
 
 socket.on("connect", () => {
-    console.log("liderboard connected");
+    console.log("leaderboard connected");
 });
 
 socket.on("state:update", (state) => {

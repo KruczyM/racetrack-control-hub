@@ -3,6 +3,13 @@ import { emitStateUpdate } from "./serverEvents.js";
 
 
 export const registerSessionEvents = (io, socket) => {
+
+    //TEST EVENT REMOVE LATER
+    socket.on("test:auth",() => {
+        console.log(`Access ok. Role ${socket.userRole}, ID ${socket.id}`);
+        socket.emit("test:success", {message: `welcome ${socket.userRole}`});
+    })
+
     socket.on("session:create", (payload) => {
         console.log("session:create", payload);
         //whole logic for session creation but from sessionService

@@ -10,6 +10,7 @@ import authRouter from "./routes/auth.js";
 import { Server } from 'socket.io';
 import http  from "node:http";
 import { registerSocketEvents } from "./socket/events.js";
+import { socketAuthMiddleware } from "./security/authMiddleware.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,6 +39,8 @@ const PORT = 3030;
 
 const server = http.createServer(app);
 const io = new Server(server);
+
+io.use(socketAuthMiddleware);
 registerSocketEvents(io);
 
 // Middleware to parse JSON bodies from incoming requests

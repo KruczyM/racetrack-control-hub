@@ -47,7 +47,26 @@ const loginHandler = async (role) => {
             showLoggedOutState(data.message || "Login failed.");
             return;
         }
-            await checkSession(role);
+
+        //When your response is ok then we take role we are dealing with from html
+        const clientRole = document.body.getAttribute('data-role');
+
+        //only after auth ok we open socket and we save our role into socket object for middleware to use
+        window.socket = io({
+        auth: {
+            requestedRole: clientRole, //role we need in middleware
+            forceNew: true,      //forces to open new socket connection
+            reconnection: false //don't allow re-connecting
+        }
+        });
+
+        //for TESTING
+        if (window.setupSocketTests) {
+        window.setupSocketTests(window.socket);
+        }
+
+
+        await checkSession(role);
 
     } catch (error) {
         showLoggedOutState("Server unavailable.");
