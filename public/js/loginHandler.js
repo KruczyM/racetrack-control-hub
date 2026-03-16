@@ -17,6 +17,9 @@ const loginHandler = async ( role ) => {
         document.getElementById('login-container').style.display = 'none';
         const content = document.getElementById('display-view');
         content.style.display = 'block'
+
+        //This is the place where we open socket connection 
+
     } else {
         alert(data.message);
     }

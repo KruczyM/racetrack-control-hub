@@ -4,6 +4,7 @@ import path from "node:path";
 import { loadEnvFile } from "node:process";
 import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
+import cookieParser from "cookie-parser";
 
 import pagesRouter from "./routes/pages.js";
 import authRouter from "./routes/auth.js";
@@ -36,6 +37,9 @@ const PORT = 3030;
 
 // Middleware to parse JSON bodies from incoming requests
 app.use(express.json());
+
+// This parses the Cookie header and populates req.cookies
+app.use(cookieParser('L34rningSignedCookie'));
 
 // serve static files from /public
 app.use(express.static(path.join(__dirname, "..", "public")));
