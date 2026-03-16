@@ -14,7 +14,8 @@ through npm
 npm install socket.io-client
 
 and in js file
-
+// ok its not that easy i dint see that its gave errors when i tried 
+// its better to use  <script src="/socket.io/socket.io.js"></script> instead of import 
 import { io } from "socket.io-client";
 
 const socket = io();
