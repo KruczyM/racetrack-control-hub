@@ -23,7 +23,7 @@ export const state = {
   lastEndedSession: null
 }
 
-const session = {
+export const session = {
 
       id: null,
       name: "",
@@ -32,7 +32,7 @@ const session = {
     
 }
 
-const driver ={
+export const driver ={
         name: "",
         carNumber: null,
         lapCount: 0,    // or lapTimes []

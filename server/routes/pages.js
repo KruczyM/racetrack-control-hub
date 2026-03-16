@@ -25,8 +25,8 @@ router.get("/lap-line-tracker", (req, res) => {
   res.sendFile(path.join(viewsPath, "lap-line-tracker.html"));
 });
 
-router.get("/leaderboard", (req, res) => {
-  res.sendFile(path.join(viewsPath, "leaderboard.html"));
+router.get("/leader-board", (req, res) => {
+  res.sendFile(path.join(viewsPath, "leader-board.html"));
 });
 
 router.get("/next-race", (req, res) => {

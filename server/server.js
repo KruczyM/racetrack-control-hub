@@ -5,10 +5,11 @@ import { loadEnvFile } from "node:process";
 import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
 import cookieParser from "cookie-parser";
-import { authorizeRoleMiddleware } from "./security/authMiddleware.js";
 import pagesRouter from "./routes/pages.js";
 import authRouter from "./routes/auth.js";
-
+import { Server } from 'socket.io';
+import http  from "node:http";
+import { registerSocketEvents } from "./socket/events.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -35,6 +36,10 @@ if (missingKeys.length > 0) {
 const app = express();
 const PORT = 3030;
 
+const server = http.createServer(app);
+const io = new Server(server);
+registerSocketEvents(io);
+
 // Middleware to parse JSON bodies from incoming requests
 app.use(express.json());
 
@@ -50,7 +55,7 @@ app.use("/auth", authRouter);
 
 
 // start the server
-const server = app.listen(PORT, () => {
+server.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
 
 });
