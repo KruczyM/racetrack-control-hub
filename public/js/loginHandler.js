@@ -10,6 +10,28 @@ const showLoggedInState = () => {
     document.getElementById("error-message").textContent = "";
 };
 
+const initializeSocket = () => {
+    //take role we are dealing with from html with this modern way not with getAttribute
+    const clientRole = document.body.dataset.role;
+
+    window.socket = io({ //open socket
+        auth: {
+            requestedRole: clientRole //role we need in middleware
+            },
+            forceNew: true,      //forces to open new socket connection
+            reconnection: false //don't allow re-connecting
+        });
+
+        //for TESTING
+        if (window.setupSocketTests) {
+        window.setupSocketTests(window.socket);
+        }
+}
+
+const logoutSocket = () => {
+    window.socket.disconnect();
+    window.socket = null;
+}
 
 const checkSession = async (role) => {
     try {
@@ -17,6 +39,7 @@ const checkSession = async (role) => {
 
         if (response.ok) {
             showLoggedInState();
+            initializeSocket();
             return;
         }
 
@@ -26,7 +49,6 @@ const checkSession = async (role) => {
         showLoggedOutState("Server unavailable.");
     }
 };
-
 
 
 const loginHandler = async (role) => {
@@ -48,24 +70,7 @@ const loginHandler = async (role) => {
             return;
         }
 
-        //When your response is ok then we take role we are dealing with from html
-        const clientRole = document.body.getAttribute('data-role');
-
-        //only after auth ok we open socket and we save our role into socket object for middleware to use
-        window.socket = io({
-        auth: {
-            requestedRole: clientRole //role we need in middleware
-            },
-            forceNew: true,      //forces to open new socket connection
-            reconnection: false //don't allow re-connecting
-        });
-
-        //for TESTING
-        if (window.setupSocketTests) {
-        window.setupSocketTests(window.socket);
-        }
-
-
+        initializeSocket();
         await checkSession(role);
 
     } catch (error) {
@@ -74,6 +79,9 @@ const loginHandler = async (role) => {
 };
 
 async function logout() {
+
+    logoutSocket();
+
     try{
         const response = await fetch('/auth/logout', {
              method: 'POST',
