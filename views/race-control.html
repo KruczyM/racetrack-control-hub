@@ -24,7 +24,7 @@
 
 <script> //for testing purposes REMOVE THIS script later
 
-  indow.setupSocketTests = (socket) => {
+  window.setupSocketTests = (socket) => {
     socket.on("connect", () => {
       console.log("WebSocket connection open ID:", socket.id);
     });
