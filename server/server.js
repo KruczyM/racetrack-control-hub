@@ -24,7 +24,7 @@ if (!existsSync(pathEnv)) {
 loadEnvFile(pathEnv);
 
 // check if all required keys are set
-const requiredKeys = ['FRONT_DESK_KEY', 'RACE_CONTROL_KEY', 'TRACKER_KEY'];
+const requiredKeys = ['FRONT_DESK_KEY', 'RACE_CONTROL_KEY', 'TRACKER_KEY', 'SECRET_KEY'];
 const missingKeys = requiredKeys.filter(key => !process.env[key]);
 
 if (missingKeys.length > 0) {
@@ -47,7 +47,7 @@ registerSocketEvents(io);
 app.use(express.json());
 
 // This parses the Cookie header and populates req.cookies
-app.use(cookieParser('L34rningSignedCookie'));
+app.use(cookieParser(process.env.SECRET_KEY));
 
 // serve static files from /public
 app.use(express.static(path.join(__dirname, "..", "public")));

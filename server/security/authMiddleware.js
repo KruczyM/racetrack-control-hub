@@ -49,7 +49,7 @@ export const socketAuthMiddleware = (socket, next) => {
     //when signed value match to our value we know this cookie is valid and can give socket role
     if (rawValue && rawValue.startsWith('s:')) {
         const signedValue = rawValue.slice(2);
-        const validateValue = signature.unsign(signedValue, 'L34rningSignedCookie' )
+        const validateValue = signature.unsign(signedValue, process.env.SECRET_KEY )
 
         if (validateValue === 'authorized') {
             socket.userRole = requestedRole;

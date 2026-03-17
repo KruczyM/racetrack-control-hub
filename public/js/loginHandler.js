@@ -54,10 +54,10 @@ const loginHandler = async (role) => {
         //only after auth ok we open socket and we save our role into socket object for middleware to use
         window.socket = io({
         auth: {
-            requestedRole: clientRole, //role we need in middleware
+            requestedRole: clientRole //role we need in middleware
+            },
             forceNew: true,      //forces to open new socket connection
             reconnection: false //don't allow re-connecting
-        }
         });
 
         //for TESTING
