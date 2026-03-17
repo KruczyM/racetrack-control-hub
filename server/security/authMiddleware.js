@@ -1,5 +1,7 @@
-//Middleware that checks persona and decides if youser has access there
+import cookie from 'cookie';
+import signature from 'cookie-signature';
 
+//Middleware that checks persona and decides if youser has access there
 export const authorizeRoleMiddleware = (requiredRole) => {
     return (req, res, next) => {
         //read first cookie
@@ -26,3 +28,37 @@ export const authorizeRoleMiddleware = (requiredRole) => {
     }
 }
 
+//Middleware to check user has rights in WebSocket side
+export const socketAuthMiddleware = (socket, next) => {
+
+    //search cookie if not cookie then use socket role public and go on
+    const headerCookie = socket.request.headers.cookie;
+
+    if (!headerCookie) {
+        socket.userRole  = 'public';
+        return next();
+    }
+
+    //when there is cookie then we use cookie library to change string to object and try to find there one of our role
+    const parsedCookies = cookie.parse(headerCookie);
+
+    const requestedRole = socket.handshake.auth.requestedRole;
+    const rawValue = parsedCookies[requestedRole];
+
+    //if so then we make sure it is signed cookie that starts always with s
+    //when signed value match to our value we know this cookie is valid and can give socket role
+    if (rawValue && rawValue.startsWith('s:')) {
+        const signedValue = rawValue.slice(2);
+        const validateValue = signature.unsign(signedValue, process.env.SECRET_KEY )
+
+        if (validateValue === 'authorized') {
+            socket.userRole = requestedRole;
+        } else {
+            socket.userRole = 'public';
+        }
+    } else {
+        socket.userRole = 'public'
+    }
+
+    next();
+}

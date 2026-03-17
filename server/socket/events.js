@@ -8,10 +8,10 @@ export const registerSocketEvents = (io) => {
     io.on("connection", (socket) => {
         console.log(`Socket connected: ${socket.id}`);
 
-        registerSessionEvents(io, socket);
-        registerRaceControlEvents(io, socket);
-        registerLapEvents(io, socket);
-
+        //only whit specific user role opens functionalities.
+        if (socket.userRole === 'front-desk') registerSessionEvents(io, socket);
+        if (socket.userRole === 'race-control') registerRaceControlEvents(io, socket);
+        if (socket.userRole === 'lap-line-tracker') registerLapEvents(io, socket);
 
         socket.on("disconnect", () => {
             console.log(`Socket disconnected: ${socket.id}`);
