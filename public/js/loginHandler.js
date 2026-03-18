@@ -70,7 +70,6 @@ const loginHandler = async (role) => {
             return;
         }
 
-        initializeSocket();
         await checkSession(role);
 
     } catch (error) {
