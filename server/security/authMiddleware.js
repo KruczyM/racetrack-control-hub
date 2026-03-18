@@ -36,6 +36,7 @@ export const socketAuthMiddleware = (socket, next) => {
 
     if (!headerCookie) {
         socket.userRole  = 'public';
+        socket.publicView = socket.handshake.auth.publicView ?? null;
         return next();
     }
 
