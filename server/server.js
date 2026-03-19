@@ -11,6 +11,10 @@ import { Server } from 'socket.io';
 import http  from "node:http";
 import { registerSocketEvents } from "./socket/events.js";
 import { socketAuthMiddleware } from "./security/authMiddleware.js";
+import {
+    loadPersistedState,
+    registerShutdownPersistence,
+} from "./raceService/persistence.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,7 +45,11 @@ const server = http.createServer(app);
 const io = new Server(server);
 
 io.use(socketAuthMiddleware);
+if (loadPersistedState()) {
+    console.log("Loaded persisted race state.");
+}
 registerSocketEvents(io);
+registerShutdownPersistence({ server, io });
 
 // Middleware to parse JSON bodies from incoming requests
 app.use(express.json());
