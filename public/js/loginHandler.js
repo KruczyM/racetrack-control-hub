@@ -1,12 +1,12 @@
 const showLoggedOutState = (message = "") => {
-    document.getElementById("login-container").style.display = "block";
+    document.getElementById("login-container").style.display = "flex";
     document.getElementById("display-view").style.display = "none";
     document.getElementById("error-message").textContent = message;
 };
 
 const showLoggedInState = () => {
     document.getElementById("login-container").style.display = "none";
-    document.getElementById("display-view").style.display = "block";
+    document.getElementById("display-view").style.display = "flex";
     document.getElementById("error-message").textContent = "";
 };
 

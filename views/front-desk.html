@@ -1,27 +1,164 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-  <title>Front Desk Screen</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Front Desk</title>
+  <link rel="stylesheet" href="/css/front-desk.css" />
 </head>
+
 <body data-role="front-desk">
-
-<h1>Front Desk Screen</h1>
-
-<div id="login-container">
-    <input id="access-key" placeholder="password" />
-    <button id="login-btn" onclick="loginHandler('front-desk')">Login</button>
+  <div id="login-container">
+    <div>
+    <input id="access-key" type="password" placeholder="Access key" />
+    <button id="login-btn" type="button" onclick="loginHandler('front-desk')">Login</button>
+    </div>
     <p id="error-message"></p>
-</div>
+  </div>
 
+  <div class="front-desk-page" id="display-view" style="display: none;">
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <h1 class="page-title">Front Desk</h1>
+    <button id="logout-btn" type="button" onclick="logout()">Logout</button>
+  </div>
+</header>
 
-<div id="display-view" style="display: none;">
-  <p>Link is working.</p>
-  <button onclick="logout()">Logout</button>
-</div>
-<script src="/socket.io/socket.io.js"></script>
-<script src="/js/loginHandler.js"></script>
-<script src="/js/frontDeskClient.js"></script>
+    <main class="front-desk-layout">
+      <section class="panel sessions-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Upcoming Sessions</h2>
+        </div>
 
+        <form id="add-session-form" class="form-block">
+          <label for="session-name-input">Session name</label>
+          <div class="form-row">
+            <input id="session-name-input" name="sessionName" type="text" placeholder="Enter session name" />
+            <button id="add-session-btn" type="submit">Add Session</button>
+          </div>
+        </form>
 
+        <p id="sessions-empty-state" class="empty-state">No upcoming sessions</p>
+        <div class="sessions-list-wrap">
+          <ul id="session-list" class="session-list">
+            <!-- Dynamic session items -->
+
+          <li class="session-list-item">
+            <button class="session-card session-card" type="button">
+              <span class="session-card-name">race</span>
+              <span class="session-card-meta">5 drivers</span>
+            </button>
+            <button class="session-remove-btn" type="button">Delete</button>
+          </li>
+                    <li class="session-list-item">
+            <button class="session-card session-card" type="button">
+              <span class="session-card-name">race</span>
+              <span class="session-card-meta">5 drivers</span>
+            </button>
+            <button class="session-remove-btn" type="button">Delete</button>
+          </li>
+                    <li class="session-list-item">
+            <button class="session-card session-card--active" type="button">
+              <span class="session-card-name">race</span>
+              <span class="session-card-meta">5 drivers</span>
+            </button>
+            <button class="session-remove-btn" type="button">Delete</button>
+          </li>
+   
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel details-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Session Details</h2>
+        </div>
+
+        <div id="no-session-selected" class="empty-state">
+          Select a session to manage drivers
+        </div>
+
+        <div id="session-detail-content" >
+          <div class="session-summary">
+            <p><strong>Session:</strong> <span id="detail-session-name">-</span></p>
+            <p><strong>Status:</strong> <span id="detail-session-status">-</span></p>
+          </div>
+
+          <p id="session-lock-message" class="info-message" style="display: none;">
+            This session is locked and can no longer be edited
+          </p>
+
+          <section class="drivers-section">
+            <div class="section-header">
+              <h3 id="drivers-heading">Drivers</h3>
+            </div>
+            <div class="drivers-table-wrap">
+              <table class="drivers-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Car</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="drivers-table-body">
+<!-- Edit mode -->
+                   <tr class="driver-row" data-driver-id="driver-1">
+                    <td class="driver-name">TEST</td>
+                    <td class="driver-car">5</td>
+                    <td class="driver-actions">
+                      <button type="button" class="edit-driver-btn">Edit</button>
+                      <button type="button" class="remove-driver-btn">Remove</button>
+                    </td>
+                  </tr> 
+
+                  <tr class="driver-row driver-row--editing" data-driver-id="driver-1">
+                    <td>
+                      <input class="driver-edit-name" type="text" value="Test" />
+                    </td>
+                    <td>
+                      <input class="driver-edit-car" type="number" value="3" min="1" max="8" />
+                    </td>
+                    <td class="driver-actions">
+                      <button type="button" class="save-driver-btn">Save</button>
+                      <button type="button" class="cancel-driver-btn">Cancel</button>
+                    </td>
+                  </tr> 
+
+                </tbody>
+              </table>
+            </div>
+            <p id="drivers-empty-state" class="empty-state">No drivers added yet</p>
+          </section>
+
+          <section class="driver-form-section">
+            <h3>Add Driver</h3>
+
+            <form id="add-driver-form" class="form-block">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="driver-name-input">Driver name</label>
+                  <input id="driver-name-input" name="driverName" type="text" placeholder="Enter driver name" />
+                </div>
+
+                <div class="field">
+                  <label for="driver-car-input">Car number</label>
+                  <input id="driver-car-input" name="carNumber" type="number" min="1" max="8" placeholder="Optional" />
+                </div>
+              </div>
+
+              <button id="add-driver-btn" type="submit">Add Driver</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/loginHandler.js"></script>
+  <script src="/js/frontDeskClient.js"></script>
 </body>
+
 </html>
