@@ -1,29 +1,41 @@
 import { registerSessionEvents } from "./frontDeskEvents.js";
 import { registerRaceControlEvents } from "./raceControlEvents.js";
 import { registerLapEvents } from "./lapEvents.js";
-
+import { emitFrontDeskState, emitRaceControlState, emitLapTrackerState, emitLeaderboardState, emitNextRaceState, emitRaceCountdownState, emitRaceFlagsState } from "./serverEvents.js";
 
 
 export const registerSocketEvents = (io) => {
     io.on("connection", (socket) => {
-        console.log(`Socket connected: ${socket.id}`);
+        if (socket.userRole === 'public') {
+            console.log(`${socket.publicView} CONNECTED: ${socket.id}`);
+        } else {
+            console.log(`${socket.userRole} CONNECTED: ${socket.id}`);
+        }
+
+        socket.onAny((event, ...args) => {
+            console.log(`[SERVER RECEIVED] ${event}`, args);
+        });
+
+        socket.onAnyOutgoing((event, ...args) => {
+            console.log(`[SERVER SENT] ${event}`, args);
+        });
 
         //only whit specific user role opens functionalities.
         if (socket.userRole === 'front-desk') {
             //now we can emit only to this room emitFrontDeskState(io.to("front-desk"));
             socket.join("front-desk");
-            registerSessionEvents(io, socket);
+            registerSessionEvents(socket);
             emitFrontDeskState(socket);
 
-        } 
-        if (socket.userRole === 'race-control'){
+        }
+        if (socket.userRole === 'race-control') {
             socket.join("race-control");
-            registerRaceControlEvents(io, socket);
+            registerRaceControlEvents(socket);
             emitRaceControlState(socket);
-        } 
+        }
         if (socket.userRole === 'lap-line-tracker') {
             socket.join("lap-line-tracker");
-            registerLapEvents(io, socket);
+            registerLapEvents(socket);
             emitLapTrackerState(socket);
         }
 
@@ -48,15 +60,13 @@ export const registerSocketEvents = (io) => {
         }
 
         socket.on("disconnect", () => {
-            console.log(`Socket disconnected: ${socket.id}`);
+            if (socket.userRole === 'public') {
+                console.log(`${socket.publicView} DISCONNECTED: ${socket.id}`);
+            } else {
+                console.log(`${socket.userRole} DISCONNECTED: ${socket.id}`);
+            }
         });
 
-        socket.onAny((event, ...args) => {
-            console.log(`[SERVER RECEIVED] ${event}`, args);
-        });
 
-        socket.onAnyOutgoing((event, ...args) => {
-            console.log(`[SERVER SENT] ${event}`, args);
-        });
     });
 };

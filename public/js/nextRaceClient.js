@@ -11,7 +11,7 @@ socket.on("connect", () => {
     console.log("next race connected");
 });
 
-socket.on("state:update", (state) => {
+socket.on("next-race:state", (state) => {
     console.log(state);
     // next race screen
 });

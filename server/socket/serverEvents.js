@@ -1,34 +1,25 @@
 import { state } from "../raceService/raceState.js";
 
-//leaderboard need state.currentSession, state.lastEndedSession and state.timer
-//flag need state.raceControl.raceMode
-//raceCountdown need info if timer is running (it can be ended faster) and when it ends
-//FrontDesk need state.upcomingSessions
-//lapLineTracker need state.currentSession, need to know if message need to be displayed
-//RaceControl need state.raceControl, currentSession, 
-
-
-
-// export const emitStateUpdate = (io) => {
-//   io.emit("state:update", state);
-// };
-
 export function emitFrontDeskState(target) {
-  target.emit("frontDesk:state",{
+  target.emit("front-desk:state",{
     upcomingSessions: state.upcomingSessions
   });
 }
 
+export function emitFrontDeskError(target, error) {
+  target.emit("front-desk:error", error);
+}
+
 export function emitRaceControlState(target) {
-  target.emit("raceControl:state", {
+  target.emit("race-control:state", {
     currentSession: state.currentSession,
-    queuedSession: state.upcomingSessions[0] ?? null,
+    nextSession: state.upcomingSessions[0] ?? null,
     raceMode: state.raceControl.raceMode,
   });
 }
 
 export function emitLapTrackerState(target) {
-  target.emit("lapTracker:state", {
+  target.emit("lap-line-tracker:state", {
     currentSession: state.currentSession,
     showSessionEnded: state.raceControl.sessionEnded,
   });
@@ -44,22 +35,21 @@ export function emitLeaderboardState(target) {
 }
 
 export function emitNextRaceState(target) {
-  target.emit("nextRace:state", {
+  target.emit("next-race:state", {
     nextSession: state.upcomingSessions[0] ?? null,
     showProceedToPaddock: state.raceControl.proceedToPaddock,
-  
   });
 }
 
 export function emitRaceCountdownState(target) {
-  target.emit("raceCountdown:state", {
+  target.emit("race-countdown:state", {
         isRunning: state.timer.isRunning,
         endsAt: state.timer.endsAt,
   });
 }
 
 export function emitRaceFlagsState(target) {
-  target.emit("raceFlags:state", {
+  target.emit("race-flags:state", {
     raceMode: state.raceControl.raceMode,
   });
 }

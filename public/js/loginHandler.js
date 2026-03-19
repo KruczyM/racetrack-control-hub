@@ -17,15 +17,21 @@ const initializeSocket = () => {
     window.socket = io({ //open socket
         auth: {
             requestedRole: clientRole //role we need in middleware
-            },
-            forceNew: true,      //forces to open new socket connection
-            reconnection: false //don't allow re-connecting
-        });
+        },
+        forceNew: true,      //forces to open new socket connection
+        reconnection: false //don't allow re-connecting
+    });
 
-        //for TESTING
-        if (window.setupSocketTests) {
-        window.setupSocketTests(window.socket);
-        }
+    //Test purpose it can be deleted
+    socket.on("connect", () => {
+        console.log(`${clientRole} CONNECTED: ${window.socket.id}`);
+    });
+    //
+
+    socket.on(`${clientRole}:state`, (state) => {
+        console.log(state);
+    });
+
 }
 
 const logoutSocket = () => {
@@ -45,7 +51,10 @@ const checkSession = async (role) => {
 
         const data = await response.json().catch(() => ({}));
         showLoggedOutState(data.message || "");
+
+
     } catch (error) {
+        console.log(error);
         showLoggedOutState("Server unavailable.");
     }
 };
@@ -69,10 +78,10 @@ const loginHandler = async (role) => {
             showLoggedOutState(data.message || "Login failed.");
             return;
         }
-
         await checkSession(role);
 
     } catch (error) {
+        console.log(error);
         showLoggedOutState("Server unavailable.");
     }
 };
@@ -81,12 +90,12 @@ async function logout() {
 
     logoutSocket();
 
-    try{
+    try {
         const response = await fetch('/auth/logout', {
-             method: 'POST',
-             headers: { 'Content-Type': 'application/json' },
-             body: JSON.stringify({ role: pageRole })
-            });
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ role: pageRole })
+        });
         if (response.ok) {
             showLoggedOutState();
         }

@@ -20,19 +20,7 @@
 </div>
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/loginHandler.js"></script>
-
-<script> //for testing purposes REMOVE THIS script later
-
-  window.setupSocketTests = (socket) => {
-    socket.on("connect", () => {
-      console.log("WebSocket connection open ID:", socket.id);
-    });
-
-    socket.on("test:success", (data) => {
-      console.log("Server reply:", data.message);
-    });
-  };
-</script>
+<script src="/js/frontDeskClient.js"></script>
 
 
 </body>

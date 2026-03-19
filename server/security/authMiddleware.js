@@ -33,10 +33,10 @@ export const socketAuthMiddleware = (socket, next) => {
 
     //search cookie if not cookie then use socket role public and go on
     const headerCookie = socket.request.headers.cookie;
+    socket.publicView = socket.handshake.auth.publicView ?? null;
 
     if (!headerCookie) {
         socket.userRole  = 'public';
-        socket.publicView = socket.handshake.auth.publicView ?? null;
         return next();
     }
 

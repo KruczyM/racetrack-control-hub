@@ -10,7 +10,7 @@ socket.on("connect", () => {
     console.log("race countdown connected");
 });
 
-socket.on("state:update", (state) => {
+socket.on("race-countdown:state", (state) => {
     console.log(state);
     // render countdown screen
 });

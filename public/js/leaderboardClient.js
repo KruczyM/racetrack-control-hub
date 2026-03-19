@@ -11,7 +11,7 @@ socket.on("connect", () => {
     console.log("leaderboard connected");
 });
 
-socket.on("state:update", (state) => {
+socket.on("leaderboard:state", (state) => {
     console.log(state);
     // render leaderboard screen
 });
