@@ -7,13 +7,14 @@ export const state = {
   raceControl: {
     raceMode: "danger",   // safe | hazard | danger | finish
     modeLocked: false,
+    proceedToPaddock: false,
+    sessionEnded: false,
   },
 
   timer: {
     isRunning: false,
     startedAt: null,
     endsAt: null,
-    //remainingMs: 0 // calculated from endsAt and startedAt
   },
 
   upcomingSessions: [],
@@ -25,18 +26,26 @@ export const state = {
 
 export const session = {
 
-      id: null,
-      name: "",
-      sessionPhase: "idle", // idle | running | finish | ended
-      drivers: []
-    
+  id: null,
+  name: "",
+  phase: "running", // running | finish
+  drivers: []
 }
 
-export const driver ={
-        name: "",
-        carNumber: null,
-        lapCount: 0,    // or lapTimes []
-        lastLapTime: null, // or lapTimes []
-        bestLapTime: null,
-        lastCrossingAt: null,
-      }
+export const endedSession = {
+  id: null,
+  name: "",
+  phase: "ended",
+  drivers: [],
+  endedAt: null,
+};
+
+export const driver = {
+  id: null,
+  name: "",
+  carNumber: null,
+  lapCount: 0,    // or lapTimes []
+  lastLapTime: null, // or lapTimes []
+  bestLapTime: null,
+  lastCrossingAt: null,
+} 
