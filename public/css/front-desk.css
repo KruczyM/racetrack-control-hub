@@ -1,4 +1,6 @@
-:root {
+
+ /* black and orange */
+ :root {
   --color-bg-app: linear-gradient(180deg, #0b1017 0%, #111927 100%);
   --color-bg-panel: rgba(20, 28, 40, 0.92);
   --color-bg-panel-strong: rgba(15, 22, 32, 0.98);
@@ -6,31 +8,353 @@
   --color-bg-soft-2: #202d3d;
   --color-bg-hover: #26364b;
   --color-bg-active: #2e435d;
+
   --color-bg-danger-soft: #3b2024;
   --color-bg-danger-hover: #54292f;
 
   --color-text-primary: #f4f7fb;
   --color-text-secondary: #d3dde8;
   --color-text-muted: #8fa3b8;
+  --color-text-on-accent: #ffffff;
+  --color-text-danger-soft: #ffd7de;
+  --color-text-warning-soft: #ffd28a;
+  --color-text-danger-message: #ff8c9b;
+  --color-placeholder: #72849a;
 
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-border-accent-soft: rgba(255, 91, 46, 0.35);
+  --color-border-accent-strong: rgba(255, 91, 46, 0.45);
+  --color-border-danger-soft: rgba(255, 92, 115, 0.25);
+  --color-border-danger-strong: rgba(255, 92, 115, 0.45);
+  --color-border-success-soft: rgba(40, 199, 111, 0.3);
+  --color-border-warning-soft: rgba(255, 191, 71, 0.35);
+
   --color-shadow: rgba(0, 0, 0, 0.35);
+  --color-shadow-strong: rgba(0, 0, 0, 0.4);
+  --color-shadow-soft: rgba(0, 0, 0, 0.22);
 
   --color-accent: #ff5b2e;
   --color-accent-strong: #ff784f;
   --color-accent-glow: rgba(255, 91, 46, 0.28);
-  --color-success: #28c76f;
-  --color-danger: #ff5c73;
-  --color-warning: #ffbf47;
+  --color-accent-glow-soft: rgba(255, 91, 46, 0.2);
+  --color-accent-glow-strong: rgba(255, 91, 46, 0.14);
+  --color-accent-ring-soft: rgba(255, 91, 46, 0.15);
+  --color-accent-row-soft: rgba(255, 91, 46, 0.06);
+  --color-accent-row-border: rgba(255, 91, 46, 0.12);
 
+  --color-success: #28c76f;
+  --color-success-bg-start: #1d3a2a;
+  --color-success-bg-end: #162c20;
+  --color-success-bg-hover-start: #245034;
+  --color-success-bg-hover-end: #193727;
+  --color-success-text: #c9ffe0;
+
+  --color-danger: #ff5c73;
+  --color-danger-bg-start: #3e2127;
+  --color-danger-bg-end: #30181c;
+  --color-danger-bg-hover-start: #54292f;
+  --color-danger-bg-hover-end: #3c1c22;
+
+  --color-warning: #ffbf47;
+  --color-warning-bg-soft: rgba(255, 191, 71, 0.08);
+
+  --surface-overlay-top-left: radial-gradient(circle at top left, rgba(255, 91, 46, 0.08), transparent 28%);
+  --surface-overlay-top-right: radial-gradient(circle at top right, rgba(0, 174, 255, 0.08), transparent 22%);
+  --surface-body-bg: var(--color-bg-app);
+
+  --surface-login-bg: rgba(16, 23, 34, 0.92);
+  --surface-topbar-bg: rgba(10, 15, 23, 0.88);
+  --surface-panel-bg: linear-gradient(180deg, rgba(24, 32, 45, 0.96) 0%, rgba(16, 22, 33, 0.96) 100%);
+  --surface-session-card-bg: linear-gradient(135deg, rgba(38, 49, 68, 0.95), rgba(24, 33, 46, 0.95));
+  --surface-session-card-hover-bg: linear-gradient(135deg, rgba(45, 59, 82, 0.98), rgba(28, 39, 55, 0.98));
+  --surface-session-card-active-bg: linear-gradient(135deg, rgba(65, 43, 31, 0.95), rgba(30, 38, 50, 0.98));
+  --surface-session-summary-bg: linear-gradient(180deg, rgba(23, 32, 46, 0.95), rgba(18, 25, 36, 0.95));
+  --surface-empty-bg: rgba(255, 255, 255, 0.02);
+  --surface-table-wrap-bg: rgba(255, 255, 255, 0.015);
+  --surface-table-head-bg: rgba(255, 255, 255, 0.02);
+  --surface-table-row-hover-bg: rgba(255, 255, 255, 0.03);
+  --surface-input-bg: #121a25;
+  --surface-input-focus-bg: #16202d;
+  --surface-input-edit-bg: #111923;
+  --surface-button-bg: linear-gradient(180deg, #202d3d, #182230);
+  --surface-button-hover-bg: linear-gradient(180deg, #27384d, #1d2a3a);
+  --surface-button-accent-bg: linear-gradient(180deg, var(--color-accent), #e14e23);
+  --surface-button-accent-hover-bg: linear-gradient(180deg, #ff6f46, #f45628);
+  --surface-button-logout-bg: linear-gradient(180deg, #1c2735, #141c27);
+  --surface-button-logout-hover-bg: linear-gradient(180deg, #253446, #1a2431);
+  --surface-button-edit-bg: linear-gradient(180deg, #3a2a23, #2a201b);
+  --surface-button-edit-hover-bg: linear-gradient(180deg, #4b342a, #34241d);
+  --surface-button-danger-bg: linear-gradient(180deg, var(--color-danger-bg-start), var(--color-danger-bg-end));
+  --surface-button-danger-hover-bg: linear-gradient(180deg, var(--color-danger-bg-hover-start), var(--color-danger-bg-hover-end));
+  --surface-button-success-bg: linear-gradient(180deg, var(--color-success-bg-start), var(--color-success-bg-end));
+  --surface-button-success-hover-bg: linear-gradient(180deg, var(--color-success-bg-hover-start), var(--color-success-bg-hover-end));
+
+  --shadow-login: 0 20px 50px var(--color-shadow);
+  --shadow-panel: 0 12px 30px var(--color-shadow);
+  --shadow-card-hover: 0 10px 24px var(--color-shadow-soft);
+  --shadow-accent-button: 0 8px 18px var(--color-accent-glow-soft);
+  --shadow-accent-button-hover: 0 10px 22px var(--color-accent-glow);
+  --shadow-title-glow: 0 0 18px var(--color-accent-glow);
+
+  --border-inset-soft: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --border-table-row: rgba(255, 255, 255, 0.05);
+  --border-edit-input: rgba(255, 255, 255, 0.14);
+  --border-driver-form-top: rgba(255, 255, 255, 0.06);
+
+  --radius-xs: 8px;
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 18px;
+  --radius-xl: 12px;
+  --radius-pill: 999px;
+  --radius-card: 16px;
+
+  --blur-sm: 8px;
+  --blur-md: 12px;
+  --blur-lg: 14px;
 
   --transition-fast: 0.18s ease;
   --transition-normal: 0.28s ease;
-}
+} 
+
+/* Yellow
+:root {
+  --color-bg-app: linear-gradient(180deg, #14110d 0%, #1b1712 100%);
+  --color-bg-panel: rgba(30, 25, 20, 0.95);
+  --color-bg-panel-strong: rgba(22, 18, 14, 0.98);
+  --color-bg-soft: #2a231c;
+  --color-bg-soft-2: #342b22;
+  --color-bg-hover: #3f3429;
+  --color-bg-active: #4a3d30;
+
+  --color-bg-danger-soft: #3a2323;
+  --color-bg-danger-hover: #522f2f;
+
+  --color-text-primary: #f4efe6;
+  --color-text-secondary: #d8cfc2;
+  --color-text-muted: #b3a28f;
+  --color-text-on-accent: #20160a;
+  --color-text-danger-soft: #ffd9d9;
+  --color-text-warning-soft: #ffe2a8;
+  --color-text-danger-message: #ff9d96;
+  --color-placeholder: #9a8a79;
+
+  --color-border: rgba(255, 210, 140, 0.14);
+  --color-border-strong: rgba(255, 210, 140, 0.3);
+  --color-border-accent-soft: rgba(255, 176, 32, 0.35);
+  --color-border-accent-strong: rgba(255, 176, 32, 0.5);
+  --color-border-danger-soft: rgba(229, 115, 115, 0.28);
+  --color-border-danger-strong: rgba(229, 115, 115, 0.45);
+  --color-border-success-soft: rgba(129, 199, 132, 0.3);
+  --color-border-warning-soft: rgba(255, 204, 102, 0.35);
+
+  --color-shadow: rgba(0, 0, 0, 0.35);
+  --color-shadow-strong: rgba(0, 0, 0, 0.5);
+  --color-shadow-soft: rgba(0, 0, 0, 0.22);
+
+  --color-accent: #ffb020;
+  --color-accent-strong: #ffd166;
+  --color-accent-glow: rgba(255, 176, 32, 0.35);
+  --color-accent-glow-soft: rgba(255, 176, 32, 0.2);
+  --color-accent-glow-strong: rgba(255, 176, 32, 0.14);
+  --color-accent-ring-soft: rgba(255, 176, 32, 0.15);
+  --color-accent-row-soft: rgba(255, 176, 32, 0.06);
+  --color-accent-row-border: rgba(255, 176, 32, 0.12);
+
+  --color-success: #81c784;
+  --color-success-bg-start: #273526;
+  --color-success-bg-end: #1d281d;
+  --color-success-bg-hover-start: #334633;
+  --color-success-bg-hover-end: #253225;
+  --color-success-text: #def4df;
+
+  --color-danger: #e57373;
+  --color-danger-bg-start: #432828;
+  --color-danger-bg-end: #321d1d;
+  --color-danger-bg-hover-start: #5a3535;
+  --color-danger-bg-hover-end: #3f2525;
+
+  --color-warning: #ffcc66;
+  --color-warning-bg-soft: rgba(255, 204, 102, 0.08);
+
+  --surface-overlay-top-left: radial-gradient(circle at top left, rgba(255, 176, 32, 0.08), transparent 28%);
+  --surface-overlay-top-right: radial-gradient(circle at top right, rgba(255, 120, 60, 0.06), transparent 22%);
+  --surface-body-bg: var(--color-bg-app);
+
+  --surface-login-bg: rgba(28, 23, 18, 0.92);
+  --surface-topbar-bg: rgba(18, 14, 11, 0.88);
+  --surface-panel-bg: linear-gradient(180deg, rgba(37, 30, 24, 0.96) 0%, rgba(25, 21, 17, 0.96) 100%);
+  --surface-session-card-bg: linear-gradient(135deg, rgba(50, 40, 31, 0.95), rgba(34, 28, 22, 0.95));
+  --surface-session-card-hover-bg: linear-gradient(135deg, rgba(63, 50, 39, 0.98), rgba(43, 35, 28, 0.98));
+  --surface-session-card-active-bg: linear-gradient(135deg, rgba(72, 51, 24, 0.95), rgba(41, 32, 25, 0.98));
+  --surface-session-summary-bg: linear-gradient(180deg, rgba(39, 31, 24, 0.95), rgba(28, 22, 18, 0.95));
+  --surface-empty-bg: rgba(255, 255, 255, 0.02);
+  --surface-table-wrap-bg: rgba(255, 255, 255, 0.015);
+  --surface-table-head-bg: rgba(255, 255, 255, 0.02);
+  --surface-table-row-hover-bg: rgba(255, 255, 255, 0.03);
+  --surface-input-bg: #221c17;
+  --surface-input-focus-bg: #2a221b;
+  --surface-input-edit-bg: #1d1712;
+  --surface-button-bg: linear-gradient(180deg, #382f26, #2b241d);
+  --surface-button-hover-bg: linear-gradient(180deg, #463a2d, #342a21);
+  --surface-button-accent-bg: linear-gradient(180deg, var(--color-accent), #e09a16);
+  --surface-button-accent-hover-bg: linear-gradient(180deg, #ffc145, #f0ab22);
+  --surface-button-logout-bg: linear-gradient(180deg, #31281f, #241d16);
+  --surface-button-logout-hover-bg: linear-gradient(180deg, #3b3025, #2c2219);
+  --surface-button-edit-bg: linear-gradient(180deg, #473524, #34281c);
+  --surface-button-edit-hover-bg: linear-gradient(180deg, #59422c, #403021);
+  --surface-button-danger-bg: linear-gradient(180deg, var(--color-danger-bg-start), var(--color-danger-bg-end));
+  --surface-button-danger-hover-bg: linear-gradient(180deg, var(--color-danger-bg-hover-start), var(--color-danger-bg-hover-end));
+  --surface-button-success-bg: linear-gradient(180deg, var(--color-success-bg-start), var(--color-success-bg-end));
+  --surface-button-success-hover-bg: linear-gradient(180deg, var(--color-success-bg-hover-start), var(--color-success-bg-hover-end));
+
+  --shadow-login: 0 20px 50px var(--color-shadow);
+  --shadow-panel: 0 12px 30px var(--color-shadow);
+  --shadow-card-hover: 0 10px 24px var(--color-shadow-soft);
+  --shadow-accent-button: 0 8px 18px var(--color-accent-glow-soft);
+  --shadow-accent-button-hover: 0 10px 22px var(--color-accent-glow);
+  --shadow-title-glow: 0 0 18px var(--color-accent-glow);
+
+  --border-inset-soft: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --border-table-row: rgba(255, 255, 255, 0.05);
+  --border-edit-input: rgba(255, 245, 230, 0.14);
+  --border-driver-form-top: rgba(255, 255, 255, 0.06);
+
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 12px;
+  --radius-pill: 999px;
+  --radius-card: 16px;
+
+  --blur-sm: 8px;
+  --blur-md: 12px;
+  --blur-lg: 14px;
+
+  --transition-fast: 0.18s ease;
+  --transition-normal: 0.28s ease;
+} */
+
+/* blue
+:root {
+  --color-bg-app: linear-gradient(180deg, #08121c 0%, #0e1c2b 100%);
+  --color-bg-panel: rgba(14, 26, 40, 0.95);
+  --color-bg-panel-strong: rgba(10, 20, 32, 0.98);
+  --color-bg-soft: #14283c;
+  --color-bg-soft-2: #1b3550;
+  --color-bg-hover: #21415f;
+  --color-bg-active: #2a5375;
+
+  --color-bg-danger-soft: #2a1f30;
+  --color-bg-danger-hover: #3a2a42;
+
+  --color-text-primary: #eaf4ff;
+  --color-text-secondary: #c5d6e8;
+  --color-text-muted: #8aa3bd;
+  --color-text-on-accent: #ffffff;
+  --color-text-danger-soft: #ffd7de;
+  --color-text-warning-soft: #ffe1a3;
+  --color-text-danger-message: #ff9aa8;
+  --color-placeholder: #6f8aa6;
+
+  --color-border: rgba(80, 150, 255, 0.18);
+  --color-border-strong: rgba(80, 150, 255, 0.35);
+  --color-border-accent-soft: rgba(0, 194, 255, 0.35);
+  --color-border-accent-strong: rgba(0, 194, 255, 0.5);
+  --color-border-danger-soft: rgba(255, 107, 107, 0.25);
+  --color-border-danger-strong: rgba(255, 107, 107, 0.45);
+  --color-border-success-soft: rgba(60, 247, 194, 0.32);
+  --color-border-warning-soft: rgba(255, 209, 102, 0.35);
+
+  --color-shadow: rgba(0, 0, 0, 0.35);
+  --color-shadow-strong: rgba(0, 0, 0, 0.4);
+  --color-shadow-soft: rgba(0, 0, 0, 0.2);
+
+  --color-accent: #00c2ff;
+  --color-accent-strong: #33d6ff;
+  --color-accent-glow: rgba(0, 194, 255, 0.35);
+  --color-accent-glow-soft: rgba(0, 194, 255, 0.2);
+  --color-accent-glow-strong: rgba(0, 194, 255, 0.14);
+  --color-accent-ring-soft: rgba(0, 194, 255, 0.15);
+  --color-accent-row-soft: rgba(0, 194, 255, 0.06);
+  --color-accent-row-border: rgba(0, 194, 255, 0.12);
+
+  --color-success: #3cf7c2;
+  --color-success-bg-start: #183b34;
+  --color-success-bg-end: #122d28;
+  --color-success-bg-hover-start: #205147;
+  --color-success-bg-hover-end: #173a34;
+  --color-success-text: #c9fff1;
+
+  --color-danger: #ff6b6b;
+  --color-danger-bg-start: #3a2228;
+  --color-danger-bg-end: #2a191f;
+  --color-danger-bg-hover-start: #502d35;
+  --color-danger-bg-hover-end: #361f25;
+
+  --color-warning: #ffd166;
+  --color-warning-bg-soft: rgba(255, 209, 102, 0.08);
+
+  --surface-overlay-top-left: radial-gradient(circle at top left, rgba(0, 194, 255, 0.08), transparent 28%);
+  --surface-overlay-top-right: radial-gradient(circle at top right, rgba(78, 255, 196, 0.06), transparent 22%);
+  --surface-body-bg: var(--color-bg-app);
+
+  --surface-login-bg: rgba(13, 22, 35, 0.92);
+  --surface-topbar-bg: rgba(8, 16, 26, 0.88);
+  --surface-panel-bg: linear-gradient(180deg, rgba(18, 31, 47, 0.96) 0%, rgba(12, 22, 35, 0.96) 100%);
+  --surface-session-card-bg: linear-gradient(135deg, rgba(24, 44, 66, 0.95), rgba(17, 31, 48, 0.95));
+  --surface-session-card-hover-bg: linear-gradient(135deg, rgba(31, 56, 82, 0.98), rgba(21, 39, 59, 0.98));
+  --surface-session-card-active-bg: linear-gradient(135deg, rgba(16, 58, 78, 0.95), rgba(17, 35, 54, 0.98));
+  --surface-session-summary-bg: linear-gradient(180deg, rgba(17, 32, 49, 0.95), rgba(13, 24, 37, 0.95));
+  --surface-empty-bg: rgba(255, 255, 255, 0.02);
+  --surface-table-wrap-bg: rgba(255, 255, 255, 0.015);
+  --surface-table-head-bg: rgba(255, 255, 255, 0.02);
+  --surface-table-row-hover-bg: rgba(255, 255, 255, 0.03);
+  --surface-input-bg: #102033;
+  --surface-input-focus-bg: #132840;
+  --surface-input-edit-bg: #0f1b2a;
+  --surface-button-bg: linear-gradient(180deg, #1a314b, #13263b);
+  --surface-button-hover-bg: linear-gradient(180deg, #21405f, #17304a);
+  --surface-button-accent-bg: linear-gradient(180deg, var(--color-accent), #00a8df);
+  --surface-button-accent-hover-bg: linear-gradient(180deg, #35d7ff, #0abcf1);
+  --surface-button-logout-bg: linear-gradient(180deg, #18293d, #121f2f);
+  --surface-button-logout-hover-bg: linear-gradient(180deg, #20344c, #16273a);
+  --surface-button-edit-bg: linear-gradient(180deg, #18344a, #132738);
+  --surface-button-edit-hover-bg: linear-gradient(180deg, #20435d, #183245);
+  --surface-button-danger-bg: linear-gradient(180deg, var(--color-danger-bg-start), var(--color-danger-bg-end));
+  --surface-button-danger-hover-bg: linear-gradient(180deg, var(--color-danger-bg-hover-start), var(--color-danger-bg-hover-end));
+  --surface-button-success-bg: linear-gradient(180deg, var(--color-success-bg-start), var(--color-success-bg-end));
+  --surface-button-success-hover-bg: linear-gradient(180deg, var(--color-success-bg-hover-start), var(--color-success-bg-hover-end));
+
+  --shadow-login: 0 20px 50px var(--color-shadow);
+  --shadow-panel: 0 12px 30px var(--color-shadow);
+  --shadow-card-hover: 0 10px 24px var(--color-shadow-soft);
+  --shadow-accent-button: 0 8px 18px var(--color-accent-glow-soft);
+  --shadow-accent-button-hover: 0 10px 22px var(--color-accent-glow);
+  --shadow-title-glow: 0 0 18px var(--color-accent-glow);
+
+  --border-inset-soft: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --border-table-row: rgba(255, 255, 255, 0.05);
+  --border-edit-input: rgba(255, 255, 255, 0.14);
+  --border-driver-form-top: rgba(255, 255, 255, 0.06);
+
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 12px;
+  --radius-pill: 999px;
+  --radius-card: 16px;
+
+  --blur-sm: 8px;
+  --blur-md: 12px;
+  --blur-lg: 14px;
+
+  --transition-fast: 0.18s ease;
+  --transition-normal: 0.28s ease;
+} */
 
 * {
   box-sizing: border-box;
@@ -41,15 +365,15 @@ body {
   height: 100%;
   margin: 0;
   font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: #0b1017;
+  background: var(--surface-body-bg);
   color: var(--color-text-primary);
 }
 
 body {
   background:
-    radial-gradient(circle at top left, rgba(255, 91, 46, 0.08), transparent 28%),
-    radial-gradient(circle at top right, rgba(0, 174, 255, 0.08), transparent 22%),
-    linear-gradient(180deg, #0b1017 0%, #111927 100%);
+    var(--surface-overlay-top-left),
+    var(--surface-overlay-top-right),
+    var(--surface-body-bg);
 }
 
 /* LOGIN */
@@ -70,11 +394,11 @@ body {
   display: flex;
   gap: 0.75rem;
   padding: 1.2rem;
-  background: rgba(16, 23, 34, 0.92);
+  background: var(--surface-login-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: 0 20px 50px var(--color-shadow);
-  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-login);
+  backdrop-filter: blur(var(--blur-md));
 }
 
 #access-key {
@@ -83,7 +407,7 @@ body {
 
 #error-message {
   margin: 0;
-  color: #ff8c9b;
+  color: var(--color-text-danger-message);
   min-height: 1.2rem;
   font-size: 0.95rem;
 }
@@ -104,8 +428,8 @@ body {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--color-border);
-  background: rgba(10, 15, 23, 0.88);
-  backdrop-filter: blur(14px);
+  background: var(--surface-topbar-bg);
+  backdrop-filter: blur(var(--blur-lg));
 }
 
 .top-bar-inner {
@@ -131,9 +455,9 @@ body {
   width: 64px;
   height: 4px;
   margin-top: 0.45rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-accent), #ffd166);
-  box-shadow: 0 0 18px var(--color-accent-glow);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-warning));
+  box-shadow: var(--shadow-title-glow);
 }
 
 /* LAYOUT */
@@ -159,18 +483,15 @@ body {
 /* PANELS */
 
 .panel {
-  background:
-    linear-gradient(180deg, rgba(24, 32, 45, 0.96) 0%, rgba(16, 22, 33, 0.96) 100%);
+  background: var(--surface-panel-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 1.15rem;
-  box-shadow:
-    0 12px 30px var(--color-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  box-shadow: var(--shadow-panel), var(--border-inset-soft);
   display: flex;
   flex-direction: column;
   min-height: 0;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(var(--blur-sm));
 }
 
 .panel-header {
@@ -216,16 +537,15 @@ body {
 }
 
 .sessions-list-wrap::-webkit-scrollbar-thumb {
-  background: #2b3b50;
-  border-radius: 999px;
+  background: var(--color-bg-active);
+  border-radius: var(--radius-pill);
 }
 
 .session-card {
   flex: 1;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background:
-    linear-gradient(135deg, rgba(38, 49, 68, 0.95), rgba(24, 33, 46, 0.95));
+  border-radius: var(--radius-card);
+  background: var(--surface-session-card-bg);
   color: var(--color-text-primary);
   padding: 1rem 1.05rem;
   text-align: left;
@@ -244,19 +564,17 @@ body {
 
 .session-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 91, 46, 0.45);
-  background:
-    linear-gradient(135deg, rgba(45, 59, 82, 0.98), rgba(28, 39, 55, 0.98));
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  border-color: var(--color-border-accent-strong);
+  background: var(--surface-session-card-hover-bg);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .session-card--active {
   border-color: var(--color-accent);
-  background:
-    linear-gradient(135deg, rgba(65, 43, 31, 0.95), rgba(30, 38, 50, 0.98));
+  background: var(--surface-session-card-active-bg);
   box-shadow:
-    0 0 0 1px rgba(255, 91, 46, 0.15),
-    0 0 24px rgba(255, 91, 46, 0.12);
+    0 0 0 1px var(--color-accent-ring-soft),
+    0 0 24px var(--color-accent-glow-soft);
 }
 
 .session-card-name {
@@ -273,10 +591,10 @@ body {
 
 .session-remove-btn {
   padding: 0 1rem;
-  border: 1px solid rgba(255, 92, 115, 0.25);
-  border-radius: 16px;
-  background: linear-gradient(180deg, #3e2127, #30181c);
-  color: #ffd7de;
+  border: 1px solid var(--color-border-danger-soft);
+  border-radius: var(--radius-card);
+  background: var(--surface-button-danger-bg);
+  color: var(--color-text-danger-soft);
   cursor: pointer;
   flex-shrink: 0;
   transition:
@@ -287,8 +605,8 @@ body {
 
 .session-remove-btn:hover {
   transform: translateY(-1px);
-  background: linear-gradient(180deg, #54292f, #3c1c22);
-  border-color: rgba(255, 92, 115, 0.45);
+  background: var(--surface-button-danger-hover-bg);
+  border-color: var(--color-border-danger-strong);
 }
 
 /* DETAIL AREA */
@@ -307,7 +625,7 @@ body {
   margin-bottom: 1rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: linear-gradient(180deg, rgba(23, 32, 46, 0.95), rgba(18, 25, 36, 0.95));
+  background: var(--surface-session-summary-bg);
 }
 
 .session-summary p {
@@ -329,14 +647,14 @@ body {
   padding: 0.95rem 1rem;
   border-radius: var(--radius-md);
   border: 1px dashed var(--color-border-strong);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-empty-bg);
   color: var(--color-text-muted);
 }
 
 #session-lock-message {
-  color: #ffd28a;
-  border-color: rgba(255, 191, 71, 0.35);
-  background: rgba(255, 191, 71, 0.08);
+  color: var(--color-text-warning-soft);
+  border-color: var(--color-border-warning-soft);
+  background: var(--color-warning-bg-soft);
 }
 
 /* DRIVERS */
@@ -363,7 +681,7 @@ body {
   overflow: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--surface-table-wrap-bg);
 }
 
 .drivers-table {
@@ -375,7 +693,7 @@ body {
 .drivers-table td {
   padding: 0.85rem 0.9rem;
   text-align: left;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--border-table-row);
 }
 
 .drivers-table th {
@@ -384,7 +702,7 @@ body {
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface-table-head-bg);
 }
 
 .drivers-table tbody tr {
@@ -392,7 +710,7 @@ body {
 }
 
 .drivers-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-table-row-hover-bg);
 }
 
 .driver-name,
@@ -409,7 +727,7 @@ body {
 
 .driver-actions button {
   padding: 0.5rem 0.8rem;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-weight: 600;
   transition:
     transform var(--transition-fast),
@@ -422,33 +740,33 @@ body {
 }
 
 .edit-driver-btn {
-  border-color: rgba(255, 91, 46, 0.35);
-  background: linear-gradient(180deg, #3a2a23, #2a201b);
+  border-color: var(--color-border-accent-soft);
+  background: var(--surface-button-edit-bg);
   color: #ffd8cc;
 }
 
 .edit-driver-btn:hover {
-  background: linear-gradient(180deg, #4b342a, #34241d);
+  background: var(--surface-button-edit-hover-bg);
 }
 
 .remove-driver-btn {
-  border-color: rgba(255, 92, 115, 0.25);
-  background: linear-gradient(180deg, #3e2127, #30181c);
-  color: #ffd7de;
+  border-color: var(--color-border-danger-soft);
+  background: var(--surface-button-danger-bg);
+  color: var(--color-text-danger-soft);
 }
 
 .remove-driver-btn:hover {
-  background: linear-gradient(180deg, #54292f, #3c1c22);
+  background: var(--surface-button-danger-hover-bg);
 }
 
 .save-driver-btn {
-  border-color: rgba(40, 199, 111, 0.3);
-  background: linear-gradient(180deg, #1d3a2a, #162c20);
-  color: #c9ffe0;
+  border-color: var(--color-border-success-soft);
+  background: var(--surface-button-success-bg);
+  color: var(--color-success-text);
 }
 
 .save-driver-btn:hover {
-  background: linear-gradient(180deg, #245034, #193727);
+  background: var(--surface-button-success-hover-bg);
 }
 
 .cancel-driver-btn {
@@ -462,19 +780,19 @@ body {
 }
 
 .driver-row--editing {
-  background: rgba(255, 91, 46, 0.06);
+  background: var(--color-accent-row-soft);
 }
 
 .driver-row--editing td {
-  border-bottom-color: rgba(255, 91, 46, 0.12);
+  border-bottom-color: var(--color-accent-row-border);
 }
 
 .driver-row--editing input {
   width: 100%;
   padding: 0.62rem 0.7rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 10px;
-  background: #111923;
+  border: 1px solid var(--border-edit-input);
+  border-radius: var(--radius-sm);
+  background: var(--surface-input-edit-bg);
   color: var(--color-text-primary);
 }
 
@@ -518,8 +836,8 @@ body {
 input {
   padding: 0.78rem 0.9rem;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: #121a25;
+  border-radius: var(--radius-xl);
+  background: var(--surface-input-bg);
   color: var(--color-text-primary);
   font: inherit;
   transition:
@@ -529,21 +847,21 @@ input {
 }
 
 input::placeholder {
-  color: #72849a;
+  color: var(--color-placeholder);
 }
 
 input:focus {
   outline: none;
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 4px rgba(255, 91, 46, 0.14);
-  background: #16202d;
+  box-shadow: 0 0 0 4px var(--color-accent-glow-strong);
+  background: var(--surface-input-focus-bg);
 }
 
 button {
   padding: 0.78rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: linear-gradient(180deg, #202d3d, #182230);
+  border-radius: var(--radius-xl);
+  background: var(--surface-button-bg);
   color: var(--color-text-primary);
   font: inherit;
   font-weight: 700;
@@ -557,36 +875,36 @@ button {
 
 button:hover {
   transform: translateY(-1px);
-  background: linear-gradient(180deg, #27384d, #1d2a3a);
+  background: var(--surface-button-hover-bg);
 }
 
 #add-session-btn,
 #add-driver-btn,
 #login-btn {
-  border-color: rgba(255, 91, 46, 0.35);
-  background: linear-gradient(180deg, var(--color-accent), #e14e23);
-  color: white;
-  box-shadow: 0 8px 18px rgba(255, 91, 46, 0.2);
+  border-color: var(--color-border-accent-soft);
+  background: var(--surface-button-accent-bg);
+  color: var(--color-text-on-accent);
+  box-shadow: var(--shadow-accent-button);
 }
 
 #add-session-btn:hover,
 #add-driver-btn:hover,
 #login-btn:hover {
-  background: linear-gradient(180deg, #ff6f46, #f45628);
-  box-shadow: 0 10px 22px rgba(255, 91, 46, 0.28);
+  background: var(--surface-button-accent-hover-bg);
+  box-shadow: var(--shadow-accent-button-hover);
 }
 
 #logout-btn {
   padding: 0.65rem 1rem;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: linear-gradient(180deg, #1c2735, #141c27);
+  border-radius: var(--radius-xl);
+  background: var(--surface-button-logout-bg);
   color: var(--color-text-primary);
   cursor: pointer;
 }
 
 #logout-btn:hover {
-  background: linear-gradient(180deg, #253446, #1a2431);
+  background: var(--surface-button-logout-hover-bg);
 }
 
 /* DRIVER FORM */
@@ -594,7 +912,7 @@ button:hover {
 .driver-form-section {
   margin-top: 1.5rem;
   padding-top: 1.2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-driver-form-top);
 }
 
 .driver-form-section h3 {
@@ -656,4 +974,76 @@ button:hover {
   .driver-actions button {
     width: 100%;
   }
+}
+
+.panel {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+.session-card,
+.session-remove-btn,
+button {
+  letter-spacing: 0.02em;
+}
+
+button {
+  text-transform: uppercase;
+  font-size: 0.92rem;
+}
+
+#add-session-btn,
+#add-driver-btn,
+#login-btn {
+  border-width: 1px;
+}
+
+.session-card--active {
+  transform: translateY(-1px);
+}
+
+.panel,
+.session-card,
+.drivers-table-wrap,
+.session-summary {
+  border-radius: var(--radius-card);
+}
+
+.panel,
+.drivers-table-wrap,
+.session-summary {
+  box-shadow:
+    var(--shadow-panel),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+button {
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.88rem;
+  border-width: 1px;
+}
+
+#add-session-btn,
+#add-driver-btn,
+#login-btn {
+  color: #22170a;
+  font-weight: 800;
+}
+
+.session-card {
+  border-left: 4px solid transparent;
+}
+
+.session-card--active {
+  border-left-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent-ring-soft);
+}
+
+.panel-title,
+.page-title,
+#drivers-heading,
+.driver-form-section h3 {
+  letter-spacing: 0.05em;
 }
