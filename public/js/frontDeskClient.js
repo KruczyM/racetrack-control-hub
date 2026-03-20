@@ -2,10 +2,15 @@ class FrontDeskClient {
     sessionList = [];
     currentActiveSessionId = null;
     editingDriverId = null;
+    // localStorage keys used to restore the selected session and edited driver after refresh
+    selectedSessionStorageKey = 'frontDeskSelectedSessionId';
+    editingDriverStorageKey = 'frontDeskEditingDriverId';
 
     init = () => {
         socket.on('front-desk:state', (state) => {
             this.sessionList = Array.isArray(state.upcomingSessions) ? state.upcomingSessions : [];
+            this.syncSelectedSession();
+            this.syncEditingDriver();
             this.renderSessions();
             this.renderSessionDetails();
 
@@ -16,6 +21,80 @@ class FrontDeskClient {
                 }
             });
         });
+    };
+
+    getStoredSessionId = () => {
+        return window.localStorage.getItem(this.selectedSessionStorageKey);
+    };
+
+    saveSelectedSession = (sessionId) => {
+        if (!sessionId) {
+            window.localStorage.removeItem(this.selectedSessionStorageKey);
+            return;
+        }
+
+        window.localStorage.setItem(this.selectedSessionStorageKey, sessionId);
+    };
+
+    getStoredEditingDriverId = () => {
+        return window.localStorage.getItem(this.editingDriverStorageKey);
+    };
+
+    saveEditingDriver = (driverId) => {
+        if (!driverId) {
+            window.localStorage.removeItem(this.editingDriverStorageKey);
+            return;
+        }
+
+        window.localStorage.setItem(this.editingDriverStorageKey, driverId);
+    };
+
+    syncSelectedSession = () => {
+        // Keep the selected session only if it still exists in the current state.
+        // Otherwise restore it from localStorage or clear the selection.
+        const sessionIds = new Set(this.sessionList.map((session) => session.id));
+        const storedSessionId = this.getStoredSessionId();
+
+        if (this.currentActiveSessionId && sessionIds.has(this.currentActiveSessionId)) {
+            this.saveSelectedSession(this.currentActiveSessionId);
+            return;
+        }
+
+        if (storedSessionId && sessionIds.has(storedSessionId)) {
+            this.currentActiveSessionId = storedSessionId;
+            return;
+        }
+
+        this.currentActiveSessionId = null;
+        this.saveSelectedSession(null);
+    };
+
+    syncEditingDriver = () => {
+        const activeSession = this.getActiveSession();
+
+        // Editing can only be restored for drivers that still belong to the active session.
+        // Clear it when there is no active session or the driver list is unavailable.
+        if (!activeSession || !Array.isArray(activeSession.drivers)) {
+            this.editingDriverId = null;
+            this.saveEditingDriver(null);
+            return;
+        }
+
+        const driverIds = new Set(activeSession.drivers.map((driver) => driver.id));
+        const storedEditingDriverId = this.getStoredEditingDriverId();
+
+        if (this.editingDriverId && driverIds.has(this.editingDriverId)) {
+            this.saveEditingDriver(this.editingDriverId);
+            return;
+        }
+
+        if (storedEditingDriverId && driverIds.has(storedEditingDriverId)) {
+            this.editingDriverId = storedEditingDriverId;
+            return;
+        }
+
+        this.editingDriverId = null;
+        this.saveEditingDriver(null);
     };
 
     getActiveSession = () => {
@@ -53,6 +132,8 @@ class FrontDeskClient {
                 }
 
                 this.currentActiveSessionId = session.id;
+                this.saveSelectedSession(session.id);
+                this.syncEditingDriver();
                 this.renderSessions();
                 this.renderSessionDetails();
             });
@@ -157,6 +238,7 @@ class FrontDeskClient {
         editButton.innerText = 'Edit';
         editButton.addEventListener('click', () => {
             this.editingDriverId = driver.id;
+            this.saveEditingDriver(driver.id);
             this.renderSessionDetails();
         });
 
@@ -221,6 +303,7 @@ class FrontDeskClient {
         cancelButton.innerText = 'Cancel';
         cancelButton.addEventListener('click', () => {
             this.editingDriverId = null;
+            this.saveEditingDriver(null);
             this.renderSessionDetails();
         });
         actionsCell.appendChild(cancelButton);
