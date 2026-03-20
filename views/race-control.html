@@ -46,30 +46,29 @@
             <div class="section-header">
               <h3 id="drivers-heading">Drivers</h3>
             </div>
-            <div class="drivers-table-wrap">
-              <table class="drivers-table">
-                <thead>
-                  <tr>
-                    <th>Name</th>
-                    <th>Car</th>
-                  </tr>
-                </thead>
-                <tbody id="drivers-table-body">
-                   <tr class="driver-row" data-driver-id="driver-1">
-                    <td class="driver-name">TEST</td>
-                    <td class="driver-car">5</td>
-                     </tr>
-                    <tr class="driver-row" data-driver-id="driver-2">
-                    <td class="driver-name">TEST2</td>
-                    <td class="driver-car">8</td>
-                    </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-        </div>
-      </section>
+            <div class="drivers-grid-wrap">
+              <div class="drivers-grid-head" aria-hidden="true">
+                <span>Name</span>
+                <span>Car</span>
+                <span class="text-center">Actions</span>
+              </div>
+              <div id="drivers-list" class="drivers-list">
+                    <div class="driver-item">
+                     <span class="driver-name">TEST</span>
+                    <span class="driver-car">1</span>
+                    </div>
 
+                    <div class="driver-item">
+                    <span class="driver-name">Driver2</span>
+                    <span class="driver-car">7</span>
+                    </div>
+              </div>
+              </div>
+          </section>
+            </div>
+      </section>
+        
+      
       <section class="race-ongoing hidden" id="race-ongoing">
       
           <form class="control-grid" id="control-race" >
