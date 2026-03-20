@@ -2,26 +2,101 @@
 <html>
 <head>
   <title>Race Control</title>
+  <link rel="stylesheet" href="/css/front-desk.css" />
+  <link rel="stylesheet" href="/css/race-control.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body data-role="race-control">
 
-<h1>Race Control</h1>
-
 <div id="login-container">
-    <input id="access-key" placeholder="password">
-    <button id="login-btn" onclick="loginHandler('race-control')">Login</button>
+    <div>
+    <input id="access-key" type="password" placeholder="Access key" />
+    <button id="login-btn" type="button" onclick="loginHandler('race-control')">Login</button>
+    </div>
     <p id="error-message"></p>
 </div>
 
+<div class="front-desk-page" id="display-view" style="display: none;">
+<header class="top-bar" id="top-bar">
+  <div class="top-bar-inner">
+    <h1 class="page-title">RaceControl</h1>
+    <button id="logout-btn" type="button" onclick="logout()">Logout</button>
+  </div>
+</header>
 
-<div id="display-view" style="display: none;">
-  <p>Link is working.</p>
-  <button onclick="logout()">Logout</button>
+<main class="race-view-section">
+
+  <section class="driver-form-section" id="driver-form-section">
+     <form id="start-race" class="form-block">
+       <button id="add-driver-btn" type="submit" onclick="showRace(event)">Start race</button>
+        </form>
+  </section>
+
+  <section class="panel details-panel" id="details-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Session Details</h2>
+        </div>
+
+        <div id="session-detail-content" >
+          <div class="session-summary">
+            <p><strong>Session:</strong> <span id="detail-session-name">-</span></p>
+            <p><strong>Status:</strong> <span id="detail-session-status">-</span></p>
+            <p id="no next race" class="empty-state">No coming races</p>
+          </div>
+
+          <section class="drivers-section">
+            <div class="section-header">
+              <h3 id="drivers-heading">Drivers</h3>
+            </div>
+            <div class="drivers-table-wrap">
+              <table class="drivers-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Car</th>
+                  </tr>
+                </thead>
+                <tbody id="drivers-table-body">
+                   <tr class="driver-row" data-driver-id="driver-1">
+                    <td class="driver-name">TEST</td>
+                    <td class="driver-car">5</td>
+                     </tr>
+                    <tr class="driver-row" data-driver-id="driver-2">
+                    <td class="driver-name">TEST2</td>
+                    <td class="driver-car">8</td>
+                    </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="race-ongoing hidden" id="race-ongoing">
+      
+          <form class="control-grid" id="control-race" >
+          <button type="button" class="btn-control" id="safe">Safe</button>
+          <button type="button" class="btn-control" id="danger">Danger</button>
+          <button type="button" class="btn-control" id="hazard">Hazard</button>
+          <button type="button" class="btn-control btn-finish" id="finish" onclick="showEndSession(event)">Finish</button>
+          </form>
+       
+      </section>
+
+      <section class="end-session hidden" id="end-session">
+          <form id="start-race" class="form-block">
+          <button id="add-driver-btn" type="submit" onclick="showStart(event)">End session</button>
+          </form>
+       
+      </section>
+
+</main>
+
+
 </div>
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/loginHandler.js"></script>
 <script src="/js/raceControlClient.js"></script>
-
 
 
 </body>
