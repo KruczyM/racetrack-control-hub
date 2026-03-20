@@ -39,13 +39,16 @@ const logoutSocket = () => {
     window.socket = null;
 }
 
-const checkSession = async (role) => {
+const checkSession = async (role, initFunction) => {
     try {
         const response = await fetch(`/auth/${role}`);
 
         if (response.ok) {
             showLoggedInState();
             initializeSocket();
+            if (typeof initFunction === "function") {
+                initFunction();
+            }
             return;
         }
 
@@ -60,7 +63,7 @@ const checkSession = async (role) => {
 };
 
 
-const loginHandler = async (role) => {
+const loginHandler = async (role, initFunction) => {
 
     const keyInput = document.getElementById('access-key').value;
 
@@ -78,7 +81,7 @@ const loginHandler = async (role) => {
             showLoggedOutState(data.message || "Login failed.");
             return;
         }
-        await checkSession(role);
+        await checkSession(role, initFunction);
 
     } catch (error) {
         console.log(error);
@@ -89,6 +92,11 @@ const loginHandler = async (role) => {
 async function logout() {
 
     logoutSocket();
+
+    if (pageRole === 'front-desk') {
+        window.localStorage.removeItem('frontDeskSelectedSessionId');
+        window.localStorage.removeItem('frontDeskEditingDriverId');
+    }
 
     try {
         const response = await fetch('/auth/logout', {
@@ -106,6 +114,15 @@ async function logout() {
 
 const pageRole = document.body.dataset.role;
 
+const roleInitializers = {
+    "front-desk": () => frontDeskClient.init(),
+    "race-control": () => raceControlClient.init(),
+    "lap-line-tracker": () => lapLineTrackerClient.init()
+};
+
+const pageInitializer = roleInitializers[pageRole];
+
+
 if (pageRole) {
-    checkSession(pageRole);
+    checkSession(pageRole, pageInitializer);
 }
