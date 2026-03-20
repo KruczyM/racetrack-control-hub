@@ -26,13 +26,11 @@
 
 <main class="race-view-section">
 
-  <section class="driver-form-section" id="driver-form-section">
-     <form id="start-race" class="form-block">
-       <button id="add-driver-btn" type="submit" onclick="showRace(event)">Start race</button>
+  <section class="driver-form-section" id="start-session">
+     <form id="start-section-form" class="form-block">
+       <button id="start-race-btn" type="button" onclick="updateUI('RACE')">Start race</button>
         </form>
-  </section>
 
-  <section class="panel details-panel" id="details-panel">
         <div class="panel-header">
           <h2 class="panel-title">Session Details</h2>
         </div>
@@ -41,7 +39,7 @@
           <div class="session-summary">
             <p><strong>Session:</strong> <span id="detail-session-name">-</span></p>
             <p><strong>Status:</strong> <span id="detail-session-status">-</span></p>
-            <p id="no next race" class="empty-state">No coming races</p>
+            <p id="no-next-race" class="empty-state">No coming races</p>
           </div>
 
           <section class="drivers-section">
@@ -75,23 +73,22 @@
       <section class="race-ongoing hidden" id="race-ongoing">
       
           <form class="control-grid" id="control-race" >
-          <button type="button" class="btn-control" id="safe">Safe</button>
-          <button type="button" class="btn-control" id="danger">Danger</button>
-          <button type="button" class="btn-control" id="hazard">Hazard</button>
-          <button type="button" class="btn-control btn-finish" id="finish" onclick="showEndSession(event)">Finish</button>
+          <button type="button" class="btn-control" id="safe-btn">Safe</button>
+          <button type="button" class="btn-control" id="danger-btn">Danger</button>
+          <button type="button" class="btn-control" id="hazard-btn">Hazard</button>
+          <button type="button" class="btn-control btn-finish" id="finish-btn" onclick="updateUI('END')">Finish</button>
           </form>
        
       </section>
 
       <section class="end-session hidden" id="end-session">
-          <form id="start-race" class="form-block">
-          <button id="add-driver-btn" type="submit" onclick="showStart(event)">End session</button>
+          <form id="end-session-form" class="form-block">
+          <button id="end-session-btn" type="button" onclick="updateUI('PRE')">End session</button>
           </form>
        
       </section>
 
 </main>
-
 
 </div>
 <script src="/socket.io/socket.io.js"></script>

@@ -32,6 +32,15 @@
     font-size: 1.2rem;
 }
 
+#start-race-btn,
+#end-session-btn {
+  border-color: rgba(255, 91, 46, 0.35);
+  background: linear-gradient(180deg, var(--color-accent), #e14e23);
+  color: white;
+  box-shadow: 0 8px 18px rgba(255, 91, 46, 0.2);
+}
+
+
 @media (min-width: 800px) {
     .control-grid {
         grid-template-columns: 1fr 1fr 1fr;
