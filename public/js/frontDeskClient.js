@@ -1,1 +1,247 @@
-//
+class FrontDeskClient {
+    sessionList = [];
+    currentActiveSessionId = null;
+    editingDriverId = null;
+
+    init = () => {
+        socket.on('front-desk:state', (state) => {
+            this.sessionList = Array.isArray(state.upcomingSessions) ? state.upcomingSessions : [];
+            this.renderSessions();
+            this.renderSessionDetails();
+
+            document.getElementById('add-session-btn').addEventListener('click', () => {
+                const sessionName = document.getElementById('session-name-input').value;
+                if (sessionName && sessionName.trim() !== '') {
+                    window.socket.emit('session:create', { name: sessionName.trim() });
+                }
+            });
+        });
+    };
+
+    getActiveSession = () => {
+        return this.sessionList.find(
+            (session) => session.id === this.currentActiveSessionId
+        ) ?? null;
+    };
+
+    renderSessions = () => {
+        const emptyState = document.getElementById('sessions-empty-state');
+        const ulSession = document.getElementById('session-list');
+        const isEmpty = this.sessionList.length === 0;
+
+        emptyState.classList.toggle('hidden', !isEmpty);
+        ulSession.replaceChildren();
+
+        if (isEmpty) {
+            return;
+        }
+
+        this.sessionList.forEach((session) => {
+            let li = document.createElement('li');
+            li.className = 'session-list-item';
+            li.id = session.id;
+            ulSession.appendChild(li);
+
+            let button = document.createElement('button');
+            button.classList.add('session-card');
+            button.classList.toggle('session-card--active', session.id === this.currentActiveSessionId);
+            button.type = 'button';
+
+            button.addEventListener('click', () => {
+                if (session.id === this.currentActiveSessionId) {
+                    return;
+                }
+
+                this.currentActiveSessionId = session.id;
+                this.renderSessions();
+                this.renderSessionDetails();
+            });
+
+            li.appendChild(button);
+
+            let spanName = document.createElement('span');
+            spanName.className = 'session-card-name';
+            spanName.innerText = session.name;
+            button.appendChild(spanName);
+
+            let spanAmount = document.createElement('span');
+            spanAmount.className = 'session-card-meta';
+            spanAmount.innerText = Array.isArray(session.drivers) ? session.drivers.length : 0;
+            button.appendChild(spanAmount);
+
+            let buttonRemove = document.createElement('button');
+            buttonRemove.className = 'session-remove-btn';
+            buttonRemove.type = 'button';
+            buttonRemove.innerText = 'Delete';
+
+            buttonRemove.addEventListener('click', () => {
+                socket.emit('session:remove', session.id);
+            });
+
+            li.appendChild(buttonRemove);
+        });
+    };
+
+    renderSessionDetails = () => {
+        const emptyDetails = document.getElementById('no-session-selected');
+        const detailsContainer = document.getElementById('session-detail-content');
+        const detailSessionName = document.getElementById('detail-session-name');
+        const detailSessionStatus = document.getElementById('detail-session-status');
+        const activeSession = this.getActiveSession();
+        const hasActiveSession = activeSession !== null;
+
+        emptyDetails.classList.toggle('hidden', hasActiveSession);
+        detailsContainer.classList.toggle('hidden', !hasActiveSession);
+
+        if (!hasActiveSession) {
+            detailSessionName.innerText = '-';
+            detailSessionStatus.innerText = '-';
+            return;
+        }
+
+        detailSessionName.innerText = activeSession.name;
+        detailSessionStatus.innerText = activeSession.phase;
+
+        this.renderDrivers();
+    };
+
+    renderDrivers = () => {
+        const activeSession = this.getActiveSession();
+        const hasActiveSession = activeSession !== null;
+        const hasDrivers = hasActiveSession && Array.isArray(activeSession.drivers) && activeSession.drivers.length > 0;
+        const emptyDriverState = document.getElementById('drivers-empty-state');
+        const driversList = document.getElementById('drivers-list');
+
+        emptyDriverState.classList.toggle('hidden', hasDrivers);
+        driversList.replaceChildren();
+
+        if (!hasActiveSession) {
+            return;
+        }
+
+        activeSession.drivers.forEach((driver) => {
+            if (driver.id === this.editingDriverId) {
+                this.createDriverEditRow(driver);
+            } else {
+                this.createDriverViewRow(driver);
+            }
+        });
+
+
+    }
+
+    createDriverViewRow = (driver) => {
+        const driversList = document.getElementById('drivers-list');
+        let row = document.createElement('div');
+        row.className = 'driver-row';
+        row.dataset.driverId = driver.id;
+
+        driversList.appendChild(row);
+
+        let nameCell = document.createElement('div');
+        nameCell.className = 'driver-cell driver-name';
+        nameCell.innerText = driver.name;
+        row.appendChild(nameCell);
+
+        let carCell = document.createElement('div');
+        carCell.className = 'driver-cell driver-car';
+        carCell.innerText = driver.carNumber;
+        row.appendChild(carCell);
+
+        let actionsCell = document.createElement('div');
+        actionsCell.className = 'driver-cell driver-actions';
+
+        let editButton = document.createElement('button');
+        editButton.type = 'button';
+        editButton.className = 'edit-driver-btn';
+        editButton.innerText = 'Edit';
+        editButton.addEventListener('click', () => {
+            this.editingDriverId = driver.id;
+            this.renderSessionDetails();
+        });
+
+        actionsCell.appendChild(editButton);
+
+        let removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'remove-driver-btn';
+        removeButton.innerText = 'Remove';
+        removeButton.addEventListener('click', () => {
+            socket.emit('driver:remove', {
+                sessionId: this.currentActiveSessionId,
+                driverId: driver.id,
+            });
+        });
+
+        actionsCell.appendChild(removeButton);
+
+        row.appendChild(actionsCell);
+    };
+
+    createDriverEditRow = (driver) => {
+        const driversList = document.getElementById('drivers-list');
+        let row = document.createElement('div');
+        row.className = 'driver-row driver-row--editing';
+        row.dataset.driverId = driver.id;
+
+        driversList.appendChild(row);
+
+        let nameCell = document.createElement('div');
+        nameCell.className = 'driver-cell';
+        let nameInput = document.createElement('input');
+        nameInput.className = 'driver-edit-name';
+        nameInput.type = 'text';
+        nameInput.value = driver.name;
+        nameCell.appendChild(nameInput);
+        row.appendChild(nameCell);
+
+        let carCell = document.createElement('div');
+        carCell.className = 'driver-cell';
+        let carInput = document.createElement('input');
+        carInput.className = 'driver-edit-car';
+        carInput.type = 'number';
+        carInput.value = driver.carNumber;
+        carInput.min = 1;
+        carInput.max = 8;
+        carCell.appendChild(carInput);
+        row.appendChild(carCell);
+
+        let actionsCell = document.createElement('div');
+        actionsCell.className = 'driver-cell driver-actions';
+
+        let saveButton = document.createElement('button');
+        saveButton.type = 'button';
+        saveButton.className = 'save-driver-btn';
+        saveButton.innerText = 'Save';
+        actionsCell.appendChild(saveButton);
+
+        let cancelButton = document.createElement('button');
+        cancelButton.type = 'button';
+        cancelButton.className = 'cancel-driver-btn';
+        cancelButton.innerText = 'Cancel';
+        cancelButton.addEventListener('click', () => {
+            this.editingDriverId = null;
+            this.renderSessionDetails();
+        });
+        actionsCell.appendChild(cancelButton);
+
+        row.appendChild(actionsCell);
+
+        let errorMessage = document.createElement('p');
+        errorMessage.id = `driver-edit-error-${driver.id}`;
+        errorMessage.className = 'error-message error-message--inline hidden';
+        errorMessage.setAttribute('role', 'alert');
+        row.appendChild(errorMessage);
+    };
+
+}
+
+const frontDeskClient = new FrontDeskClient();
+
+document.getElementById('login-btn').addEventListener('click', () => {
+    loginHandler('front-desk', () => frontDeskClient.init());
+});
+
+document.getElementById('logout-btn').addEventListener('click', () => {
+    logout();
+});
