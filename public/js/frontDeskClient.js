@@ -2,6 +2,8 @@ class FrontDeskClient {
     sessionList = [];
     currentActiveSessionId = null;
     editingDriverId = null;
+    errorAddSession = false;
+
     // localStorage keys used to restore the selected session and edited driver after refresh
     selectedSessionStorageKey = 'frontDeskSelectedSessionId';
     editingDriverStorageKey = 'frontDeskEditingDriverId';
@@ -13,13 +15,24 @@ class FrontDeskClient {
             this.syncEditingDriver();
             this.renderSessions();
             this.renderSessionDetails();
-
-            document.getElementById('add-session-btn').addEventListener('click', () => {
-                const sessionName = document.getElementById('session-name-input').value;
-                if (sessionName && sessionName.trim() !== '') {
-                    window.socket.emit('session:create', { name: sessionName.trim() });
-                }
-            });
+        });
+        document.getElementById('add-session-btn').addEventListener('click', () => {
+            const sessionName = document.getElementById('session-name-input').value;
+            // if (sessionName.trim() !== '') {
+            //     this.errorAddSession = false;
+            //     let errorMessage = document.getElementById('add-session-error');
+            //     errorMessage.innerText = "Session name can't be empty";
+            //     errorMessage.classList.remove('hidden');
+            // }
+            if ( sessionName ){
+                window.socket.emit('session:create', { name: sessionName.trim() });
+            }
+        });
+        socket.on('front-desk:error', (error) => {
+            this.errorAddSession = true;
+            let errorMessage = document.getElementById('add-session-error');
+            errorMessage.innerText = error.error || 'An error occurred';
+            errorMessage.classList.remove('hidden');
         });
     };
 

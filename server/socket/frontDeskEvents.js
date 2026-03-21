@@ -1,13 +1,19 @@
 import { emitFrontDeskState, emitFrontDeskError } from "./serverEvents.js";
+import { sessionCreate } from "../raceService/sessionService.js";
 
 export const registerSessionEvents = (socket) => {
 
 
     socket.on("session:create", (payload) => {
         console.log("session:create", payload);
-        //whole logic for session creation but from sessionService
+        const result = sessionCreate(payload.name);
 
-        emitFrontDeskState(socket);
+        if (result.success) {
+            emitFrontDeskState(socket);
+        } else {
+            emitFrontDeskError(socket, { error: result.error });
+        }
+
     });
 
     socket.on("session:update", (payload) => {
