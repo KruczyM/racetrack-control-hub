@@ -1,6 +1,6 @@
 import { emitLapTrackerState } from "./serverEvents.js";
 
-export const registerLapEvents = (socket) => {
+export const registerLapEvents = (io, socket) => {
 
     socket.on("lap:crossing", (payload) => {
         console.log("lap:crossing", payload);

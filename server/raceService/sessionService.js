@@ -2,7 +2,7 @@
 import { state } from "./raceState.js";
 
 export function sessionCreate(sessionName) {
-    console.log(sessionName);
+    
     if ( sessionName.trim() === "") {
         return { success: false, error: "Session name can't be empty" };
     }
@@ -18,6 +18,5 @@ export function sessionCreate(sessionName) {
     };
 
     state.upcomingSessions.push(newSession);
-    console.log("Teraz jestem",state.upcomingSessions);
-    return { success: true, sessionList: state.upcomingSessions };
+    return { success: true, sessionList: state.upcomingSessions, session: newSession };
 }

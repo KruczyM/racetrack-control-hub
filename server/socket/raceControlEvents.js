@@ -1,6 +1,6 @@
 import { emitRaceControlState } from "./serverEvents.js";
 
-export const registerRaceControlEvents = (socket) => {
+export const registerRaceControlEvents = (io, socket) => {
 
     socket.on("race:start", (payload) => {
         console.log("race:start", payload);

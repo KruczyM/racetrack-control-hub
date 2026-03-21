@@ -11,19 +11,19 @@
 <body data-role="front-desk">
   <div id="login-container">
     <div>
-    <input id="access-key" type="password" placeholder="Access key" />
-    <button id="login-btn" type="button">Login</button>
+      <input id="access-key" type="password" placeholder="Access key" />
+      <button id="login-btn" type="button">Login</button>
     </div>
     <p id="error-message"></p>
   </div>
 
   <div class="front-desk-page" id="display-view" style="display: none;">
-<header class="top-bar">
-  <div class="top-bar-inner">
-    <h1 class="page-title">Front Desk</h1>
-    <button id="logout-btn" type="button">Logout</button>
-  </div>
-</header>
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <h1 class="page-title">Front Desk</h1>
+        <button id="logout-btn" type="button">Logout</button>
+      </div>
+    </header>
 
     <main class="front-desk-layout">
       <section class="panel sessions-panel">
@@ -31,24 +31,25 @@
           <h2 class="panel-title">Upcoming Sessions</h2>
         </div>
         <div class="sessions-list-wrap">
-        <div class="control-block">
-          <label for="session-name-input">Session name</label>
-          <div class="control-row">
-            <input id="session-name-input" type="text" placeholder="Enter session name" />
-            <button id="add-session-btn" type="button">Add Session</button>
+          <div class="control-block">
+            <label for="session-name-input">Session name</label>
+            <div class="control-row">
+              <input id="session-name-input" type="text" placeholder="Enter session name" />
+              <button id="add-session-btn" type="button">Add Session</button>
+            </div>
+            <p id="add-session-error" class="error-message hidden" role="alert"></p>
+            <p id="add-session-success" class="success-message hidden" role="alert"></p>
           </div>
-          <p id="add-session-error" class="error-message hidden" role="alert"></p>
-        </div>
 
-        <p id="sessions-empty-state" class="empty-state hidden">No upcoming sessions</p>
-        
+          <p id="sessions-empty-state" class="empty-state hidden">No upcoming sessions</p>
+
           <ul id="session-list" class="session-list">
             <!-- Dynamic session items -->
           </ul>
         </div>
         <p id="sessions-list-error" class="error-message hidden" role="alert"></p>
       </section>
-      
+
       <section class="panel details-panel">
         <div class="panel-header">
           <h2 class="panel-title">Session Details</h2>
@@ -57,7 +58,7 @@
         <div id="no-session-selected" class="empty-state">
           Select a session to manage drivers
         </div>
-        
+
         <div id="session-detail-content" class="hidden">
           <div class="session-summary">
             <p><strong>Session:</strong> <span id="detail-session-name">-</span></p>
@@ -88,7 +89,8 @@
 
           <section class="driver-entry-section">
             <h3>Add Driver</h3>
-
+            <p id="add-driver-error" class="error-message hidden" role="alert"></p>
+            <p id="add-driver-success" class="success-message hidden" role="alert"></p>
             <div class="control-block">
               <div class="control-grid">
                 <div class="field">
@@ -103,7 +105,7 @@
               </div>
 
               <button id="add-driver-btn" type="button">Add Driver</button>
-              <p id="add-driver-error" class="error-message hidden" role="alert"></p>
+
             </div>
           </section>
         </div>

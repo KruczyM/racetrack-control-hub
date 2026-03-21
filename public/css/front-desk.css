@@ -687,6 +687,23 @@ body {
   margin-top: 0;
 }
 
+
+.success-message {
+  margin: 0.75rem 0 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--color-border-success-soft);
+  border-radius: var(--radius-md);
+  background: rgba(51, 248, 12, 0.08);
+  color: var(--color-text-success-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.success-message--inline {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
 #session-lock-message {
   color: var(--color-text-warning-soft);
   border-color: var(--color-border-warning-soft);
