@@ -134,6 +134,27 @@
     font-size: 1.2rem;
 }
 
+.control-grid .btn-control {
+    background: none;
+}
+
+.control-grid  #safe-btn {
+    background: #16a34a;
+}
+
+.control-grid  #hazard-btn {
+    background: #facc15;
+}
+
+.control-grid  #danger-btn {
+    background: #dc2626;
+}
+
+.control-grid  #finish-btn {
+    background: var(--surface-button-bg);
+}
+
+
 
 @media (min-width: 600px) {
     .control-grid {
