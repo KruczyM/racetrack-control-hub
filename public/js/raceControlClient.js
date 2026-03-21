@@ -24,3 +24,12 @@ const updateUI = (state) => {
         endSession.classList.remove("hidden");
     }
 }
+
+const raceControlClient = {
+    // loginHandler calls this when it turns on
+    init: () => {
+        console.log("Race Control Client init!");
+        // here comes listeners, dafault is now PRE
+        updateUI('PRE');
+    }
+};

@@ -16,7 +16,7 @@
     <p id="error-message"></p>
 </div>
 
-<div class="front-desk-page" id="display-view" style="display: none;">
+<div class="race-control-page" id="display-view" style="display: none;">
 <header class="top-bar" id="top-bar">
   <div class="top-bar-inner">
     <h1 class="page-title">RaceControl</h1>
@@ -26,8 +26,8 @@
 
 <main class="race-view-section">
 
-  <section class="driver-form-section" id="start-session">
-     <form id="start-section-form" class="form-block">
+  <section class="pre-view-section" id="start-session">
+     <form id="start-section-form" class="race-control-form">
        <button id="start-race-btn" type="button" onclick="updateUI('RACE')">Start race</button>
         </form>
 
@@ -41,28 +41,27 @@
             <p><strong>Status:</strong> <span id="detail-session-status">-</span></p>
             <p id="no-next-race" class="empty-state">No coming races</p>
           </div>
-
+          
           <section class="drivers-section">
             <div class="section-header">
               <h3 id="drivers-heading">Drivers</h3>
             </div>
-            <div class="drivers-grid-wrap">
-              <div class="drivers-grid-head" aria-hidden="true">
-                <span>Name</span>
-                <span>Car</span>
-                <span class="text-center">Actions</span>
+            
+              <div class="rc-drivers-grid-head">
+                <span class="rc-driver-name">Name</span>
+                <span class="rc-driver-car">Car</span> 
               </div>
-              <div id="drivers-list" class="drivers-list">
-                    <div class="driver-item">
-                     <span class="driver-name">TEST</span>
-                    <span class="driver-car">1</span>
+
+              <div id="rc-drivers-list" class="drivers-list">
+                    <div class="rc-driver-item">
+                    <span class="rc-driver-name">TEST</span>
+                    <span class="rc-driver-car">1</span>
                     </div>
 
-                    <div class="driver-item">
-                    <span class="driver-name">Driver2</span>
-                    <span class="driver-car">7</span>
+                    <div class="rc-driver-item">
+                    <span class="rc-driver-name">Driver2</span>
+                    <span class="rc-driver-car">7</span>
                     </div>
-              </div>
               </div>
           </section>
             </div>
@@ -81,7 +80,7 @@
       </section>
 
       <section class="end-session hidden" id="end-session">
-          <form id="end-session-form" class="form-block">
+          <form id="end-session-form" class="race-control-form">
           <button id="end-session-btn" type="button" onclick="updateUI('PRE')">End session</button>
           </form>
        
