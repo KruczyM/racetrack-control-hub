@@ -1,5 +1,6 @@
 const flagSelect = document.querySelector("#flag-select");
 const flagDisplay = document.querySelector("#flag-display");
+const view = document.body.dataset.view;
 
 // let's keep the socket connection for testing purposes but not connect it to the flags yet
 const socket = io({
@@ -12,8 +13,12 @@ socket.on("connect", () => {
     console.log("race flags connected");
 });
 
+// connect the socket.io race-flag to the dropdown menu -> default option
 socket.on("race-flags:state", (state) => {
     console.log(state);
+    let value = state.raceMode;
+    flagSelect.value = value;
+    renderFlag(value);
 });
 
 // if flag safe - don't display a flag (set hidden to true)
