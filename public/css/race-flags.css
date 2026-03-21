@@ -37,6 +37,10 @@ body {
   display: none;
 }
 
+.flag-display[data-flag="safe"] {
+  background: #16a34a;
+}
+
 .flag-display[data-flag="hazard"] {
   background: #facc15;
 }

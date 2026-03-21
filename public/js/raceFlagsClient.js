@@ -21,14 +21,13 @@ socket.on("race-flags:state", (state) => {
     renderFlag(value);
 });
 
-// if flag safe - don't display a flag (set hidden to true)
 function renderFlag(flagKey) {
-  const resolvedFlagKey = ["hazard", "danger", "finish"].includes(flagKey)
+  const resolvedFlagKey = ["safe", "hazard", "danger", "finish"].includes(flagKey)
     ? flagKey
     : "safe";
 
-  // Safe means no flag should be shown at all.
-  flagDisplay.hidden = resolvedFlagKey === "safe";
+  // Keep the display visible and let CSS draw the active flag color.
+  flagDisplay.hidden = false;
   flagDisplay.dataset.flag = resolvedFlagKey;
 }
 
