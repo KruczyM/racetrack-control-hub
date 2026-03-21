@@ -73,13 +73,38 @@ export const registerSocketEvents = (io) => {
 };
 
 
+// const compactLog = (label, event, args) => {
+//     console.log(
+//         `${label} ${event} ${util.inspect(args, {
+//             depth: 1,
+//             maxArrayLength: 3,
+//             breakLength: 120,
+//             compact: true,
+//         })}`
+//     );
+// };
+
+const summarizeArg = (arg) => {
+    if (!arg || typeof arg !== 'object') {
+        return arg;
+    }
+
+    if (Array.isArray(arg.upcomingSessions)) {
+        return {
+            upcomingSessionsCount: arg.upcomingSessions.length,
+            upcomingSessionNames: arg.upcomingSessions.map((s) => s.name),
+        };
+    }
+
+    if (Array.isArray(arg.drivers)) {
+        return {
+            driversCount: arg.drivers.length,
+        };
+    }
+
+    return Object.keys(arg);
+};
+
 const compactLog = (label, event, args) => {
-    console.log(
-        `${label} ${event} ${util.inspect(args, {
-            depth: 1,
-            maxArrayLength: 3,
-            breakLength: 120,
-            compact: true,
-        })}`
-    );
+    console.log(`${label} ${event}`, args.map(summarizeArg));
 };

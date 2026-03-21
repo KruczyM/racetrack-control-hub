@@ -26,7 +26,7 @@ class FrontDeskClient {
             //     errorMessage.innerText = "Session name can't be empty";
             //     errorMessage.classList.remove('hidden');
             // }
-            if (sessionName) {
+
                 window.socket.emit('session:create', { name: sessionName.trim() }, (result) => {
                     if (!result.success) {
                         this.errorAddSession = true;
@@ -41,7 +41,7 @@ class FrontDeskClient {
                         successMessage.classList.remove('hidden');
                     
                 });
-            }
+            
         });
 
     };
