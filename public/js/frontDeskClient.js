@@ -374,6 +374,7 @@ class FrontDeskClient {
             'add-driver-success',
             'drivers-section-error',
             'sessions-list-error',
+            'sessions-list-success',
         ];
 
         messageIds.forEach((id) => {
