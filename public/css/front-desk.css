@@ -755,6 +755,10 @@ button:hover {
   text-align: center;
 }
 
+#drivers-section-success,#drivers-section-error {
+margin-bottom: 10px;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 1100px) {

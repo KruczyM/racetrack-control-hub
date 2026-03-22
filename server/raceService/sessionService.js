@@ -2,11 +2,11 @@
 import { state } from "./raceState.js";
 
 export function sessionCreate(sessionName) {
-    
-    if ( sessionName.trim() === "") {
+
+    if (sessionName.trim() === "") {
         return { success: false, error: "Session name can't be empty" };
     }
-    if (typeof sessionName !== "string"){
+    if (typeof sessionName !== "string") {
         return { success: false, error: "Session name must be a string" };
     }
 
@@ -30,5 +30,183 @@ export function sessionRemove(sessionId) {
     }
 
     state.upcomingSessions.splice(sessionIndex, 1);
-    return { success: true, name: sessionName, id: sessionId }; 
+    return { success: true, name: sessionName, id: sessionId };
 };
+
+export function driverAdd(sessionId, driverName) {
+    const session = state.upcomingSessions.find(s => s.id === sessionId);
+    if (!session) {
+        return { success: false, error: "Session not found" };
+    }
+
+    if (driverName.trim() === "") {
+        return { success: false, error: "Driver name can't be empty" };
+    }
+    if (typeof driverName !== "string") {
+        return { success: false, error: "Driver name must be a string" };
+    }
+    if (driverName.length > 20) {
+        return { success: false, error: "Driver name can't be longer than 20 characters" };
+    }
+    if (driverName.length < 3) {
+        return { success: false, error: "Driver name must be at least 3 characters long" };
+    }
+    if (session.drivers.some(d => d.name.toLowerCase() === driverName.toLowerCase())) {
+        return { success: false, error: "Driver name must be unique within the session" };
+    }
+    if (session.drivers.length >= 8) {
+        return { success: false, error: "Session can't have more than 8 drivers" };
+    }
+
+    const newDriver = {
+        id: Date.now().toString(),
+        name: driverName,
+        carNumber: null,
+        lapCount: 0,
+        lastLapTime: null,
+        bestLapTime: null,
+        lastCrossingAt: null,
+    };
+
+
+    session.drivers.push(newDriver);
+    return { success: true, session: session, driver: newDriver };
+
+}
+
+export function driverAssignCar(sessionId, driverId, carId) {
+    const session = state.upcomingSessions.find(s => s.id === sessionId);
+    const sessionIndex = state.upcomingSessions.findIndex(s => s.id === sessionId);
+    if (!session) {
+        return { success: false, error: "Session not found" };
+    }
+    const driver = session.drivers.find(d => d.id === driverId);
+    const driverIndex = session.drivers.findIndex(d => d.id === driverId);
+    if (!driver) {
+        return { success: false, error: "Driver not found in session" };
+    }
+
+
+    let nextFreeCarId = null;
+    for (const number of [1, 2, 3, 4, 5, 6, 7, 8]) {
+        const taken = session.drivers.some(driver => driver.carNumber === number);
+
+        if (!taken) {
+            nextFreeCarId = number;
+            break;
+        }
+    }
+
+    if (!carId) {
+
+        if (nextFreeCarId === null) {
+            return { success: false, error: 'No free car numbers available' };
+        }
+
+        state.upcomingSessions[sessionIndex].drivers[driverIndex].carNumber = nextFreeCarId;
+        return { success: true, name: driver.name, carNumber: nextFreeCarId, option: "nextFree" };
+    }
+
+
+
+    if (carId < 1 || carId > 8) {
+        return { success: false, error: "Car ID must be between 1 and 8" };
+    }
+
+
+    if (session.drivers.some(d => d.carNumber === carId)) {
+        const otherDriver = session.drivers.find(d => d.carNumber === carId);
+        const otherDriverIndex = session.drivers.findIndex(d => d.id === otherDriver.id);
+
+
+        if (driver.carNumber !== null && otherDriver.carNumber !== null) {
+            otherDriver.carNumber = driver.carNumber;
+
+            driver.carNumber = carId;
+
+            state.upcomingSessions[sessionIndex].drivers[otherDriverIndex] = otherDriver;
+            state.upcomingSessions[sessionIndex].drivers[driverIndex] = driver;
+            return { success: true, driver: driver, otherDriver: otherDriver, option: "swap" };
+        }
+
+        otherDriver.carNumber = nextFreeCarId;
+        driver.carNumber = carId;
+        state.upcomingSessions[sessionIndex].drivers[otherDriverIndex] = otherDriver;
+        state.upcomingSessions[sessionIndex].drivers[driverIndex] = driver;
+        return { success: true, driver: driver, otherDriver: otherDriver, nextFreeCarId: nextFreeCarId, option: "swapWithNextFree" };
+
+    }
+
+    driver.carNumber = carId;
+    state.upcomingSessions[sessionIndex].drivers[driverIndex].carNumber = carId;
+    return { success: true, driver: driver, option: "assigned" };
+}
+
+export function driverRemove(sessionId, driverId) {
+    const session = state.upcomingSessions.find(s => s.id === sessionId);
+    if (!session) {
+        return { success: false, error: "Session not found" };
+    }
+    const driverIndex = session.drivers.findIndex(d => d.id === driverId);
+    if (driverIndex === -1) {
+        return { success: false, error: "Driver not found in session" };
+    }
+    const driverName = session.drivers[driverIndex].name;
+    session.drivers.splice(driverIndex, 1);
+    return { success: true, name: driverName, id: driverId };
+}
+
+export function driverUpdate(sessionId, driverId, newName, newNumber) {
+    newName = String(newName).trim();
+    newNumber = parseInt(newNumber);
+
+    if (typeof newNumber !== "number") {
+        return { success: false, error: "Car number must be a number" };
+    }
+    const session = state.upcomingSessions.find(s => s.id === sessionId);
+    const sessionIndex = state.upcomingSessions.findIndex(s => s.id === sessionId);
+    if (!session) {
+        return { success: false, error: "Session not found" };
+    }
+    const driver = session.drivers.find(d => d.id === driverId);
+    const driverIndex = session.drivers.findIndex(d => d.id === driverId);
+
+    if (!driver) {
+        return { success: false, error: "Driver not found in session" };
+    }
+
+    if (newName === driver.name && newNumber === driver.carNumber) {
+        return { success: false, error: "No changes detected" };
+    }
+
+    if (newName !== driver.name) {
+        if (newName.trim() === "") {
+            return { success: false, error: "Driver name can't be empty" };
+        }
+        if (typeof newName !== "string") {
+            return { success: false, error: "Driver name must be a string" };
+        }
+        if (newName.length > 20) {
+            return { success: false, error: "Driver name can't be longer than 20 characters" };
+        }
+        if (newName.length < 3) {
+            return { success: false, error: "Driver name must be at least 3 characters long" };
+        }
+        if (session.drivers.some(d => d.id !== driver.id && d.name.toLowerCase() === newName.toLowerCase())) {
+            return { success: false, error: "Driver name must be unique within the session" };
+        }
+    }
+
+    if (newNumber === driver.carNumber) {
+        state.upcomingSessions[sessionIndex].drivers[driverIndex].name = newName;
+        return { success: true, oldName: driver.name, name: newName, carNumber: newNumber, option: "nameOnly" };
+    }
+
+    const result = driverAssignCar(sessionId, driverId, newNumber);
+
+    if (result.success) {
+        state.upcomingSessions[sessionIndex].drivers[driverIndex].name = newName;
+    }
+
+    return result;
+}
