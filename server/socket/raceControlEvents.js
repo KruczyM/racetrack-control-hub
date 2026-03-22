@@ -4,8 +4,9 @@ export const registerRaceControlEvents = (io, socket) => {
 
     socket.on("race:start", (payload) => {
         console.log("race:start", payload);
-        //whole logic for session creation but from raceService
-        emitRaceControlState(socket);
+        const success = startNewRace();
+        
+        if (success) emitRaceControlState(socket);
     });
 
     socket.on("race:mode-change", (payload) => {
@@ -16,7 +17,8 @@ export const registerRaceControlEvents = (io, socket) => {
 
     socket.on("race:end-session", (payload) => {
         console.log("race:end-session", payload);
-         //whole logic for session creation but from raceService
-        emitRaceControlState(socket);
+        const success = endSession()
+        
+        if (success) emitRaceControlState(socket);
     });
 };

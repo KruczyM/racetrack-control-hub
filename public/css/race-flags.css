@@ -1,0 +1,61 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0f172a;
+  color: #e5eef8;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.race-flags-page {
+  min-height: 100vh;
+  position: relative;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.flag-select {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 1;
+  width: min(220px, calc(100vw - 48px));
+  padding: 14px 16px;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.82);
+  color: inherit;
+  font: inherit;
+}
+
+.flag-display {
+  width: 100%;
+  height: calc(100vh - 48px);
+  border-radius: 28px;
+}
+
+.flag-display[hidden] {
+  display: none;
+}
+
+.flag-display[data-flag="safe"] {
+  background: #16a34a;
+}
+
+.flag-display[data-flag="hazard"] {
+  background: #facc15;
+}
+
+.flag-display[data-flag="danger"] {
+  background: #dc2626;
+}
+
+.flag-display[data-flag="finish"] {
+  background:
+    repeating-conic-gradient(
+      #111827 0deg 90deg,
+      #f8fafc 90deg 180deg,
+      #111827 180deg 270deg,
+      #f8fafc 270deg 360deg
+    );
+  background-size: 140px 140px;
+}
