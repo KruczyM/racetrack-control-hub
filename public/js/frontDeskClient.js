@@ -27,22 +27,22 @@ class FrontDeskClient {
             //     errorMessage.classList.remove('hidden');
             // }
 
-                window.socket.emit('session:create', { name: sessionName.trim() }, (result) => {
-                    if (!result.success) {
-                        this.errorAddSession = true;
-                        let errorMessage = document.getElementById('add-session-error');
-                        errorMessage.innerText = result.error || 'An error occurred';
-                        errorMessage.classList.remove('hidden');
-                        return;
-                    }
-                    
-                        let successMessage = document.getElementById('add-session-success');
-                        successMessage.innerText = result.message || 'Session created successfully';
-                        successMessage.classList.remove('hidden');
-                        let sessionNameInput = document.getElementById('session-name-input');
-                        sessionNameInput.value = '';
-                });
-            
+            window.socket.emit('session:create', { name: sessionName.trim() }, (result) => {
+                if (!result.success) {
+                    this.errorAddSession = true;
+                    let errorMessage = document.getElementById('add-session-error');
+                    errorMessage.innerText = result.error || 'An error occurred';
+                    errorMessage.classList.remove('hidden');
+                    return;
+                }
+
+                let successMessage = document.getElementById('add-session-success');
+                successMessage.innerText = result.message || 'Session created successfully';
+                successMessage.classList.remove('hidden');
+                let sessionNameInput = document.getElementById('session-name-input');
+                sessionNameInput.value = '';
+            });
+
         });
 
     };
@@ -182,7 +182,27 @@ class FrontDeskClient {
 
             buttonRemove.addEventListener('click', () => {
                 this.clearMessages();
-                socket.emit('session:remove', session.id);
+                socket.timeout(100).emit('session:remove', session.id, (err, result) => {
+                    if (err) {
+                        let errorMessage = document.getElementById('sessions-list-error');
+                        errorMessage.innerText = "Server didn't responded. Please try again.";
+                        errorMessage.classList.remove('hidden');
+                        return;
+                    } else {
+                        if (!result.success) {
+                            let errorMessage = document.getElementById('sessions-list-error');
+                            errorMessage.innerText = result.error || 'An error occurred while removing the session';
+                            errorMessage.classList.remove('hidden');
+                            return;
+                        }
+
+                        let successMessage = document.getElementById('sessions-list-success');
+                        successMessage.innerText = result.message || 'Session removed successfully';
+                        successMessage.classList.remove('hidden');
+                    }
+
+
+                });
             });
 
             li.appendChild(buttonRemove);

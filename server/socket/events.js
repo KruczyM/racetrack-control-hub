@@ -13,13 +13,13 @@ export const registerSocketEvents = (io) => {
             console.log(`${socket.userRole} CONNECTED: ${socket.id}`);
         }
 
-        socket.onAny((event, ...args) => {
-            compactLog('[SERVER RECEIVED]', event, args);
-        });
+        // socket.onAny((event, ...args) => {
+        //     compactLog('[SERVER RECEIVED]', event, args);
+        // });
 
-        socket.onAnyOutgoing((event, ...args) => {
-            compactLog('[SERVER SENT]', event, args);
-        });
+        // socket.onAnyOutgoing((event, ...args) => {
+        //     compactLog('[SERVER SENT]', event, args);
+        // });
 
         //only whit specific user role opens functionalities.
         if (socket.userRole === 'front-desk') {

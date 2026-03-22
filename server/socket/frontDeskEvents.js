@@ -1,5 +1,5 @@
 import { emitFrontDeskState } from "./serverEvents.js";
-import { sessionCreate } from "../raceService/sessionService.js";
+import { sessionCreate, sessionRemove } from "../raceService/sessionService.js";
 
 export const registerSessionEvents = (io, socket) => {
 
@@ -35,10 +35,27 @@ export const registerSessionEvents = (io, socket) => {
         emitFrontDeskState(socket);
     });
 
-    socket.on("session:remove", (payload) => {
-        console.log("session:remove", payload);
-        //whole logic for session creation but from sessionService 
-        emitFrontDeskState(socket);
+    socket.on("session:remove", (payload, ack) => {
+        const result = sessionRemove(payload);
+
+        if (!result.success) {
+            ack?.({
+                success: false,
+                source: "session:remove",
+                error: result.error,
+            })
+
+            return
+        }
+
+        ack?.({
+            success: true,
+            source: "session:remove",
+            message: `Session "${result.name}" removed`,
+            sessionId: result.id,
+        });
+        
+        emitFrontDeskState(io.to("front-desk"));
     });
 
     socket.on("session:error", (payload) => {

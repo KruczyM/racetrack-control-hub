@@ -20,3 +20,15 @@ export function sessionCreate(sessionName) {
     state.upcomingSessions.push(newSession);
     return { success: true, sessionList: state.upcomingSessions, session: newSession };
 }
+
+export function sessionRemove(sessionId) {
+    const sessionIndex = state.upcomingSessions.findIndex(s => s.id === sessionId);
+    const sessionName = state.upcomingSessions[sessionIndex]?.name;
+
+    if (sessionIndex === -1) {
+        return { success: false, error: "Session not found" };
+    }
+
+    state.upcomingSessions.splice(sessionIndex, 1);
+    return { success: true, name: sessionName, id: sessionId }; 
+};
