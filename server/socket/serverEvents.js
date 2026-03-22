@@ -6,10 +6,6 @@ export function emitFrontDeskState(target) {
   });
 }
 
-export function emitFrontDeskError(target, error) {
-  target.emit("front-desk:error", error);
-}
-
 export function emitRaceControlState(target) {
   target.emit("race-control:state", {
     currentSession: state.currentSession,

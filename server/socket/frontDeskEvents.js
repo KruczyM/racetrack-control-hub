@@ -1,13 +1,32 @@
-import { emitFrontDeskState, emitFrontDeskError } from "./serverEvents.js";
+import { emitFrontDeskState } from "./serverEvents.js";
+import { sessionCreate } from "../raceService/sessionService.js";
 
-export const registerSessionEvents = (socket) => {
+export const registerSessionEvents = (io, socket) => {
 
 
-    socket.on("session:create", (payload) => {
-        console.log("session:create", payload);
-        //whole logic for session creation but from sessionService
+    socket.on("session:create", (payload, ack) => {
 
-        emitFrontDeskState(socket);
+        const result = sessionCreate(payload.name);
+
+        if (!result.success) {
+            ack?.({
+                success: false,
+                source: "session:create",
+                error: result.error,
+            })
+
+            return
+        }
+
+        ack?.({
+            success: true,
+            source: "session:create",
+            message: `Session "${result.session.name}" created`,
+            sessionId: result.session.id,
+        });
+
+        emitFrontDeskState(io.to("front-desk"));
+
     });
 
     socket.on("session:update", (payload) => {
@@ -25,7 +44,7 @@ export const registerSessionEvents = (socket) => {
     socket.on("session:error", (payload) => {
         console.log("session:error", payload);
         //whole logic for session creation but from sessionService
-        emitFrontDeskError(socket, { error: "error"});
+        emitFrontDeskError(socket, { error: "error" });
     });
 
     socket.on("driver:add", (payload) => {

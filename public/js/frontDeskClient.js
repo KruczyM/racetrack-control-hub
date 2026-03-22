@@ -2,6 +2,8 @@ class FrontDeskClient {
     sessionList = [];
     currentActiveSessionId = null;
     editingDriverId = null;
+    errorAddSession = false;
+
     // localStorage keys used to restore the selected session and edited driver after refresh
     selectedSessionStorageKey = 'frontDeskSelectedSessionId';
     editingDriverStorageKey = 'frontDeskEditingDriverId';
@@ -13,14 +15,36 @@ class FrontDeskClient {
             this.syncEditingDriver();
             this.renderSessions();
             this.renderSessionDetails();
-
-            document.getElementById('add-session-btn').addEventListener('click', () => {
-                const sessionName = document.getElementById('session-name-input').value;
-                if (sessionName && sessionName.trim() !== '') {
-                    window.socket.emit('session:create', { name: sessionName.trim() });
-                }
-            });
         });
+        document.getElementById('add-session-btn').addEventListener('click', () => {
+            this.clearMessages();
+            const sessionName = document.getElementById('session-name-input').value;
+            //if we want to add front-end validation
+            // if (sessionName.trim() !== '') {
+            //     this.errorAddSession = false;
+            //     let errorMessage = document.getElementById('add-session-error');
+            //     errorMessage.innerText = "Session name can't be empty";
+            //     errorMessage.classList.remove('hidden');
+            // }
+
+                window.socket.emit('session:create', { name: sessionName.trim() }, (result) => {
+                    if (!result.success) {
+                        this.errorAddSession = true;
+                        let errorMessage = document.getElementById('add-session-error');
+                        errorMessage.innerText = result.error || 'An error occurred';
+                        errorMessage.classList.remove('hidden');
+                        return;
+                    }
+                    
+                        let successMessage = document.getElementById('add-session-success');
+                        successMessage.innerText = result.message || 'Session created successfully';
+                        successMessage.classList.remove('hidden');
+                        let sessionNameInput = document.getElementById('session-name-input');
+                        sessionNameInput.value = '';
+                });
+            
+        });
+
     };
 
     getStoredSessionId = () => {
@@ -127,6 +151,7 @@ class FrontDeskClient {
             button.type = 'button';
 
             button.addEventListener('click', () => {
+                this.clearMessages();
                 if (session.id === this.currentActiveSessionId) {
                     return;
                 }
@@ -156,6 +181,7 @@ class FrontDeskClient {
             buttonRemove.innerText = 'Delete';
 
             buttonRemove.addEventListener('click', () => {
+                this.clearMessages();
                 socket.emit('session:remove', session.id);
             });
 
@@ -237,6 +263,7 @@ class FrontDeskClient {
         editButton.className = 'edit-driver-btn';
         editButton.innerText = 'Edit';
         editButton.addEventListener('click', () => {
+            this.clearMessages();
             this.editingDriverId = driver.id;
             this.saveEditingDriver(driver.id);
             this.renderSessionDetails();
@@ -249,6 +276,7 @@ class FrontDeskClient {
         removeButton.className = 'remove-driver-btn';
         removeButton.innerText = 'Remove';
         removeButton.addEventListener('click', () => {
+            this.clearMessages();
             socket.emit('driver:remove', {
                 sessionId: this.currentActiveSessionId,
                 driverId: driver.id,
@@ -302,6 +330,7 @@ class FrontDeskClient {
         cancelButton.className = 'cancel-driver-btn';
         cancelButton.innerText = 'Cancel';
         cancelButton.addEventListener('click', () => {
+            this.clearMessages();
             this.editingDriverId = null;
             this.saveEditingDriver(null);
             this.renderSessionDetails();
@@ -315,6 +344,28 @@ class FrontDeskClient {
         errorMessage.className = 'error-message error-message--inline hidden';
         errorMessage.setAttribute('role', 'alert');
         row.appendChild(errorMessage);
+    };
+
+    clearMessages = () => {
+        const messageIds = [
+            'add-session-error',
+            'add-session-success',
+            'add-driver-error',
+            'add-driver-success',
+            'drivers-section-error',
+            'sessions-list-error',
+        ];
+
+        messageIds.forEach((id) => {
+            const element = document.getElementById(id);
+
+            if (!element) {
+                return;
+            }
+
+            element.textContent = '';
+            element.classList.add('hidden');
+        });
     };
 
 }

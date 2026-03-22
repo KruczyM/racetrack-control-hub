@@ -687,6 +687,23 @@ body {
   margin-top: 0;
 }
 
+
+.success-message {
+  margin: 0.75rem 0 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--color-border-success-soft);
+  border-radius: var(--radius-md);
+  background: rgba(51, 248, 12, 0.08);
+  color: var(--color-text-success-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.success-message--inline {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
 #session-lock-message {
   color: var(--color-text-warning-soft);
   border-color: var(--color-border-warning-soft);
@@ -990,13 +1007,78 @@ button:hover {
 }
 
 @media (max-width: 720px) {
+  .front-desk-page {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
   .top-bar-inner {
     padding: 1rem;
   }
 
   .front-desk-layout {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
     padding: 1rem;
     gap: 1rem;
+  }
+
+  .sessions-panel {
+    flex: 0 0 40%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .details-panel {
+    flex: 1 1 60%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .sessions-list-wrap,
+  #session-detail-content {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sessions-panel .panel-header {
+    margin-bottom: 0.75rem;
+  }
+
+  .sessions-panel .control-block {
+    gap: 0.5rem;
+    margin-bottom: 15px;
+  }
+
+  .sessions-panel .control-row {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .sessions-panel .control-row input {
+    min-width: 0;
+  }
+
+  .sessions-panel #add-session-btn {
+    flex: 0 0 25%;
+    padding-inline: 0.75rem;
+    white-space: nowrap;
+    max-width: 30vw;
+    font-size: 2cqw;
+  }
+
+  .sessions-panel .sessions-list-wrap {
+    min-height: 96px;
+    margin-top: 0.75rem;
+  }
+
+  .sessions-panel .session-list {
+    margin-top: 0;
+    gap: 0.65rem;
   }
 
   .control-row {
@@ -1012,11 +1094,13 @@ button:hover {
   }
 
   .session-list-item {
-    flex-direction: column;
+    flex-direction: row;
+    align-items: stretch;
   }
 
   .session-remove-btn {
-    width: 100%;
+    width: auto;
+    min-width: 88px;
     min-height: 44px;
   }
 
@@ -1116,3 +1200,4 @@ button {
     padding-top: 0.35rem;
   }
 }
+
