@@ -1,24 +1,40 @@
 import { emitRaceControlState } from "./serverEvents.js";
+import { startNewRace, endSession, finishRace, updateRaceMode } from '../raceService/raceService.js';
 
 export const registerRaceControlEvents = (io, socket) => {
 
     socket.on("race:start", (payload) => {
         console.log("race:start", payload);
-        const success = startNewRace();
-        
-        if (success) emitRaceControlState(socket);
+        const result = startNewRace();
+
+        if (result.success) {
+            emitRaceControlState(io); 
+           console.log(`Race started: ${result.session.name}`);
+        } else {
+        socket.emit("race:error", { message: result.error });
+        }
     });
 
     socket.on("race:mode-change", (payload) => {
         console.log("race:mode-change", payload);
-         //whole logic for session creation but from raceService
-        emitRaceControlState(socket);
+        const { mode } = payload; // safe, hazard, danger, finish
+        
+        if (mode === 'finish') {
+            finishRace();
+        } else {
+            updateRaceMode(mode);
+        }
+        emitRaceControlState(io);
     });
 
     socket.on("race:end-session", (payload) => {
         console.log("race:end-session", payload);
-        const success = endSession()
+       const result = endSession();
+       if (result.success) {
+        emitRaceControlState(io); 
         
-        if (success) emitRaceControlState(socket);
+    } else {
+        socket.emit("race:error", { message: result.error });
+    }
     });
 };
