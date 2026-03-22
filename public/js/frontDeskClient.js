@@ -39,7 +39,8 @@ class FrontDeskClient {
                         let successMessage = document.getElementById('add-session-success');
                         successMessage.innerText = result.message || 'Session created successfully';
                         successMessage.classList.remove('hidden');
-                    
+                        let sessionNameInput = document.getElementById('session-name-input');
+                        sessionNameInput.value = '';
                 });
             
         });
