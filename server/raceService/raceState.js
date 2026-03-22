@@ -73,7 +73,7 @@ export function loadStateSnapshot(snapshot) {
 export const session = {
   id: null,
   name: "",
-  phase: "upcomeing", // upcomeing | running | finish
+  phase: "upcoming", // upcoming | running | finish
   drivers: [],
 };
 
