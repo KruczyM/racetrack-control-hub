@@ -2,7 +2,8 @@ import { state } from "../raceService/raceState.js";
 
 export function emitFrontDeskState(target) {
   target.emit("front-desk:state",{
-    upcomingSessions: state.upcomingSessions
+    upcomingSessions: state.upcomingSessions,
+    currentActiveSession: state.currentSession,
   });
 }
 
@@ -50,3 +51,13 @@ export function emitRaceFlagsState(target) {
   });
 }
 
+
+export function emitAllStates(io) {
+  emitFrontDeskState(io.to("front-desk"));
+  emitRaceControlState(io.to("race-control"));
+  emitLapTrackerState(io.to("lap-line-tracker"));
+  emitLeaderboardState(io.to("leaderboard"));
+  emitNextRaceState(io.to("next-race"));
+  emitRaceCountdownState(io.to("race-countdown"));
+  emitRaceFlagsState(io.to("race-flags"));
+}
