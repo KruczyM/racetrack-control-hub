@@ -1,5 +1,6 @@
 class FrontDeskClient {
     sessionList = [];
+    currentRunnungSession = null;
     currentActiveSessionId = null;
     editingDriverId = null;
     errorAddSession = false;
@@ -11,11 +12,13 @@ class FrontDeskClient {
     init = () => {
         socket.on('front-desk:state', (state) => {
             this.sessionList = Array.isArray(state.upcomingSessions) ? state.upcomingSessions : [];
+            this.currentRunnungSession = state.currentActiveSession;
             this.syncSelectedSession();
             this.syncEditingDriver();
             this.renderSessions();
             this.renderSessionDetails();
         });
+
         document.getElementById('add-session-btn').addEventListener('click', () => {
             this.clearMessages();
             const sessionName = document.getElementById('session-name-input').value;
@@ -23,19 +26,14 @@ class FrontDeskClient {
             window.socket.emit('session:create', { name: sessionName.trim() }, (result) => {
                 if (!result.success) {
                     this.errorAddSession = true;
-                    let errorMessage = document.getElementById('add-session-error');
-                    errorMessage.innerText = result.error || 'An error occurred';
-                    errorMessage.classList.remove('hidden');
+                    this.showMessage('add-session-error', result.error || 'An error occurred');
                     return;
                 }
 
-                let successMessage = document.getElementById('add-session-success');
-                successMessage.innerText = result.message || 'Session created successfully';
-                successMessage.classList.remove('hidden');
+                this.showMessage('add-session-success', result.message || 'Session created successfully');
                 let sessionNameInput = document.getElementById('session-name-input');
                 sessionNameInput.value = '';
             });
-
         });
 
         document.getElementById('add-driver-btn').addEventListener('click', () => {
@@ -44,76 +42,65 @@ class FrontDeskClient {
             const driverCarInput = document.getElementById('driver-car-input');
             const driverName = driverNameInput.value;
             const driverCarNumber = parseInt(driverCarInput.value, 10);
+
             if (!this.currentActiveSessionId) {
-                let errorMessage = document.getElementById('sessions-list-error');
-                errorMessage.innerText = 'Please select a session first';
-                errorMessage.classList.remove('hidden');
+                this.showMessage('sessions-list-error', 'Please select a session first');
                 return;
             }
+
             const sessionId = this.currentActiveSessionId;
 
             window.socket.emit('driver:add', { sessionId, name: driverName.trim(), carNumber: driverCarNumber }, (result) => {
                 if (!result.success) {
-                    let errorMessage = document.getElementById('add-driver-error');
-                    errorMessage.innerText = result.error || 'An error occurred';
-                    errorMessage.classList.remove('hidden');
+                    this.showMessage('add-driver-error', result.error || 'An error occurred');
                     return;
                 }
-                let successMessage = document.getElementById('add-driver-success');
-                successMessage.innerText = result.message || 'Driver added successfully';
-                successMessage.classList.remove('hidden');
+
+                this.showMessage('add-driver-success', result.message || 'Driver added successfully');
                 driverNameInput.value = '';
                 driverCarInput.value = '';
             });
-
         });
-
     };
 
-    getStoredSessionId = () => {
-        return window.localStorage.getItem(this.selectedSessionStorageKey);
+    getStoredValue = (key) => {
+        return window.localStorage.getItem(key);
     };
 
-    saveSelectedSession = (sessionId) => {
-        if (!sessionId) {
-            window.localStorage.removeItem(this.selectedSessionStorageKey);
+    saveStoredValue = (key, value) => {
+        if (!value) {
+            window.localStorage.removeItem(key);
             return;
         }
 
-        window.localStorage.setItem(this.selectedSessionStorageKey, sessionId);
+        window.localStorage.setItem(key, value);
     };
 
-    getStoredEditingDriverId = () => {
-        return window.localStorage.getItem(this.editingDriverStorageKey);
-    };
-
-    saveEditingDriver = (driverId) => {
-        if (!driverId) {
-            window.localStorage.removeItem(this.editingDriverStorageKey);
-            return;
+    resolveSelectedId = ({ currentId, storedId, validIds }) => {
+        if (currentId && validIds.has(currentId)) {
+            return currentId;
         }
 
-        window.localStorage.setItem(this.editingDriverStorageKey, driverId);
+        if (storedId && validIds.has(storedId)) {
+            return storedId;
+        }
+
+        return null;
     };
 
     syncSelectedSession = () => {
         // Keep the selected session only if it still exists in the current state.
         // Otherwise restore it from localStorage or clear the selection.
         const sessionIds = new Set(this.sessionList.map((session) => session.id));
-        const storedSessionId = this.getStoredSessionId();
-
-        if (this.currentActiveSessionId && sessionIds.has(this.currentActiveSessionId)) {
-            this.saveSelectedSession(this.currentActiveSessionId);
-            return;
+        if (this.currentRunnungSession) {
+            sessionIds.add(this.currentRunnungSession.id);
         }
-
-        if (storedSessionId && sessionIds.has(storedSessionId)) {
-            this.currentActiveSessionId = storedSessionId;
-            return;
-        }
-
-        this.currentActiveSessionId = null;
-        this.saveSelectedSession(null);
+        this.currentActiveSessionId = this.resolveSelectedId({
+            currentId: this.currentActiveSessionId,
+            storedId: this.getStoredValue(this.selectedSessionStorageKey),
+            validIds: sessionIds,
+        });
+        this.saveStoredValue(this.selectedSessionStorageKey, this.currentActiveSessionId);
     };
 
     syncEditingDriver = () => {
@@ -123,37 +110,187 @@ class FrontDeskClient {
         // Clear it when there is no active session or the driver list is unavailable.
         if (!activeSession || !Array.isArray(activeSession.drivers)) {
             this.editingDriverId = null;
-            this.saveEditingDriver(null);
+            this.saveStoredValue(this.editingDriverStorageKey, null);
             return;
         }
 
         const driverIds = new Set(activeSession.drivers.map((driver) => driver.id));
-        const storedEditingDriverId = this.getStoredEditingDriverId();
-
-        if (this.editingDriverId && driverIds.has(this.editingDriverId)) {
-            this.saveEditingDriver(this.editingDriverId);
-            return;
-        }
-
-        if (storedEditingDriverId && driverIds.has(storedEditingDriverId)) {
-            this.editingDriverId = storedEditingDriverId;
-            return;
-        }
-
-        this.editingDriverId = null;
-        this.saveEditingDriver(null);
+        this.editingDriverId = this.resolveSelectedId({
+            currentId: this.editingDriverId,
+            storedId: this.getStoredValue(this.editingDriverStorageKey),
+            validIds: driverIds,
+        });
+        this.saveStoredValue(this.editingDriverStorageKey, this.editingDriverId);
     };
 
     getActiveSession = () => {
+        if (this.currentRunnungSession?.id === this.currentActiveSessionId && this.currentActiveSessionId !== null) {
+            return this.currentRunnungSession;
+        }
+
         return this.sessionList.find(
             (session) => session.id === this.currentActiveSessionId
         ) ?? null;
     };
 
+    selectSession = (sessionId) => {
+        this.clearMessages();
+
+        if (sessionId === this.currentActiveSessionId) {
+            return;
+        }
+
+        this.currentActiveSessionId = sessionId;
+        this.saveStoredValue(this.selectedSessionStorageKey, sessionId);
+        this.syncEditingDriver();
+        this.renderSessions();
+        this.renderSessionDetails();
+    };
+
+    showMessage = (id, text) => {
+        const element = document.getElementById(id);
+
+        if (!element) {
+            return;
+        }
+
+        element.innerText = text;
+        element.classList.remove('hidden');
+    };
+
+    hideMessage = (id) => {
+        const element = document.getElementById(id);
+
+        if (!element) {
+            return;
+        }
+
+        element.textContent = '';
+        element.classList.add('hidden');
+    };
+
+    renderSessionCard = (session, { removable = false } = {}) => {
+        const ulSession = document.getElementById('session-list');
+        let li = document.createElement('li');
+        li.className = 'session-list-item';
+        li.id = session.id;
+        ulSession.appendChild(li);
+
+        let button = document.createElement('button');
+        button.classList.add('session-card');
+        button.classList.toggle('session-card--active', session.id === this.currentActiveSessionId);
+        button.type = 'button';
+        button.addEventListener('click', () => {
+            this.selectSession(session.id);
+        });
+        li.appendChild(button);
+
+        let spanName = document.createElement('span');
+        spanName.className = 'session-card-name';
+        spanName.innerText = session.name;
+        button.appendChild(spanName);
+
+        let spanAmount = document.createElement('span');
+        spanAmount.className = 'session-card-meta';
+        spanAmount.innerText = "drivers: " + (Array.isArray(session.drivers) ? session.drivers.length : 0);
+        button.appendChild(spanAmount);
+
+        if (!removable) {
+            return;
+        }
+
+        let buttonEdit = document.createElement('button');
+        buttonEdit.className = 'session-edit-btn';
+        buttonEdit.type = 'button';
+        buttonEdit.innerText = 'Edit';
+
+        buttonEdit.addEventListener('click', () => {
+            this.clearMessages();
+            this.selectSession(session.id);
+            const currentLi = document.getElementById(session.id);
+            if (!currentLi) {
+                return;
+            }
+
+            this.renderSessionNameEditor(currentLi, session);
+        });
+
+        let buttonRemove = document.createElement('button');
+        buttonRemove.className = 'session-remove-btn';
+        buttonRemove.type = 'button';
+        buttonRemove.innerText = 'Delete';
+
+        buttonRemove.addEventListener('click', () => {
+            this.clearMessages();
+            socket.timeout(100).emit('session:remove', session.id, (err, result) => {
+                if (err) {
+                    this.showMessage('sessions-list-error', "Server didn't responded. Please try again.");
+                    return;
+                }
+
+                if (!result.success) {
+                    this.showMessage('sessions-list-error', result.error || 'An error occurred while removing the session');
+                    return;
+                }
+
+                this.showMessage('sessions-list-success', result.message || 'Session removed successfully');
+            });
+        });
+
+        li.appendChild(buttonEdit);
+        li.appendChild(buttonRemove);
+    };
+
+    renderSessionNameEditor = (li, session) => {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = session.name;
+        input.className = 'session-edit-input';
+
+        const saveButton = document.createElement('button');
+        saveButton.type = 'button';
+        saveButton.className = 'session-save-btn';
+        saveButton.innerText = 'Save';
+
+        const cancelButton = document.createElement('button');
+        cancelButton.type = 'button';
+        cancelButton.className = 'session-cancel-btn';
+        cancelButton.innerText = 'Cancel';
+
+        saveButton.addEventListener('click', () => {
+            this.clearMessages();
+            socket.timeout(100).emit('session:update', {
+                sessionId: session.id,
+                newName: input.value.trim(),
+            }, (error, result) => {
+                if (error) {
+                    this.showMessage('sessions-list-error', "Server didn't responded. Please try again.");
+                    return;
+                }
+
+                if (!result.success) {
+                    this.showMessage('sessions-list-error', result.error || 'An error occurred while updating the session');
+                    return;
+                }
+
+                this.showMessage('sessions-list-success', result.message || 'Session updated successfully');
+            });
+        });
+
+        cancelButton.addEventListener('click', () => {
+            this.clearMessages();
+            this.renderSessions();
+        });
+
+        li.replaceChildren(input, saveButton, cancelButton);
+        input.focus();
+        input.select();
+    };
+
     renderSessions = () => {
         const emptyState = document.getElementById('sessions-empty-state');
         const ulSession = document.getElementById('session-list');
-        const isEmpty = this.sessionList.length === 0;
+        const isEmpty = this.sessionList.length === 0 && this.currentRunnungSession === null;
 
         emptyState.classList.toggle('hidden', !isEmpty);
         ulSession.replaceChildren();
@@ -162,73 +299,12 @@ class FrontDeskClient {
             return;
         }
 
+        if (this.currentRunnungSession) {
+            this.renderSessionCard(this.currentRunnungSession);
+        }
+
         this.sessionList.forEach((session) => {
-            let li = document.createElement('li');
-            li.className = 'session-list-item';
-            li.id = session.id;
-            ulSession.appendChild(li);
-
-            let button = document.createElement('button');
-            button.classList.add('session-card');
-            button.classList.toggle('session-card--active', session.id === this.currentActiveSessionId);
-            button.type = 'button';
-
-            button.addEventListener('click', () => {
-                this.clearMessages();
-                if (session.id === this.currentActiveSessionId) {
-                    return;
-                }
-
-                this.currentActiveSessionId = session.id;
-                this.saveSelectedSession(session.id);
-                this.syncEditingDriver();
-                this.renderSessions();
-                this.renderSessionDetails();
-            });
-
-            li.appendChild(button);
-
-            let spanName = document.createElement('span');
-            spanName.className = 'session-card-name';
-            spanName.innerText = session.name;
-            button.appendChild(spanName);
-
-            let spanAmount = document.createElement('span');
-            spanAmount.className = 'session-card-meta';
-            spanAmount.innerText = Array.isArray(session.drivers) ? session.drivers.length : 0;
-            button.appendChild(spanAmount);
-
-            let buttonRemove = document.createElement('button');
-            buttonRemove.className = 'session-remove-btn';
-            buttonRemove.type = 'button';
-            buttonRemove.innerText = 'Delete';
-
-            buttonRemove.addEventListener('click', () => {
-                this.clearMessages();
-                socket.timeout(100).emit('session:remove', session.id, (err, result) => {
-                    if (err) {
-                        let errorMessage = document.getElementById('sessions-list-error');
-                        errorMessage.innerText = "Server didn't responded. Please try again.";
-                        errorMessage.classList.remove('hidden');
-                        return;
-                    } else {
-                        if (!result.success) {
-                            let errorMessage = document.getElementById('sessions-list-error');
-                            errorMessage.innerText = result.error || 'An error occurred while removing the session';
-                            errorMessage.classList.remove('hidden');
-                            return;
-                        }
-
-                        let successMessage = document.getElementById('sessions-list-success');
-                        successMessage.innerText = result.message || 'Session removed successfully';
-                        successMessage.classList.remove('hidden');
-                    }
-
-
-                });
-            });
-
-            li.appendChild(buttonRemove);
+            this.renderSessionCard(session, { removable: true });
         });
     };
 
@@ -239,6 +315,8 @@ class FrontDeskClient {
         const detailSessionStatus = document.getElementById('detail-session-status');
         const activeSession = this.getActiveSession();
         const hasActiveSession = activeSession !== null;
+        const addDriverSection = document.getElementById('driver-entry-section');
+        const isReadOnly = activeSession?.phase === 'running';
 
         emptyDetails.classList.toggle('hidden', hasActiveSession);
         detailsContainer.classList.toggle('hidden', !hasActiveSession);
@@ -247,6 +325,10 @@ class FrontDeskClient {
             detailSessionName.innerText = '-';
             detailSessionStatus.innerText = '-';
             return;
+        }
+
+        if (addDriverSection) {
+            addDriverSection.classList.toggle('hidden', isReadOnly);
         }
 
         detailSessionName.innerText = activeSession.name;
@@ -268,19 +350,18 @@ class FrontDeskClient {
         if (!hasActiveSession) {
             return;
         }
-        activeSession.drivers.sort((a,b) => a.carNumber - b.carNumber)
+
+        activeSession.drivers.sort((a, b) => a.carNumber - b.carNumber);
         activeSession.drivers.forEach((driver) => {
             if (driver.id === this.editingDriverId) {
                 this.createDriverEditRow(driver);
             } else {
-                this.createDriverViewRow(driver);
+                this.createDriverViewRow(driver, activeSession.phase);
             }
         });
+    };
 
-
-    }
-
-    createDriverViewRow = (driver) => {
+    createDriverViewRow = (driver, sessionPhase) => {
         const driversList = document.getElementById('drivers-list');
         let row = document.createElement('div');
         row.className = 'driver-row';
@@ -298,6 +379,10 @@ class FrontDeskClient {
         carCell.innerText = driver.carNumber;
         row.appendChild(carCell);
 
+        if (sessionPhase !== 'upcoming') {
+            return;
+        }
+
         let actionsCell = document.createElement('div');
         actionsCell.className = 'driver-cell driver-actions';
 
@@ -308,7 +393,7 @@ class FrontDeskClient {
         editButton.addEventListener('click', () => {
             this.clearMessages();
             this.editingDriverId = driver.id;
-            this.saveEditingDriver(driver.id);
+            this.saveStoredValue(this.editingDriverStorageKey, driver.id);
             this.renderSessionDetails();
         });
 
@@ -325,26 +410,20 @@ class FrontDeskClient {
                 driverId: driver.id,
             }, (error, result) => {
                 if (error) {
-                    let errorMessage = document.getElementById('drivers-section-error');
-                    errorMessage.innerText = "Server didn't responded. Please try again.";
-                    errorMessage.classList.remove('hidden');
+                    this.showMessage('drivers-section-error', "Server didn't responded. Please try again.");
                     return;
                 }
+
                 if (!result.success) {
-                    let errorMessage = document.getElementById('drivers-section-error');
-                    errorMessage.innerText = result.error || 'An error occurred while removing the driver';
-                    errorMessage.classList.remove('hidden');
+                    this.showMessage('drivers-section-error', result.error || 'An error occurred while removing the driver');
                     return;
                 }
-                let successMessage = document.getElementById('drivers-section-success');
-                successMessage.innerText = result.message || 'Driver removed successfully';
-                successMessage.classList.remove('hidden');
+
+                this.showMessage('drivers-section-success', result.message || 'Driver removed successfully');
             });
         });
 
-
         actionsCell.appendChild(removeButton);
-
         row.appendChild(actionsCell);
     };
 
@@ -395,28 +474,21 @@ class FrontDeskClient {
                 newCarNumber: newCarNumber,
             }, (error, result) => {
                 if (error) {
-                    let errorMessage = document.getElementById(`driver-edit-error-${driver.id}`);
-                    errorMessage.innerText = "Server didn't responded. Please try again.";
-                    errorMessage.classList.remove('hidden');
+                    this.showMessage(`driver-edit-error-${driver.id}`, "Server didn't responded. Please try again.");
                     return;
                 }
+
                 if (!result.success) {
-                    let errorMessage = document.getElementById(`driver-edit-error-${driver.id}`);
-                    errorMessage.innerText = result.error || 'An error occurred while updating the driver';
-                    errorMessage.classList.remove('hidden');
+                    this.showMessage(`driver-edit-error-${driver.id}`, result.error || 'An error occurred while updating the driver');
                     return;
                 }
-                let successMessage = document.getElementById(`drivers-section-success`);
-                successMessage.innerText = result.message || 'Driver updated successfully';
-                successMessage.classList.remove('hidden');
+
+                this.showMessage('drivers-section-success', result.message || 'Driver updated successfully');
                 this.editingDriverId = null;
-                this.saveEditingDriver(null);
+                this.saveStoredValue(this.editingDriverStorageKey, null);
                 this.renderSessionDetails();
-                return;
-
             });
-
-        })
+        });
 
         actionsCell.appendChild(saveButton);
 
@@ -427,7 +499,7 @@ class FrontDeskClient {
         cancelButton.addEventListener('click', () => {
             this.clearMessages();
             this.editingDriverId = null;
-            this.saveEditingDriver(null);
+            this.saveStoredValue(this.editingDriverStorageKey, null);
             this.renderSessionDetails();
         });
         actionsCell.appendChild(cancelButton);
@@ -438,7 +510,6 @@ class FrontDeskClient {
         errorMessage.id = `driver-edit-error-${driver.id}`;
         errorMessage.className = 'error-message error-message--inline hidden';
         row.appendChild(errorMessage);
-
     };
 
     clearMessages = () => {
@@ -454,19 +525,11 @@ class FrontDeskClient {
         ];
 
         messageIds.forEach((id) => {
-            const element = document.getElementById(id);
-
-            if (!element) {
-                return;
-            }
-
-            element.textContent = '';
-            element.classList.add('hidden');
+            this.hideMessage(id);
         });
-        this.editingDriverId = null;
-        this.editedDriverId = null;
-    };
 
+        this.editingDriverId = null;
+    };
 }
 
 const frontDeskClient = new FrontDeskClient();

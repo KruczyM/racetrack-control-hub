@@ -13,7 +13,7 @@ export function sessionCreate(sessionName) {
     const newSession = {
         id: Date.now().toString(),
         name: sessionName,
-        phase: "upcomeing",
+        phase: "upcoming",
         drivers: [],
     };
 
@@ -32,6 +32,39 @@ export function sessionRemove(sessionId) {
     state.upcomingSessions.splice(sessionIndex, 1);
     return { success: true, name: sessionName, id: sessionId };
 };
+
+export function sessionUpdate(sessionId, newName) {
+    const session = state.upcomingSessions.find((s) => s.id === sessionId);
+
+    if (!session) {
+        return { success: false, error: "Session not found" };
+    }
+
+    if (typeof newName !== "string") {
+        return { success: false, error: "Session name must be a string" };
+    }
+
+    const normalizedName = newName.trim();
+
+    if (normalizedName === "") {
+        return { success: false, error: "Session name can't be empty" };
+    }
+
+    if (normalizedName === session.name) {
+        return { success: false, error: "No changes detected" };
+    }
+
+    const oldName = session.name;
+    session.name = normalizedName;
+
+    return {
+        success: true,
+        sessionId,
+        oldName,
+        newName: normalizedName,
+        session,
+    };
+}
 
 export function driverAdd(sessionId, driverName, carNumber) {
     const session = state.upcomingSessions.find(s => s.id === sessionId);

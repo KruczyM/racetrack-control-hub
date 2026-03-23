@@ -1,5 +1,6 @@
-import { emitFrontDeskState } from "./serverEvents.js";
-import { sessionCreate, sessionRemove, driverAdd, driverRemove, driverUpdate } from "../raceService/sessionService.js";
+import { emitFrontDeskState, emitRaceControlState, emitNextRaceState } from "./serverEvents.js";
+import { sessionCreate, sessionRemove, sessionUpdate, driverAdd, driverRemove, driverUpdate } from "../raceService/sessionService.js";
+import { state } from "../raceService/raceState.js";
 
 export const registerSessionEvents = (io, socket) => {
 
@@ -25,18 +26,46 @@ export const registerSessionEvents = (io, socket) => {
             sessionId: result.session.id,
         });
 
+
         emitFrontDeskState(io.to("front-desk"));
+        if (state.upcomingSessions[0].id === result.session.id) {
+            emitRaceControlState(io.to("race-control"));
+            emitNextRaceState(io.to("next-race"));
+        }
+
 
     });
 
-    socket.on("session:update", (payload) => {
-        console.log("session:update", payload);
-        //whole logic for session creation but from sessionService
-        emitFrontDeskState(socket);
+    socket.on("session:update", (payload, ack) => {
+        const result = sessionUpdate(payload.sessionId, payload.newName);
+
+        if (!result.success) {
+            ack?.({
+                success: false,
+                source: "session:update",
+                error: result.error,
+            });
+            return;
+        }
+
+        ack?.({
+            success: true,
+            source: "session:update",
+            message: `Session "${result.oldName}" renamed to "${result.newName}"`,
+            sessionId: result.sessionId,
+        });
+
+        emitFrontDeskState(io.to("front-desk"));
+        if (state.upcomingSessions[0].id === result.sessionId) {
+            emitRaceControlState(io.to("race-control"));
+            emitNextRaceState(io.to("next-race"));
+        }
     });
 
     socket.on("session:remove", (payload, ack) => {
+        const isFirstSession = state.upcomingSessions[0]?.id === payload.sessionId;
         const result = sessionRemove(payload);
+
 
         if (!result.success) {
             ack?.({
@@ -56,6 +85,10 @@ export const registerSessionEvents = (io, socket) => {
         });
 
         emitFrontDeskState(io.to("front-desk"));
+        if (isFirstSession ) {
+            emitRaceControlState(io.to("race-control"));
+            emitNextRaceState(io.to("next-race"));
+        }
     });
 
     socket.on("driver:add", (payload, ack) => {
@@ -102,6 +135,11 @@ export const registerSessionEvents = (io, socket) => {
 
         }
         emitFrontDeskState(io.to("front-desk"));
+        if (state.upcomingSessions[0].id === resultDriverAdd.session.id) {
+            emitRaceControlState(io.to("race-control"));
+            emitNextRaceState(io.to("next-race"));
+        }
+
     });
 
     socket.on("driver:update", (payload, ack) => {
@@ -148,6 +186,10 @@ export const registerSessionEvents = (io, socket) => {
         }
 
         emitFrontDeskState(io.to("front-desk"));
+        if (state.upcomingSessions[0].id === payload.sessionId) {
+            emitRaceControlState(io.to("race-control"));
+            emitNextRaceState(io.to("next-race"));
+        }
     });
 
     socket.on("driver:remove", (payload, ack) => {
@@ -166,6 +208,10 @@ export const registerSessionEvents = (io, socket) => {
             message: `Driver "${result.name}" removed from session`,
         });
 
-       emitFrontDeskState(io.to("front-desk"));
+        emitFrontDeskState(io.to("front-desk"));
+        if (state.upcomingSessions[0].id === payload.sessionId) {
+            emitRaceControlState(io.to("race-control"));
+            emitNextRaceState(io.to("next-race"));
+        }
     });
 };
