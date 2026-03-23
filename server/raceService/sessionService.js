@@ -207,7 +207,7 @@ export function driverUpdate(sessionId, driverId, newName, newNumber) {
     newName = String(newName).trim();
     newNumber = parseInt(newNumber);
 
-    if (typeof newNumber !== "number") {
+    if (typeof newNumber !== "number" && !isNaN(newNumber)) {
         return { success: false, error: "Car number must be a number" };
     }
     const session = state.upcomingSessions.find(s => s.id === sessionId);
