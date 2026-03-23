@@ -1,19 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" /npm >
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Race Flags</title>
-  <link rel="stylesheet" href="/css/race-flags.css" />
+  <link rel="stylesheet" href="/css/race-flags.css">
 </head>
 <body data-view="race-flags">
   <main class="race-flags-page">
-    <select id="flag-select" class="flag-select" aria-label="Select test flag">
-      <option value="safe">Safe</option>
-      <option value="hazard">Hazard</option>
-      <option value="danger">Danger</option>
-      <option value="finish">Finish</option>
-    </select>
+    <div class="race-flags-controls">
+      <select id="flag-select" class="flag-select" aria-label="Select test flag">
+        <option value="safe">Safe</option>
+        <option value="hazard">Hazard</option>
+        <option value="danger">Danger</option>
+        <option value="finish">Finish</option>
+      </select>
+
+      <button id="fullscreen-toggle" class="fullscreen-toggle" type="button">
+        Fullscreen
+      </button>
+    </div>
 
     <!-- The client toggles this element on for visible flag states. -->
     <section class="flag-display" id="flag-display" aria-live="polite" hidden></section>

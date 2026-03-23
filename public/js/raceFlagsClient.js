@@ -1,5 +1,6 @@
 const flagSelect = document.querySelector("#flag-select");
 const flagDisplay = document.querySelector("#flag-display");
+const fullscreenToggle = document.querySelector("#fullscreen-toggle");
 const view = document.body.dataset.view;
 
 // let's keep the socket connection for testing purposes but not connect it to the flags yet
@@ -31,8 +32,27 @@ function renderFlag(flagKey) {
   flagDisplay.dataset.flag = resolvedFlagKey;
 }
 
+async function toggleFullscreen() {
+  if (document.fullscreenElement === document.documentElement) {
+    await document.exitFullscreen();
+    return;
+  }
+
+  await document.documentElement.requestFullscreen();
+}
+
 flagSelect.addEventListener("change", (event) => {
   renderFlag(event.target.value);
 });
+
+if (fullscreenToggle) {
+    fullscreenToggle.addEventListener("click", async () => {
+      try {
+        await toggleFullscreen();
+      } catch (error) {
+        console.error("Unable to toggle fullscreen", error);
+      }
+    });
+}
 
 renderFlag(flagSelect.value);
