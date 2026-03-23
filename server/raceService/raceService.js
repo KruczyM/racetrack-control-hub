@@ -3,42 +3,83 @@ import { state } from "../raceService/raceState.js";
 //What happens when we start new race, data changes happens here
 //in the end we return true/false telling yes this was succees and data can be now updated to everyone 
 export const startNewRace = () => {
-    if (state.currentSession) return false; 
-    if (state.upcomingSessions.length === 0) return false;
+    if (state.currentSession) {
+        return { success: false, error: "A session is already active" };
+    }
+
+    if (state.upcomingSessions.length === 0) {
+        return { success: false, error: "No upcoming sessions to start" };
+    }
 
     const sessionToStart = state.upcomingSessions.shift();
+
+    state.currentSession = {
+        ...sessionToStart,
+        phase: "running", 
+        startedAt: Date.now()
+    };
 
     const now = Date.now();
     const durationMs = state.config.raceDurationMs
 
-    sessionToStart.phase = "running";
-    sessionToStart.startedAt = now;
-    
-    state.currentSession = sessionToStart;
-
-    state.timer.isRunning = true;
-    state.timer.startedAt = now;
-    state.timer.endsAt = now + durationMs;
+    state.timer = {
+        isRunning: true,
+        endsAt: Date.now() + durationMs
+    };
     
     state.raceControl.raceMode = "safe";
+    state.raceControl.sessionEnded = false;
     
-    return true;
+    return { success: true, session: state.currentSession };
 };
 
+
+export const finishRace = () => {
+    if (!state.currentSession) {
+        return { success: false, error: "No active session to end" };
+    }
+
+    state.timer.isRunning = false;
+    const now = Date.now();
+    state.timer.endsAt = now;
+    state.timer.isRunning = false;
+
+    state.raceControl.raceMode = "danger";
+    state.raceControl.modeLocked = true;
+    state.raceControl.proceedToPaddock = true;
+
+    state.currentSession.phase = "finished"
+
+    return { success: true };
+}
+
+export const updateRaceMode = (flag) => {
+    if (!state.currentSession) return false;
+
+    state.raceControl.raceMode = flag;
+
+    return true;
+}
 
 //What happens when session is ended, data changes happens here
 //in the end we return true/false telling yes this was succees and data can be now updated to everyone 
 export const endSession = () => {
-    if (!state.currentSession) return false;
+    if (!state.currentSession) {
+        return { success: false, error: "No active session to end" };
+    }
 
-    const sessionToEnd = state.currentSession;
+    if (state.currentSession.phase !== "finished") {
+        return { success: false, error: "Race must be finished before ending the session" };
+    }
 
-    sessionToEnd.phase = "ended";
-    sessionToEnd.endedAt = Date.now();
+    state.lastEndedSession = { ...state.currentSession, endedAt: Date.now() };
 
-    state.lastEndedSession = sessionToEnd;
     state.currentSession = null;
+
+    state.raceControl.modeLocked = false;
+    state.raceControl.proceedToPaddock = false;
+    state.raceControl.raceMode = "danger";
     state.raceControl.sessionEnded = true;
 
-    return true
+    return { success: true };
 }

@@ -440,6 +440,8 @@ button:hover {
   width: 100%;
   height: 100%;
   font-size: 1.2rem;
+  opacity: 0.5; 
+  transition: all 0.2s;
 }
 
 .control-grid .btn-control {
@@ -450,12 +452,39 @@ button:hover {
   background: #16a34a;
 }
 
+.control-grid #safe-btn.active {
+  opacity: 1;
+  background-color: #22c55e; 
+  color: #000; 
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+  border: 2px solid white;
+  transform: scale(1.02);
+}
+
 .control-grid #hazard-btn {
   background: #facc15;
 }
 
+.control-grid #hazard-btn.active {
+  opacity: 1;
+  background-color: #fde047; 
+  color: #000; 
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.4);
+  border: 2px solid white;
+  transform: scale(1.02);
+}
+
 .control-grid #danger-btn {
   background: #dc2626;
+}
+
+.control-grid #danger-btn.active {
+  opacity: 1;
+  background-color: #ef4444; 
+  color: #000; 
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+  border: 2px solid white;
+  transform: scale(1.02);
 }
 
 .control-grid #finish-btn {

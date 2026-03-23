@@ -28,7 +28,7 @@
 
   <section class="pre-view-section" id="start-session">
      <form id="start-section-form" class="race-control-form">
-       <button id="start-race-btn" type="button" onclick="updateUI('RACE')">Start race</button>
+       <button data-action="race:start" id="start-race-btn" type="button">Start race</button>
         </form>
 
         <div class="panel-header">
@@ -63,17 +63,17 @@
       <section class="race-ongoing hidden" id="race-ongoing">
       
           <form class="control-grid" id="control-race" >
-          <button type="button" class="btn-control" id="safe-btn">Safe</button>
-          <button type="button" class="btn-control" id="hazard-btn">Hazard</button>
-          <button type="button" class="btn-control" id="danger-btn">Danger</button>
-          <button type="button" class="btn-control btn-finish" id="finish-btn" onclick="updateUI('END')">Finish</button>
+          <button data-action="race:mode-change" data-mode="safe" type="button" class="btn-control" id="safe-btn">Safe</button>
+          <button data-action="race:mode-change" data-mode="hazard" type="button" class="btn-control" id="hazard-btn">Hazard</button>
+          <button data-action="race:mode-change" data-mode="danger" type="button" class="btn-control" id="danger-btn">Danger</button>
+          <button data-action="race:mode-change" data-mode="finish" type="button" class="btn-control btn-finish" id="finish-btn">Finish</button>
           </form>
        
       </section>
 
       <section class="end-session hidden" id="end-session">
           <form id="end-session-form" class="race-control-form">
-          <button id="end-session-btn" type="button" onclick="updateUI('PRE')">End session</button>
+          <button data-action="race:end-session" id="end-session-btn" type="button">End session</button>
           </form>
        
       </section>
