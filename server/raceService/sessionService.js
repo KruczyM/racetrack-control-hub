@@ -33,7 +33,7 @@ export function sessionRemove(sessionId) {
     return { success: true, name: sessionName, id: sessionId };
 };
 
-export function driverAdd(sessionId, driverName) {
+export function driverAdd(sessionId, driverName, carNumber) {
     const session = state.upcomingSessions.find(s => s.id === sessionId);
     if (!session) {
         return { success: false, error: "Session not found" };
@@ -68,9 +68,56 @@ export function driverAdd(sessionId, driverName) {
         lastCrossingAt: null,
     };
 
+    let nextFreeCarId = null;
+    for (const number of [1, 2, 3, 4, 5, 6, 7, 8]) {
+        const taken = session.drivers.some(driver => driver.carNumber === number);
 
+        if (!taken) {
+            nextFreeCarId = number;
+            break;
+        }
+    }
+
+    const requestedCarNumber = Number.isInteger(carNumber) ? carNumber : null;
+
+    if (!requestedCarNumber) {
+        if (nextFreeCarId === null) {
+            return { success: false, error: 'No free car numbers available' };
+        }
+
+        newDriver.carNumber = nextFreeCarId;
+        session.drivers.push(newDriver);
+        return { success: true, session: session, driver: newDriver, carNumber: nextFreeCarId, option: "nextFree" };
+    }
+
+    if (requestedCarNumber < 1 || requestedCarNumber > 8) {
+        return { success: false, error: "Car ID must be between 1 and 8" };
+    }
+
+    const otherDriver = session.drivers.find(d => d.carNumber === requestedCarNumber);
+
+    if (!otherDriver) {
+        newDriver.carNumber = requestedCarNumber;
+        session.drivers.push(newDriver);
+        return { success: true, session: session, driver: newDriver, option: "assigned" };
+    }
+
+    if (nextFreeCarId === null) {
+        return { success: false, error: 'No free car numbers available' };
+    }
+
+    otherDriver.carNumber = nextFreeCarId;
+    newDriver.carNumber = requestedCarNumber;
     session.drivers.push(newDriver);
-    return { success: true, session: session, driver: newDriver };
+
+    return {
+        success: true,
+        session: session,
+        driver: newDriver,
+        otherDriver: otherDriver,
+        nextFreeCarId: nextFreeCarId,
+        option: "swapWithNextFree",
+    };
 
 }
 

@@ -1,5 +1,5 @@
 import { emitFrontDeskState } from "./serverEvents.js";
-import { sessionCreate, sessionRemove, driverAdd, driverAssignCar, driverRemove, driverUpdate } from "../raceService/sessionService.js";
+import { sessionCreate, sessionRemove, driverAdd, driverRemove, driverUpdate } from "../raceService/sessionService.js";
 
 export const registerSessionEvents = (io, socket) => {
 
@@ -59,7 +59,7 @@ export const registerSessionEvents = (io, socket) => {
     });
 
     socket.on("driver:add", (payload, ack) => {
-        const resultDriverAdd = driverAdd(payload.sessionId, payload.name);
+        const resultDriverAdd = driverAdd(payload.sessionId, payload.name, payload.carNumber);
         if (!resultDriverAdd.success) {
             ack?.({
                 success: false,
@@ -69,23 +69,12 @@ export const registerSessionEvents = (io, socket) => {
             return
         }
 
-        const resultAssignCar = driverAssignCar(payload.sessionId, resultDriverAdd.driver.id, payload.carNumber);
-
-        if (!resultAssignCar.success) {
-            ack?.({
-                success: false,
-                source: "driver:add",
-                error: resultAssignCar.error,
-            })
-            return
-        }
-
-        switch (resultAssignCar.option) {
+        switch (resultDriverAdd.option) {
             case "nextFree":
                 ack?.({
                     success: true,
                     source: "driver:add",
-                    message: `Driver "${resultAssignCar.name}" added with next free car number  ${resultAssignCar.carNumber} `,
+                    message: `Driver "${resultDriverAdd.driver.name}" added with next free car number ${resultDriverAdd.carNumber}`,
                 })
                 break;
 
@@ -93,21 +82,21 @@ export const registerSessionEvents = (io, socket) => {
                 ack?.({
                     success: true,
                     source: "driver:add",
-                    message: `Driver "${resultAssignCar.driver.name}" added with assigned car number  ${resultAssignCar.driver.carNumber} `,
+                    message: `Driver "${resultDriverAdd.driver.name}" added with assigned car number ${resultDriverAdd.driver.carNumber}`,
                 })
                 break;
             case "swap":
                 ack?.({
                     success: true,
                     source: "driver:add",
-                    message: `Driver "${resultAssignCar.driver.name}" added with assigned car number ${resultAssignCar.driver.carNumber} and driver "${resultAssignCar.otherDriver.name}" moved to car number ${resultAssignCar.otherDriver.carNumber}`,
+                    message: `Driver "${resultDriverAdd.driver.name}" added with assigned car number ${resultDriverAdd.driver.carNumber} and driver "${resultDriverAdd.otherDriver.name}" moved to car number ${resultDriverAdd.otherDriver.carNumber}`,
                 })
                 break;
             case "swapWithNextFree":
                 ack?.({
                     success: true,
                     source: "driver:add",
-                    message: `Driver "${resultAssignCar.driver.name}" added with assigned car number ${resultAssignCar.driver.carNumber} and driver "${resultAssignCar.otherDriver.name}" moved to car number ${resultAssignCar.nextFreeCarId}`,
+                    message: `Driver "${resultDriverAdd.driver.name}" added with assigned car number ${resultDriverAdd.driver.carNumber} and driver "${resultDriverAdd.otherDriver.name}" moved to car number ${resultDriverAdd.nextFreeCarId}`,
                 })
                 break;
 
@@ -177,6 +166,6 @@ export const registerSessionEvents = (io, socket) => {
             message: `Driver "${result.name}" removed from session`,
         });
 
-        emitFrontDeskState(socket);
+       emitFrontDeskState(io.to("front-desk"));
     });
 };
