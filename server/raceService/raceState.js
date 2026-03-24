@@ -1,9 +1,26 @@
+const NORMAL_RACE_DURATION_MS = 10 * 60 * 1000;
+const DEV_RACE_DURATION_MS = 60 * 1000;
+
+function getRaceDurationMs() {
+  const envDuration = Number.parseInt(process.env.RACE_DURATION_MS ?? "", 10);
+  if (Number.isFinite(envDuration) && envDuration > 0) {
+    return envDuration;
+  }
+
+  const isDevMode = process.argv.includes("--dev")
+    || process.argv.includes("dev")
+    || process.env.APP_ENV === "dev"
+    || process.env.npm_lifecycle_event === "dev";
+
+  return isDevMode ? DEV_RACE_DURATION_MS : NORMAL_RACE_DURATION_MS;
+}
+
 // determine default state
 function defaultState() {
   return {
     config: {
       maxDriversPerSession: 8,
-      raceDurationMs: 600000
+      raceDurationMs: getRaceDurationMs()
     },
 
   raceControl: {
@@ -17,6 +34,7 @@ function defaultState() {
     isRunning: false,
     startedAt: null,
     endsAt: null,
+    durationMsAtStart: getRaceDurationMs(),
   },
 
     upcomingSessions: [],
@@ -47,6 +65,7 @@ export function loadStateSnapshot(snapshot) {
     ...defaults.config,
     ...(isPlainObject(snapshot.config) ? snapshot.config : {}),
   };
+  state.config.raceDurationMs = getRaceDurationMs();
 
   state.raceControl = {
     ...defaults.raceControl,

@@ -11,6 +11,5 @@ socket.on("connect", () => {
 });
 
 socket.on("race-countdown:state", (state) => {
-    console.log(state);
-    // render countdown screen
+  
 });

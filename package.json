@@ -7,12 +7,13 @@
     "url": "https://gitea.kood.tech/marttikoivisto/info-screens.git"
   },
   "license": "ISC",
-  "author": "Martti Koivisto and Jenni Pihkanen",
+  "author": "Martti Koivisto and Jenni Pihkanen and Aleksander Kruk",
   "type": "module",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server/server.js"
+    "start": "node server/server.js",
+    "dev": "node server/server.js --dev"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
