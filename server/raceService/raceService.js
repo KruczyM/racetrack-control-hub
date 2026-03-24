@@ -36,29 +36,38 @@ export const startNewRace = () => {
 
 export const finishRace = () => {
     if (!state.currentSession) {
-        return { success: false, error: "No active session to end" };
+        return { success: false, error: "No active session to finish" };
     }
 
     state.timer.isRunning = false;
-    const now = Date.now();
-    state.timer.endsAt = now;
-    state.timer.isRunning = false;
+    state.timer.endsAt = Date.now();
 
-    state.raceControl.raceMode = "danger";
+    state.raceControl.raceMode = "finish";
     state.raceControl.modeLocked = true;
     state.raceControl.proceedToPaddock = true;
 
-    state.currentSession.phase = "finished"
+    state.currentSession.phase = "finish"
 
     return { success: true };
 }
 
+
+//Make sure there is not possible to change mode after finish 
 export const updateRaceMode = (flag) => {
-    if (!state.currentSession) return false;
+    if (!state.currentSession) return { success: false, error: "No active session" };
+
+    const allowedModes = ['safe', 'hazard', 'danger', 'finish'];
+    if (!allowedModes.includes(flag)) {
+    return { success: false, error: "Invalid race mode" };
+    }
+
+    if (state.currentSession.phase === "finish") {
+        return { success: false, error: "Race already finished. Mode is locked." };
+    }
 
     state.raceControl.raceMode = flag;
 
-    return true;
+    return { success: true };
 }
 
 //What happens when session is ended, data changes happens here
@@ -68,7 +77,7 @@ export const endSession = () => {
         return { success: false, error: "No active session to end" };
     }
 
-    if (state.currentSession.phase !== "finished") {
+    if (state.currentSession.phase !== "finish") {
         return { success: false, error: "Race must be finished before ending the session" };
     }
 

@@ -1,4 +1,5 @@
-import { emitRaceControlState, emitFrontDeskState } from "./serverEvents.js";
+import { state } from "../raceService/raceState.js";
+import { emitRaceControlState, emitFrontDeskState, emitRaceFlagsState } from "./serverEvents.js";
 import { startNewRace, endSession, finishRace, updateRaceMode } from '../raceService/raceService.js';
 
 export const registerRaceControlEvents = (io, socket) => {
@@ -10,6 +11,9 @@ export const registerRaceControlEvents = (io, socket) => {
         if (result.success) {
             emitRaceControlState(io);
             emitFrontDeskState(io.to("front-desk"));
+            io.to("race-flags").emit("race-flags:state", { raceMode: state.raceControl.raceMode });
+            io.emit("race:started", { session: result.session });
+            io.emit("timer:update", state.timer);
             console.log(`Race started: ${result.session.name}`);
         } else {
             socket.emit("race:error", { message: result.error });
@@ -19,13 +23,20 @@ export const registerRaceControlEvents = (io, socket) => {
     socket.on("race:mode-change", (payload) => {
         console.log("race:mode-change", payload);
         const { mode } = payload; // safe, hazard, danger, finish
+        let result;
 
         if (mode === 'finish') {
-            finishRace();
+            result = finishRace();
         } else {
-            updateRaceMode(mode);
+            result = updateRaceMode(mode);
         }
+
+        if (result.success) {
         emitRaceControlState(io);
+        io.to("race-flags").emit("race-flags:state", { raceMode: mode });
+        } else {
+            socket.emit("race:error", { message: result.error });
+        }
     });
 
     socket.on("race:end-session", (payload) => {
@@ -34,6 +45,7 @@ export const registerRaceControlEvents = (io, socket) => {
         if (result.success) {
             emitRaceControlState(io);
             emitFrontDeskState(io.to("front-desk"));
+            io.to("race-flags").emit("race-flags:state", { raceMode: state.raceControl.raceMode });
         } else {
             socket.emit("race:error", { message: result.error });
         }

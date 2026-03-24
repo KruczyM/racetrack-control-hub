@@ -1,4 +1,3 @@
-
 const updateUI = (state, data) => {
 
     //Get elements
@@ -8,64 +7,80 @@ const updateUI = (state, data) => {
         endSession: document.getElementById("end-session"),
         logoutBtn: document.getElementById("logout-btn"),
         startBtn: document.getElementById("start-race-btn"),
-        noNext: document.getElementById("no-next-race")
+        noNext: document.getElementById("no-next-race"),
+        errorMsg: document.getElementById("error-message")
     };
 
     // Hide all elements in object
-    Object.values(elements).forEach(el => {
-        if (el) el.classList.add("hidden");
-    });
+    Object.values(elements).forEach(el => el?.classList.add("hidden"));
 
     //Show only needed ones = remove hidden
     if (state === 'PRE') {
-        if (elements.startSession) elements.startSession.classList.remove("hidden");
-        if (elements.logoutBtn) elements.logoutBtn.classList.remove("hidden");
-        if (elements.startBtn) elements.startBtn.classList.remove("hidden");
+        elements.startSession?.classList.remove("hidden");
+        elements.logoutBtn?.classList.remove("hidden");
+        elements.startBtn?.classList.remove("hidden");
     } 
     else if (state === 'RACE') {
-        if (elements.ongoing) elements.ongoing.classList.remove("hidden");
-        if (data && data.raceMode) {
+        elements.ongoing?.classList.remove("hidden");
+        if (data?.raceMode) {
             updateControlButtons(data.raceMode);
         }
     } 
     else if (state === 'END') {
-        if (elements.endSession) elements.endSession.classList.remove("hidden");
+        elements.endSession?.classList.remove("hidden");
     }
     else if (state === 'EMPTY') {
-        if (elements.startSession) elements.startSession.classList.remove("hidden");
+        elements.startSession?.classList.remove("hidden");
+        
         if (elements.noNext) {
             elements.noNext.classList.remove("hidden");
             elements.noNext.innerHTML = "No upcoming races.";
         }
+        
+        const nameEl = document.getElementById("detail-session-name");
+        if (nameEl) nameEl.innerText = "-";
 
-        const sessionName = document.getElementById("detail-session-name");
-        if (sessionName) sessionName.innerText = "-";
+        const statusEl = document.getElementById("detail-session-status");
+        if (statusEl) statusEl.innerText = "-";
 
-        const sessionPhase = document.getElementById("detail-session-name");
-        if (sessionPhase) sessionPhase.innerText = "-";
-
-        const grid = document.getElementById("rc-drivers-list");
-        if (grid) grid.innerHTML = "";
-
+        document.getElementById("rc-drivers-list")?.replaceChildren(); 
     }
 }
 
+//Main controller object for Race Control. 
+//Initializes socket listeners, action handlers, and sets the default UI state.
 const raceControlClient = {
-    // loginHandler calls this when it turns on
     init: () => {
         console.log("Race Control Client init");
-        
-        // first we start socket-listeners
         setSocketListeners();
-
-        // then we start buttons listeners
         setActionListeners();
-
-        // use PRE as default
-        updateUI('PRE');
-      
+       
     }
 };
+
+
+//Manages event listeners for authentication and persists the session on page reload.
+//Connects UI buttons to login/logout handlers and triggers an immediate session check.
+document.addEventListener("DOMContentLoaded", () => {
+    const role = document.body.dataset.role;
+
+    document.getElementById("login-btn")?.addEventListener("click", () => {
+        if (typeof loginHandler === 'function') {
+            loginHandler(role, raceControlClient.init);
+        }
+    });
+
+    document.getElementById("logout-btn")?.addEventListener("click", () => {
+        if (typeof logout === 'function') logout();
+    });
+
+    if (typeof checkSession === 'function') {
+        checkSession(role, raceControlClient.init);
+    }
+});
+
+
+//HELPERS
 
 //helper that makes listenerst for socket events
 function setSocketListeners(){
@@ -76,7 +91,7 @@ function setSocketListeners(){
     if (data.currentSession) {
         if (data.currentSession.phase === "running") {
             updateUI('RACE', data);
-        } else if (data.currentSession.phase === "finished") {
+        } else if (data.currentSession.phase === "finish") {
             updateUI('END', data);
         }
     } 
@@ -88,6 +103,15 @@ function setSocketListeners(){
         updateUI('EMPTY', data);
     }
     });
+
+    socket.on("race:error", (data) => {
+        console.error("Server error:", data.message);
+        const errorMsg = document.getElementById("error-message");
+        if (errorMsg) {
+            errorMsg.innerText = data.message;
+            errorMsg.classList.remove("hidden");
+        }
+    });
 }
 
 //helper that makes listeners that listens all licks from whole html 
@@ -96,6 +120,8 @@ function setActionListeners(){
     document.addEventListener("click", (event) => {
         const btn = event.target.closest("[data-action]");
         if (!btn) return;
+
+        event.preventDefault();
         
         const action = btn.dataset.action; //get button
         const mode = btn.dataset.mode; //get mode if there is one
