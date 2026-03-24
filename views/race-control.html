@@ -11,7 +11,7 @@
 <div id="login-container">
     <div>
     <input id="access-key" type="password" placeholder="Access key" />
-    <button id="login-btn" type="button" onclick="loginHandler('race-control', raceControlClient.init)">Login</button>
+    <button id="login-btn" type="button">Login</button>
     </div>
     <p id="error-message"></p>
 </div>
@@ -20,7 +20,7 @@
 <header class="top-bar" id="top-bar">
   <div class="top-bar-inner">
     <h1 class="page-title">RaceControl</h1>
-    <button id="logout-btn" type="button" onclick="logout()">Logout</button>
+    <button id="logout-btn" type="button">Logout</button>
   </div>
 </header>
 
@@ -53,6 +53,7 @@
               </div>
 
               <div id="rc-drivers-list" class="drivers-list">
+                <!-- Dynamic drivers list -->
 
               </div>
           </section>
@@ -72,6 +73,7 @@
       </section>
 
       <section class="end-session hidden" id="end-session">
+        <p id="error-message" class="error-text"></p>
           <form id="end-session-form" class="race-control-form">
           <button data-action="race:end-session" id="end-session-btn" type="button">End session</button>
           </form>
