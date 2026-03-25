@@ -26,7 +26,7 @@ html, body { min-height: 100%; margin: 0; background: var(--tracker-bg); color: 
 
 #login-container > div,
 .tracker-panel {
-  width: min(100%, 500px);
+  width: min(100%, 1100px);
   background: var(--tracker-panel);
   border: 1px solid var(--tracker-border);
   border-radius: 1.25rem;
