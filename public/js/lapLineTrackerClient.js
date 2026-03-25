@@ -78,17 +78,22 @@ const lapLineTrackerClient = {
     render(state) {
         const displayView = document.getElementById("display-view");
         const statusBadge = document.getElementById("session-status-badge");
+        const trackerMessage = document.getElementById("tracker-message");
         const drivers = Array.isArray(state?.currentSession?.drivers) ? state.currentSession.drivers : [];
 
         let sessionState = "disabled";
         let statusText = "Waiting for session";
+        let messageText = "";
 
         if (state?.showSessionEnded) {
             sessionState = "ended";
             statusText = "Session ended";
-        } else if (state?.currentSession?.phase === "running") {
+            messageText = "Race session ended.";
+        } else if (state?.currentSession?.phase === "running" || state?.currentSession?.phase === "finish") {
             sessionState = "active";
-            statusText = state.currentSession.name ? `${state.currentSession.name} live` : "Session live";
+            statusText = state.currentSession.phase === "finish"
+                ? "Finish mode"
+                : state.currentSession.name ? `${state.currentSession.name} live` : "Session live";
         } else if (state?.currentSession) {
             statusText = state.currentSession.name || "Session ready";
         }
@@ -99,6 +104,11 @@ const lapLineTrackerClient = {
 
         if (statusBadge) {
             statusBadge.textContent = statusText;
+        }
+
+        if (trackerMessage) {
+            trackerMessage.hidden = !messageText;
+            trackerMessage.textContent = messageText;
         }
 
         this.renderCarButtons(drivers, sessionState);
@@ -125,9 +135,7 @@ const lapLineTrackerClient = {
             button.dataset.carNumber = String(driver.carNumber);
             button.dataset.driverId = driver.id ?? "";
 
-            button.appendChild(this.createTextSpan("car-number", `Car ${driver.carNumber}`));
-            button.appendChild(this.createTextSpan("driver-name", driver.name));
-            button.appendChild(this.createTextSpan("lap-meta", canCross ? "Tap to record crossing" : "Waiting for session"));
+            button.appendChild(this.createTextSpan("car-number", String(driver.carNumber)));
 
             fragment.appendChild(button);
         });

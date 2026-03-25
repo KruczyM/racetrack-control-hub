@@ -121,6 +121,17 @@ h1 {
   padding: 1rem;
 }
 
+.tracker-message {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(222, 91, 109, 0.42);
+  border-radius: 1rem;
+  background: rgba(222, 91, 109, 0.12);
+  color: var(--tracker-text);
+  font-weight: 700;
+  text-align: center;
+}
+
 .car-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -130,29 +141,20 @@ h1 {
 .car-button {
   min-height: 8.75rem;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
+  justify-content: center;
+  align-items: center;
   padding: 1rem;
   border: 1px solid var(--tracker-border);
   border-radius: 1.1rem;
   background: rgba(255, 255, 255, 0.05);
   color: var(--tracker-text);
-  text-align: left;
+  text-align: center;
 }
 
 .car-number {
-  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
-}
-
-.driver-name {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.lap-meta {
-  color: var(--tracker-muted);
+  line-height: 1;
 }
 
 [data-session-state="active"] .session-status,
