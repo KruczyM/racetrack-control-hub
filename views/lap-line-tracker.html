@@ -1,26 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Lap-line-tracker</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lap Line Tracker</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/lap-line-tracker.css" />
 </head>
 <body data-role="lap-line-tracker">
-
-<h1>Lap-line tracker</h1>
-
-<div id="login-container">
-    <input id="access-key" placeholder="password">
-    <button id="login-btn" onclick="loginHandler('lap-line-tracker')">Login</button>
+  <div id="login-container">
+    <div>
+      <input id="access-key" type="password" placeholder="Access key" />
+      <button id="login-btn" type="button" onclick="loginHandler('lap-line-tracker')">Login</button>
+    </div>
     <p id="error-message"></p>
-</div>
+  </div>
 
-<div id="display-view" style="display: none;">
-  <p>Link is working.</p>
-  <button onclick="logout()">Logout</button>
-</div>
+  <div class="lap-line-tracker-page" id="display-view" data-session-state="disabled" style="display: none;">
+    <header class="tracker-topbar">
+      <div>
+        <h1>Lap-line Tracker</h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="session-status" id="session-status-badge" aria-live="polite">Waiting for session</div>
+        <button id="logout-btn" type="button" onclick="logout()">Logout</button>
+      </div>
+    </header>
 
-<script src="/socket.io/socket.io.js"></script>
-<script src="/js/loginHandler.js"></script>
-<script src="/js/lapLineTrackerClient.js"></script>
+    <main class="tracker-layout">
+      <section class="tracker-panel buttons-panel" aria-live="polite">
+        <p class="tracker-message" id="tracker-message" hidden>Race session ended.</p>
+        <div class="car-grid" id="car-grid"></div>
+      </section>
+    </main>
+  </div>
 
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/loginHandler.js"></script>
+  <script src="/js/lapLineTrackerClient.js"></script>
 </body>
 </html>
