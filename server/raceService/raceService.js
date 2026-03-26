@@ -40,8 +40,7 @@ export const finishRace = () => {
     }
 
     state.timer.isRunning = false;
-    let a = state.timer.endsAt; 
-    state.timer.remainingTime = a - Date.now();
+    state.timer.remainingTime = Math.max(0, state.timer.endsAt - Date.now());
     state.timer.endsAt = Date.now();
     
     state.raceControl.raceMode = "finish";
