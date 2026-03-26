@@ -95,9 +95,9 @@ function renderDrivers(nextRace){
 
     // 2. drivers + cars
   grid.innerHTML = nextRace.drivers.map(driver => `
-      <div class="next-driver-item">
-          <span class="next-driver-name">${driver.name}</span>
-          <span class="next-driver-car">${driver.carNumber}</span>
+      <div class="compact-driver-item">
+          <span class="compact-driver-name">${driver.name}</span>
+          <span class="compact-driver-car">${driver.carNumber}</span>
       </div>
   `).join('');
 
