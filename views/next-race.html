@@ -1,11 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <title>Race Control</title>
+    <link rel="stylesheet" href="/css/next-race.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
 </head>
+
 <body data-view="next-race"></body>
+
+<div class="next-race-page" id="next-race-view">
+<header class="top-bar" id="top-bar">
+  <div class="top-bar-inner">
+    <h1 class="page-title">NextRace</h1>
+    <button id="fullscreen-btn" class="fullscreen-toggle" type="button">
+        Fullscreen
+      </button>
+  </div>
+</header>
+
+<main class="race-info">
+<div class="panel-header">
+          <h2 class="panel-title">Session Details</h2>
+        </div>
+
+        <div id="session-detail-content" >
+          <div class="session-summary">
+            <p><strong>Session:</strong> <span id="next-session-name">-</span></p>
+            <p><strong>Status:</strong> <span id="next-session-status">-</span></p>
+            <p id="no-next-race" class="empty-state"></p>
+            <p id="go-to-paddock" class="paddock-state"></p>
+          </div>
+          
+          <section class="drivers-section">
+            <div class="section-header">
+              <h3 id="drivers-heading">Drivers</h3>
+            </div>
+            
+              <div class="next-drivers-grid-head">
+                <span class="next-driver-name">Name</span>
+                <span class="next-driver-car">Car</span> 
+              </div>
+
+              <div id="next-drivers-list" class="next-drivers-list">
+                <!-- Dynamic drivers list -->
+
+              </div>
+</main>
+</div>
+
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/nextRaceClient.js"></script>
 </body>
