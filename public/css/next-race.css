@@ -235,7 +235,7 @@ body {
   text-transform: uppercase;
 }
 
-.rc-drivers-grid-head {
+.next-drivers-grid-head {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 10px;
@@ -256,7 +256,7 @@ body {
   flex-direction: column;
 }
 
-.rc-driver-item {
+.next-driver-item {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 10px;
@@ -272,7 +272,7 @@ body {
   border-bottom: 0;
 }
 
-.rc-driver-name {
+.next-driver-name {
   min-width: 0;
   overflow: hidden;
   color: var(--color-text-primary);
@@ -280,7 +280,7 @@ body {
   white-space: nowrap;
 }
 
-.rc-driver-car {
+.next-driver-car {
   min-width: 60px;
   color: var(--color-accent);
   font-weight: 700;
@@ -290,6 +290,25 @@ body {
 
 .hidden {
   display: none !important;
+}
+
+.fullscreen-toggle {
+  width: min(220px, calc(100vw - 48px));
+  padding: 14px 16px;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.82);
+  color: inherit;
+  font: inherit;
+}
+
+.fullscreen-toggle {
+  width: auto;
+  cursor: pointer;
+}
+
+.fullscreen-toggle:hover {
+  background: rgba(30, 41, 59, 0.92);
 }
 
 .error-text{

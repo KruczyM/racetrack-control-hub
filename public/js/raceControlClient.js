@@ -1,4 +1,41 @@
-const updateUI = (state, data) => {
+//Main controller object for Race Control. 
+//Initializes socket listeners, action handlers, and sets the default UI state.
+const raceControlClient = {
+    init: () => {
+        console.log("Race Control Client init");
+        setSocketListeners();
+        setActionListeners();
+        updateUI();
+       
+    }
+};
+
+
+//Manages event listeners for authentication and persists the session on page reload.
+//Connects UI buttons to login/logout handlers and triggers an immediate session check.
+document.addEventListener("DOMContentLoaded", () => {
+    const role = document.body.dataset.role;
+
+    document.getElementById("login-btn")?.addEventListener("click", () => {
+        if (typeof loginHandler === 'function') {
+            loginHandler(role, raceControlClient.init);
+        }
+    });
+
+    document.getElementById("logout-btn")?.addEventListener("click", () => {
+        if (typeof logout === 'function') logout();
+    });
+
+    if (typeof checkSession === 'function') {
+        checkSession(role, raceControlClient.init);
+    }
+});
+
+
+//Technical functions
+
+//user interface setup
+function updateUI(state, data){
 
     //Get elements
     const elements = {
@@ -46,41 +83,6 @@ const updateUI = (state, data) => {
         document.getElementById("rc-drivers-list")?.replaceChildren(); 
     }
 }
-
-//Main controller object for Race Control. 
-//Initializes socket listeners, action handlers, and sets the default UI state.
-const raceControlClient = {
-    init: () => {
-        console.log("Race Control Client init");
-        setSocketListeners();
-        setActionListeners();
-       
-    }
-};
-
-
-//Manages event listeners for authentication and persists the session on page reload.
-//Connects UI buttons to login/logout handlers and triggers an immediate session check.
-document.addEventListener("DOMContentLoaded", () => {
-    const role = document.body.dataset.role;
-
-    document.getElementById("login-btn")?.addEventListener("click", () => {
-        if (typeof loginHandler === 'function') {
-            loginHandler(role, raceControlClient.init);
-        }
-    });
-
-    document.getElementById("logout-btn")?.addEventListener("click", () => {
-        if (typeof logout === 'function') logout();
-    });
-
-    if (typeof checkSession === 'function') {
-        checkSession(role, raceControlClient.init);
-    }
-});
-
-
-//HELPERS
 
 //helper that makes listenerst for socket events
 function setSocketListeners(){
@@ -137,7 +139,7 @@ function setActionListeners(){
 
 //helper that adds data into correct places in frontend
 function renderPreRace(session) {
-const grid = document.getElementById("rc-drivers-list");
+    const grid = document.getElementById("rc-drivers-list");
     const nameEl = document.getElementById("detail-session-name");
     const statusEl = document.getElementById("detail-session-status");
 

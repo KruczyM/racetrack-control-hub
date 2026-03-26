@@ -28,6 +28,7 @@ export const startNewRace = () => {
     };
     
     state.raceControl.raceMode = "safe";
+    state.raceControl.proceedToPaddock = false;
     state.raceControl.sessionEnded = false;
     
     return { success: true, session: state.currentSession };
@@ -44,7 +45,6 @@ export const finishRace = () => {
 
     state.raceControl.raceMode = "finish";
     state.raceControl.modeLocked = true;
-    state.raceControl.proceedToPaddock = true;
 
     state.currentSession.phase = "finish"
 
@@ -86,7 +86,7 @@ export const endSession = () => {
     state.currentSession = null;
 
     state.raceControl.modeLocked = false;
-    state.raceControl.proceedToPaddock = false;
+    state.raceControl.proceedToPaddock = true;
     state.raceControl.raceMode = "danger";
     state.raceControl.sessionEnded = true;
 

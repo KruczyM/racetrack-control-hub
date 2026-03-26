@@ -32,9 +32,11 @@ export function emitLeaderboardState(target) {
 }
 
 export function emitNextRaceState(target) {
+  const nextSession = state.upcomingSessions[0] ?? null;
+
   target.emit("next-race:state", {
-    nextSession: state.upcomingSessions[0] ?? null,
-    showProceedToPaddock: state.raceControl.proceedToPaddock,
+    nextSession: nextSession,
+    showProceedToPaddock: nextSession !== null && state.raceControl.proceedToPaddock,
   });
 }
 
