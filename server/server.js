@@ -15,6 +15,7 @@ import {
     loadPersistedState,
     registerShutdownPersistence,
 } from "./raceService/persistence.js";
+import { resumeRaceTimer } from "./raceService/raceCountdownService.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -49,7 +50,10 @@ if (loadPersistedState()) {
     console.log("Loaded persisted race state.");
 }
 registerSocketEvents(io);
+resumeRaceTimer(io);
 registerShutdownPersistence({ server, io });
+
+
 
 // Middleware to parse JSON bodies from incoming requests
 app.use(express.json());

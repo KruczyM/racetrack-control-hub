@@ -19,18 +19,12 @@ const initializeSocket = () => {
             requestedRole: clientRole //role we need in middleware
         },
         forceNew: true,      //forces to open new socket connection
-        reconnection: false //don't allow re-connecting
+        reconnection: true,
+        reconnectionAttempts: Infinity,
+        reconnectionDelay: 1000,
+        reconnectionDelayMax: 5000
     });
 
-    //Test purpose it can be deleted
-    socket.on("connect", () => {
-        console.log(`${clientRole} CONNECTED: ${window.socket.id}`);
-    });
-    //
-
-    socket.on(`${clientRole}:state`, (state) => {
-        console.log(state);
-    });
 
 }
 

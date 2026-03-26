@@ -1,4 +1,5 @@
 import { state } from "../raceService/raceState.js";
+import { startRaceTimer, stopRaceTimer } from "./raceCountdownService.js";
 
 //What happens when we start new race, data changes happens here
 //in the end we return true/false telling yes this was succees and data can be now updated to everyone 
@@ -15,22 +16,16 @@ export const startNewRace = () => {
 
     state.currentSession = {
         ...sessionToStart,
-        phase: "running", 
+        phase: "running",
         startedAt: Date.now()
     };
 
-    const now = Date.now();
-    const durationMs = state.config.raceDurationMs
+    startRaceTimer();
 
-    state.timer = {
-        isRunning: true,
-        endsAt: Date.now() + durationMs
-    };
-    
     state.raceControl.raceMode = "safe";
     state.raceControl.proceedToPaddock = false;
     state.raceControl.sessionEnded = false;
-    
+
     return { success: true, session: state.currentSession };
 };
 
@@ -40,13 +35,22 @@ export const finishRace = () => {
         return { success: false, error: "No active session to finish" };
     }
 
-    state.timer.isRunning = false;
-    state.timer.endsAt = Date.now();
+    if (state.currentSession.phase === "finish" || !state.timer.isRunning) {
+        return { success: false, error: "Race already finished" };
+    }
 
+    state.timer.isRunning = false;
+    state.timer.remainingTime = Math.max(0, state.timer.endsAt - Date.now());
+    state.timer.endsAt = Date.now();
+    
     state.raceControl.raceMode = "finish";
     state.raceControl.modeLocked = true;
 
+    stopRaceTimer();
     state.currentSession.phase = "finish"
+    state.currentSession.endsAt = Date.now();
+
+
 
     return { success: true };
 }
@@ -58,7 +62,7 @@ export const updateRaceMode = (flag) => {
 
     const allowedModes = ['safe', 'hazard', 'danger', 'finish'];
     if (!allowedModes.includes(flag)) {
-    return { success: false, error: "Invalid race mode" };
+        return { success: false, error: "Invalid race mode" };
     }
 
     if (state.currentSession.phase === "finish") {
@@ -89,6 +93,15 @@ export const endSession = () => {
     state.raceControl.proceedToPaddock = true;
     state.raceControl.raceMode = "danger";
     state.raceControl.sessionEnded = true;
+
+    state.timer = {
+        isRunning: false,
+        startedAt: null,
+        endsAt: null,
+        remainingTime: null,
+        durationMsAtStart: state.config.raceDurationMs,
+    };
+
 
     return { success: true };
 }

@@ -3,9 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Race Countdown</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/front-desk.css">
+    <link rel="stylesheet" href="/css/race-countdown.css">
 </head>
-<body data-view="race-countdown"></body>
+<body class="front-desk-page race-countdown-page" data-view="race-countdown">
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <h1 class="page-title">Race Countdown</h1>
+            <button id="fullscreen-btn" type="button">Fullscreen</button>
+        </div>
+    </header>
+
+    <main class="race-countdown-layout">
+        <section class="panel countdown-panel">
+            <div class="panel-header">
+                <h2 class="panel-title">Time Remaining</h2>
+            </div>
+
+            <div class="session-summary countdown-summary">
+                <strong>Status:</strong> <span id="countdown-status">Waiting for race</span>
+            </div>
+
+            <div id="countdown-stage" class="countdown-stage" data-state="idle">
+                <div id="timer" class="countdown-timer">00:00</div>
+                <p id="countdown-note" class="empty-state countdown-note">
+                    Countdown will appear when the next race starts.
+                </p>
+            </div>
+        </section>
+    </main>
+
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/raceCountdownClient.js"></script>
 </body>
