@@ -15,7 +15,7 @@ body {
 .race-flags-controls {
   position: absolute;
   top: 24px;
-  left: 24px;
+  right: 24px;
   z-index: 1;
   display: flex;
   gap: 12px;
@@ -71,3 +71,4 @@ body {
     );
   background-size: 140px 140px;
 }
+
