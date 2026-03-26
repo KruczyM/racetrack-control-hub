@@ -15,6 +15,8 @@ function getRaceDurationMs() {
   return isDevMode ? DEV_RACE_DURATION_MS : NORMAL_RACE_DURATION_MS;
 }
 
+
+
 // determine default state
 function defaultState() {
   return {
@@ -34,6 +36,7 @@ function defaultState() {
     isRunning: false,
     startedAt: null,
     endsAt: null,
+    remainingTime: null,
     durationMsAtStart: getRaceDurationMs(),
   },
 
@@ -94,6 +97,7 @@ export const session = {
   name: "",
   phase: "upcoming", // upcoming | running | finish
   drivers: [],
+  timerConfigAtStart : null,
 };
 
 export const endedSession = {

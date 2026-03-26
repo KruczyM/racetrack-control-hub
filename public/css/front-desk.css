@@ -209,7 +209,6 @@ body {
   font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-text-primary);
 }
 
@@ -270,7 +269,6 @@ body {
   font-size: 1.08rem;
   font-weight: 800;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
   color: var(--color-text-primary);
 }
 
@@ -501,7 +499,6 @@ body {
 #drivers-heading {
   margin: 0;
   font-size: 1rem;
-  text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 
@@ -528,7 +525,6 @@ body {
   color: var(--color-text-muted);
   font-weight: 800;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   background: var(--surface-table-head-bg);
 }
 
@@ -760,7 +756,6 @@ button:hover {
 .driver-entry-section h3 {
   margin: 0 0 1rem;
   font-size: 1rem;
-  text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--color-text-primary);
 }
@@ -907,7 +902,6 @@ button {
 }
 
 button {
-  text-transform: uppercase;
   font-size: 0.92rem;
 }
 
@@ -938,7 +932,6 @@ button {
 
 button {
   border-radius: var(--radius-sm);
-  text-transform: uppercase;
   letter-spacing: 0.03em;
   font-size: 0.88rem;
   border-width: 1px;

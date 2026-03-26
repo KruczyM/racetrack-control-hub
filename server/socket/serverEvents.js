@@ -44,6 +44,7 @@ export function emitRaceCountdownState(target) {
   target.emit("race-countdown:state", {
         isRunning: state.timer.isRunning,
         endsAt: state.timer.endsAt,
+        remainingTime: state.timer.remainingTime,
   });
 }
 

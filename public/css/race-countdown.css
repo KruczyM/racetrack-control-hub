@@ -1,0 +1,119 @@
+.race-countdown-page {
+  min-height: 100vh;
+}
+
+.race-countdown-layout {
+  flex: 1;
+  display: flex;
+  padding: 1.5rem;
+  min-height: 0;
+}
+
+.countdown-panel {
+  flex: 1;
+  gap: 1rem;
+}
+
+.countdown-summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+
+.countdown-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle at top center, rgba(255, 91, 46, 0.14), transparent 38%),
+    linear-gradient(180deg, rgba(18, 25, 36, 0.98), rgba(14, 20, 29, 0.98));
+  box-shadow:
+    var(--shadow-panel),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+.countdown-stage::after {
+  content: "";
+  position: absolute;
+  inset: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: calc(var(--radius-card) - 4px);
+  pointer-events: none;
+}
+
+.countdown-stage[data-state="running"] {
+  box-shadow:
+    0 0 0 1px var(--color-accent-ring-soft),
+    0 0 36px var(--color-accent-glow-soft),
+    var(--shadow-panel);
+}
+
+.countdown-stage[data-state="finished"] {
+  box-shadow:
+    0 0 0 1px rgba(255, 191, 71, 0.2),
+    0 0 30px rgba(255, 191, 71, 0.08),
+    var(--shadow-panel);
+}
+
+.countdown-timer {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(5rem, 18vw, 14rem);
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  text-shadow:
+    0 0 28px rgba(255, 91, 46, 0.16),
+    0 10px 32px rgba(0, 0, 0, 0.35);
+}
+
+.countdown-note {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 36rem;
+  text-align: center;
+}
+
+#countdown-status {
+  color: var(--color-accent-strong);
+  font-weight: 700;
+}
+
+#fullscreen-btn {
+  min-width: 128px;
+}
+
+@media (max-width: 720px) {
+  .race-countdown-layout {
+    padding: 1rem;
+  }
+
+  .countdown-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-stage {
+    padding: 1.25rem;
+  }
+
+  .countdown-timer {
+    font-size: clamp(4rem, 24vw, 8rem);
+    letter-spacing: 0.04em;
+  }
+}
