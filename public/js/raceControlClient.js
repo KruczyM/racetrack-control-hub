@@ -149,9 +149,9 @@ function renderPreRace(session) {
 
     // 2. drivers + cars
     grid.innerHTML = session.drivers.map(driver => `
-        <div class="rc-driver-item">
-            <span class="rc-driver-name">${driver.name}</span>
-            <span class="rc-driver-car">${driver.carNumber}</span>
+        <div class="compact-driver-item">
+            <span class="compact-driver-name">${driver.name}</span>
+            <span class="compact-driver-car">${driver.carNumber}</span>
         </div>
     `).join('');
 }
