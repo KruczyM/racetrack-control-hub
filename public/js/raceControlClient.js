@@ -42,8 +42,8 @@ function updateUI(state, data){
         startSession: document.getElementById("start-session"),
         ongoing: document.getElementById("race-ongoing"),
         endSession: document.getElementById("end-session"),
-        logoutBtn: document.getElementById("logout-btn"),
         startBtn: document.getElementById("start-race-btn"),
+        finishOverlay: document.getElementById("finish-race-overlay"),
         noNext: document.getElementById("no-next-race"),
         errorMsg: document.getElementById("error-message")
     };
@@ -54,7 +54,6 @@ function updateUI(state, data){
     //Show only needed ones = remove hidden
     if (state === 'PRE') {
         elements.startSession?.classList.remove("hidden");
-        elements.logoutBtn?.classList.remove("hidden");
         elements.startBtn?.classList.remove("hidden");
     } 
     else if (state === 'RACE') {
@@ -63,6 +62,10 @@ function updateUI(state, data){
             updateControlButtons(data.raceMode);
         }
     } 
+    else if (state === 'MODAL'){
+        elements.ongoing?.classList.remove("hidden"); 
+        elements.finishOverlay?.classList.remove("hidden");
+    }
     else if (state === 'END') {
         elements.endSession?.classList.remove("hidden");
     }
@@ -129,7 +132,14 @@ function setActionListeners(){
         const mode = btn.dataset.mode; //get mode if there is one
 
         if (action === "race:mode-change") {
-            socket.emit(action, { mode: mode }); // object to payload
+            socket.emit(action, { mode: mode });
+         } // object to payload
+        else if (action === "race:mode-modal") {
+            if (mode === "finish") {
+                updateUI('MODAL');
+            } else {
+                updateUI('RACE');
+            }
         } else {
             socket.emit(action);
         }
