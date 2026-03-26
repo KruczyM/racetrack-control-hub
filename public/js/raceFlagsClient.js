@@ -1,4 +1,3 @@
-const flagSelect = document.querySelector("#flag-select");
 const flagDisplay = document.querySelector("#flag-display");
 const fullscreenToggle = document.querySelector("#fullscreen-toggle");
 const view = document.body.dataset.view;
@@ -18,7 +17,6 @@ socket.on("connect", () => {
 socket.on("race-flags:state", (state) => {
     console.log(state);
     let value = state.raceMode;
-    flagSelect.value = value;
     renderFlag(value);
 });
 
@@ -41,9 +39,6 @@ async function toggleFullscreen() {
   await document.documentElement.requestFullscreen();
 }
 
-flagSelect.addEventListener("change", (event) => {
-  renderFlag(event.target.value);
-});
 
 if (fullscreenToggle) {
     fullscreenToggle.addEventListener("click", async () => {
@@ -55,4 +50,4 @@ if (fullscreenToggle) {
     });
 }
 
-renderFlag(flagSelect.value);
+
