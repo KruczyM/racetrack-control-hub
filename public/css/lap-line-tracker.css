@@ -11,7 +11,7 @@
 
 html, body { height: 100%; margin: 0; background: var(--tracker-bg); color: var(--tracker-text); }
 
-#login-container, .lap-line-tracker-page {
+.lap-line-tracker-page {
   min-height: 100vh;
   padding: 1rem;
 }
@@ -33,41 +33,6 @@ html, body { height: 100%; margin: 0; background: var(--tracker-bg); color: var(
   backdrop-filter: blur(12px);
 }
 
-#login-container > div {
-  display: flex;
-  gap: 0.75rem;
-  padding: 1rem;
-}
-
-#access-key,
-#login-btn,
-#logout-btn,
-.car-button {
-  font: inherit;
-}
-
-#access-key,
-#login-btn,
-#logout-btn {
-  border: 1px solid var(--tracker-border);
-  border-radius: 0.9rem;
-  padding: 0.95rem 1rem;
-}
-
-#access-key {
-  flex: 1;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--tracker-text);
-}
-
-#login-btn,
-#logout-btn {
-  background: var(--tracker-accent);
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 #error-message {
   margin: 0;
   min-height: 1.25rem;
@@ -79,38 +44,6 @@ html, body { height: 100%; margin: 0; background: var(--tracker-bg); color: var(
   flex-direction: column;
   gap: 1rem;
   height: 100vh;
-}
-
-.tracker-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-h1,
-.session-status {
-  margin: 0;
-}
-
-h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-}
-
-.session-status {
-  padding: 0.75rem 1rem;
-  border: 1px solid rgba(240, 184, 78, 0.45);
-  border-radius: 999px;
-  background: rgba(240, 184, 78, 0.14);
-  color: var(--tracker-muted);
-  font-weight: 700;
 }
 
 .tracker-layout {
@@ -168,20 +101,17 @@ h1 {
   line-height: 1;
 }
 
-[data-session-state="active"] .session-status,
 .car-button.is-active {
   border-color: rgba(41, 194, 117, 0.45);
   background: rgba(41, 194, 117, 0.14);
   color: var(--tracker-text);
 }
 
-[data-session-state="disabled"] .session-status,
 .car-button:disabled {
   border-color: rgba(240, 184, 78, 0.45);
   background: rgba(240, 184, 78, 0.14);
 }
 
-[data-session-state="ended"] .session-status,
 [data-session-state="ended"] .car-button {
   border-color: rgba(222, 91, 109, 0.42);
   background: rgba(222, 91, 109, 0.12);

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lap Line Tracker</title>
   <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/main.css" />
   <link rel="stylesheet" href="/css/lap-line-tracker.css" />
 </head>
 <body data-role="lap-line-tracker">
@@ -18,10 +19,8 @@
 
   <div class="lap-line-tracker-page" id="display-view" data-session-state="disabled" style="display: none;">
     <header class="tracker-topbar">
-      <div>
-        <h1>Lap-line Tracker</h1>
-      </div>
-      <div class="topbar-actions">
+      <div class="top-bar-inner">
+        <h1 class="page-title" >Lap-line Tracker</h1>
         <div class="session-status" id="session-status-badge" aria-live="polite">Waiting for session</div>
         <button id="logout-btn" type="button" onclick="logout()">Logout</button>
       </div>
