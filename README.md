@@ -74,6 +74,44 @@ To test interfaces on external networks, we utilize ngrok. The active link will 
 
 ---
 
+## User Guide
+
+### Accessing the System
+When the server is running, open your browser at `localhost:3000` (or use the provided **ngrok** URL). You will see the main navigation page. We recommend opening all **seven views** in separate windows (or devices) to observe the real-time synchronization.
+
+* **Optimization Note:** *Race Control* is designed for mobile use, while the *Lap-Line Tracker* is optimized for tablets.
+
+---
+
+### 1. Preparing the Sessions
+* **Initial State:** Before any data is entered, the **Leaderboard** will remain empty as no races have been completed.
+* **Registration:** Start by adding sessions and drivers via the **Front Desk**. 
+* **Instant Updates:** Notice how the **Race Control** and **Session Status** interfaces update immediately as you add drivers.
+* **Batch Testing:** Add at least **two sessions** to see how the "Proceed to Paddock" messaging functions between heats.
+
+### 2. Starting the Race
+Open the **Race Control** interface and press the **Start Race** button. Watch how the following updates happen simultaneously across all screens:
+* The **Countdown Timer** begins.
+* The **Flag Display** activates (defaulting to Green/Safe).
+* The **Leaderboard** switches to active race mode.
+* The **Lap-Line Tracker** generates tracking buttons for every registered car.
+
+### 3. During the Race
+* **Tracking Laps:** Use the **Lap-Line Tracker** to record crossings. Standings and lap times on the **Leaderboard** update the moment a button is pressed.
+* **Safety Status:** Toggle race flags (**Safe / Hazard / Danger**) in **Race Control**. The **Flag Display** and **Leaderboard** will change instantly for all viewers.
+
+### 4. Finishing the Race
+* **Secure Finish:** To prevent accidental race terminations, clicking **Finish Race** in the Race Control interface will trigger a **confirmation pop-up**.
+* **End Results:** Once confirmed, the timer stops and the **Flag Display** updates to the checkered flag. The **Lap-Line Tracker** remains active for any cars still on their final lap.
+* **Paddock Transition:** Press **End Session** to send the "Proceed to Paddock" alert to the **Session Status** view. This clears the tracking buttons and prepares the system for the next heat.
+
+### 5. Managing the Event Flow
+* As you progress, the **Race Control** interface will automatically display details for the next upcoming session.
+* Once the final session is underway, the system will update to show that there are **"No upcoming sessions"** remaining.
+
+
+---
+
 ## Requirements
 
 - Node.js: Version 18.x (LTS) or newer is required for ES Module (import) support.
