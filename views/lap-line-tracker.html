@@ -12,7 +12,7 @@
   <div id="login-container">
     <div>
       <input id="access-key" type="password" placeholder="Access key" />
-      <button id="login-btn" type="button" onclick="loginHandler('lap-line-tracker')">Login</button>
+      <button id="login-btn" type="button" onclick="loginHandler('lap-line-tracker',() => lapLineTrackerClient.init())">Login</button>
     </div>
     <p id="error-message"></p>
   </div>

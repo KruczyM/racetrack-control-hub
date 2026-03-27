@@ -1,11 +1,52 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>LeaderBoard</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/leader-board.css" />
 </head>
-<body data-view="leaderboard">
+<body class="leaderboard-page" data-view="leaderboard">
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <h1 class="page-title">LeaderBoard</h1>
+
+            <div class="leaderboard-topbar">
+                <div class="leaderboard-chip">
+                    <span class="leaderboard-chip-label">Timer</span>
+                    <span id="leaderboard-timer" class="leaderboard-chip-value"></span>
+                </div>
+
+                <div class="leaderboard-chip leaderboard-chip--flag" id="flag-color">
+                    <span class="leaderboard-chip-label">Flag</span>
+                    <span id="leaderboard-flag" class="leaderboard-chip-value"></span>
+                </div>
+
+                <button id="fullscreen-btn" class="fullscreen-toggle" type="button">Fullscreen</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="leaderboard-layout">
+        <section class="panel leaderboard-panel">
+            <div class="leaderboard-grid-head">
+                <span class="leaderboard-col-driver">Driver</span>
+                <span class="leaderboard-col-car">Car</span>
+                <span class="leaderboard-col-laps">Laps</span>
+                <span class="leaderboard-col-best-lap">Best lap</span>
+            </div>
+
+            <div id="leaderboard-rows" class="leaderboard-rows">
+ 
+            </div>
+
+            <p id="leaderboard-empty-state" class="empty-state leaderboard-empty-state hidden">
+                Waiting for leaderboard data.
+            </p>
+        </section>
+    </main>
+
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/leaderboardClient.js"></script>
 </body>

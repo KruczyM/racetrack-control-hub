@@ -1,5 +1,5 @@
 import { state } from "../raceService/raceState.js";
-import { emitRaceControlState, emitFrontDeskState, emitLapTrackerState, emitNextRaceState, emitRaceCountdownState } from "./serverEvents.js";
+import { emitRaceControlState, emitFrontDeskState, emitLapTrackerState, emitNextRaceState, emitRaceCountdownState, emitLeaderboardState } from "./serverEvents.js";
 import { startNewRace, endSession, finishRace, updateRaceMode } from '../raceService/raceService.js';
 import { startRaceTimerInterval } from '../raceService/raceCountdownService.js';
 
@@ -14,6 +14,7 @@ export const registerRaceControlEvents = (io, socket) => {
             emitFrontDeskState(io.to("front-desk"));
             emitLapTrackerState(io.to("lap-line-tracker"));
             emitNextRaceState(io.to("next-race"));
+            emitLeaderboardState(io.to("leaderboard"));
             io.to("race-flags").emit("race-flags:state", { raceMode: state.raceControl.raceMode });
             io.emit("race:started", { session: result.session });
              emitRaceCountdownState(io.to("race-countdown"));
@@ -39,6 +40,7 @@ export const registerRaceControlEvents = (io, socket) => {
         emitLapTrackerState(io.to("lap-line-tracker"));
         emitNextRaceState(io.to("next-race"));
          emitRaceCountdownState(io.to("race-countdown"));
+         emitLeaderboardState(io.to("leaderboard"));
         io.to("race-flags").emit("race-flags:state", { raceMode: mode });
         } else {
             socket.emit("race:error", { message: result.error });
@@ -53,6 +55,7 @@ export const registerRaceControlEvents = (io, socket) => {
             emitLapTrackerState(io.to("lap-line-tracker"));
             emitNextRaceState(io.to("next-race"));
             emitRaceCountdownState(io.to("race-countdown"));
+            emitLeaderboardState(io.to("leaderboard"));
             io.to("race-flags").emit("race-flags:state", { raceMode: state.raceControl.raceMode });
         } else {
             socket.emit("race:error", { message: result.error });
