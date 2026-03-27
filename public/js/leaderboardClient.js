@@ -86,6 +86,19 @@ function formatTime(timeMs) {
   return `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
 }
 
+function formatLapTime(timeMs) {
+  if (timeMs == null) {
+    return "--:--.---";
+  }
+
+  const totalMs = Math.max(0, Math.floor(timeMs));
+  const minutes = Math.floor(totalMs / 60000);
+  const seconds = Math.floor((totalMs % 60000) / 1000);
+  const milliseconds = totalMs % 1000;
+
+  return `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}.${milliseconds.toString().padStart(3, "0")}`;
+}
+
 function createRow(driver, car, laps, bestLap) {
   const row = document.createElement("div");
   row.classList.add("leaderboard-row");
@@ -107,7 +120,7 @@ function createRow(driver, car, laps, bestLap) {
 
   const bestLapCell = document.createElement("span");
   bestLapCell.classList.add("leaderboard-col-best-lap");
-  bestLapCell.textContent = bestLap ? formatTime(bestLap) : "--:--";
+  bestLapCell.textContent = formatLapTime(bestLap);
   row.appendChild(bestLapCell);
 
   return row;
