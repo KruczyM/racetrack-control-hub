@@ -21,6 +21,7 @@
 <header class="top-bar" id="top-bar">
   <div class="top-bar-inner">
     <h1 class="page-title">RaceControl</h1>
+    <div class="session-status" id="session-status-badge" aria-live="polite">Waiting for session</div>
     <button id="logout-btn" type="button">Logout</button>
   </div>
 </header>
@@ -68,10 +69,20 @@
           <button data-action="race:mode-change" data-mode="safe" type="button" class="btn-control" id="safe-btn">Safe</button>
           <button data-action="race:mode-change" data-mode="hazard" type="button" class="btn-control" id="hazard-btn">Hazard</button>
           <button data-action="race:mode-change" data-mode="danger" type="button" class="btn-control" id="danger-btn">Danger</button>
-          <button data-action="race:mode-change" data-mode="finish" type="button" class="btn-control btn-finish" id="finish-btn">Finish</button>
-          </form>
-       
+          <button data-action="race:mode-modal" data-mode="finish" type="button" class="btn-control btn-finish" id="finish-btn">Finish</button>
+        </form>
+
       </section>
+
+      <div class="finish-race-overlay" id="finish-race-overlay">
+        <form class="finish-grid" id="finish-race">
+          <h2>Finish race?</h2>
+          <p>This will stop all timers and lock results.</p>
+          <button data-action="race:mode-modal" data-mode="go-back" type="button" class="btn-control btn-go-back" id="go-back-btn">No, resume to race</button>
+          <button data-action="race:mode-change" data-mode="finish" type="button" class="btn-control finish-confirm-btn" id="finish-confirm-btn">Yes, Finish</button>
+        </form>
+      </div>
+
 
       <section class="end-session hidden" id="end-session">
         <p id="error-message" class="error-text"></p>
