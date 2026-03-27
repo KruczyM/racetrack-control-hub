@@ -39,6 +39,7 @@ function updateUI(state, data){
 
     //Get elements
     const elements = {
+        statusBadge: document.getElementById("session-status-badge"),
         startSession: document.getElementById("start-session"),
         ongoing: document.getElementById("race-ongoing"),
         endSession: document.getElementById("end-session"),
@@ -48,8 +49,16 @@ function updateUI(state, data){
         errorMsg: document.getElementById("error-message")
     };
 
-    // Hide all elements in object
-    Object.values(elements).forEach(el => el?.classList.add("hidden"));
+    setStatusBadge(state, data)
+    
+    // Hide all elements in object but statusBadge
+   Object.entries(elements).forEach(([key, el]) => {
+        if (!el) return; 
+        
+        if (key !== "statusBadge") {
+            el.classList.add("hidden");
+        }
+    });
 
     //Show only needed ones = remove hidden
     if (state === 'PRE') {
@@ -180,4 +189,43 @@ function updateControlButtons(raceMode) {
     } else if (raceMode === 'danger' || raceMode === 'finish') {
         document.getElementById('danger-btn').classList.add('active');
     }
+}
+
+
+ //Updates the visual state of the UI, including the top bar status badge and the global theme via data-attributes.
+function setStatusBadge(state, data){
+    const displayView = document.getElementById("display-view");
+    const badge = document.getElementById("session-status-badge");
+    if (!displayView || !badge) return;
+
+    let sessionState = "disabled"; 
+    if (state === 'RACE' || state === 'MODAL') sessionState = "active";
+    else if (state === 'END') sessionState = "ended";
+    
+    displayView.dataset.sessionState = sessionState;
+
+    let statusText = "Waiting for session";
+    badge.classList.remove("status-live", "status-upcoming", "status-finished");
+
+    if (state === 'PRE' && data.nextSession) {
+        statusText = `Next session: ${data.nextSession.name}`;
+        badge.classList.add("status-upcoming");
+    }
+    else if (state === 'RACE' || state === 'MODAL') {
+        const phase = data?.currentSession?.phase;
+        statusText = phase === "finish"
+        ? "Finish mode"
+        : `Session: ${data?.currentSession?.name} live`;
+        badge.classList.add("status-live");
+    }
+    else if (state === 'END') {
+        statusText = `Session ${data.currentSession.name} finished`;
+        badge.classList.add("status-finished");
+    }
+    else if (state === 'EMPTY') {
+        statusText = "NO UPCOMING RACES";
+        badge.classList.add("status-upcoming");
+    }
+
+    badge.textContent = statusText;
 }
