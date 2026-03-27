@@ -85,7 +85,7 @@ export const endSession = () => {
         return { success: false, error: "Race must be finished before ending the session" };
     }
 
-    state.lastEndedSession = { ...state.currentSession, endedAt: Date.now() };
+    state.lastEndedSession = { ...state.currentSession };
 
     state.currentSession = null;
 

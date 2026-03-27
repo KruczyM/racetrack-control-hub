@@ -4,6 +4,7 @@ class FrontDeskClient {
     currentActiveSessionId = null;
     editingDriverId = null;
     errorAddSession = false;
+    shouldScrollToBottom = false;
 
     // localStorage keys used to restore the selected session and edited driver after refresh
     selectedSessionStorageKey = 'frontDeskSelectedSessionId';
@@ -17,6 +18,13 @@ class FrontDeskClient {
             this.syncEditingDriver();
             this.renderSessions();
             this.renderSessionDetails();
+            if (this.shouldScrollToBottom) {
+                const detailsContainer = document.getElementById('session-detail-content');
+                if (detailsContainer) {
+                    detailsContainer.scrollTop = detailsContainer.scrollHeight;
+                }
+                this.shouldScrollToBottom = false;
+            }
         });
 
         document.getElementById('add-session-btn').addEventListener('click', () => {
@@ -59,6 +67,7 @@ class FrontDeskClient {
                 this.showMessage('add-driver-success', result.message || 'Driver added successfully');
                 driverNameInput.value = '';
                 driverCarInput.value = '';
+                this.shouldScrollToBottom = true;
             });
         });
     };

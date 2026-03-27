@@ -3,8 +3,7 @@ const fullscreenToggle = document.querySelector("#fullscreen-btn");
 const flagText = document.getElementById("leaderboard-flag");
 const flagColor = document.getElementById("flag-color");
 const timer = document.getElementById("leaderboard-timer");
-
-
+const rows = document.getElementById("leaderboard-rows");
 const socket = io({
   auth: {
     publicView: view,
@@ -13,23 +12,37 @@ const socket = io({
 
 
 socket.on("connect", () => {
-    console.log("leaderboard connected");
+  console.log("leaderboard connected");
 });
 
 socket.on("leaderboard:state", (state) => {
   let raceMode = state.raceMode;
-   renderFlag(raceMode);
-    console.log(state);
-    
+  renderFlag(raceMode);
+  console.log(state);
   let currentTimer = state.timer;
-  if (currentTimer.isRunning) {
-    timer.textContent = formatTime(currentTimer.endsAt - Date.now());
-  }else if (currentTimer.remainingTime){
+  if (currentTimer.remainingTime) {
     timer.textContent = formatTime(currentTimer.remainingTime);
-  }else{
+  } else if (currentTimer.isRunning) {
+    timer.textContent = formatTime(currentTimer.endsAt - Date.now());
+  } else {
     timer.textContent = "00:00";
   }
 
+  if (state.currentSession) {
+    rows.replaceChildren();
+    let sortedDrivers = state.currentSession.drivers.sort((a, b) => a.bestLapTime - b.bestLapTime);
+    sortedDrivers.forEach((driver) => {
+      let row = createRow(driver.name, driver.carNumber, driver.lapCount, driver.bestLapTime);
+      rows.appendChild(row);
+    });
+  } else if (!state.currentSession && state.lastEndedSession) {
+    rows.replaceChildren();
+    let sortedDrivers = state.lastEndedSession.drivers.sort((a, b) => a.bestLapTime - b.bestLapTime);
+    sortedDrivers.forEach((driver) => {
+      let row = createRow(driver.name, driver.carNumber, driver.lapCount, driver.bestLapTime);
+      rows.appendChild(row);
+    });
+  }
 
 });
 
@@ -55,13 +68,13 @@ async function toggleFullscreen() {
 
 
 if (fullscreenToggle) {
-    fullscreenToggle.addEventListener("click", async () => {
-      try {
-        await toggleFullscreen();
-      } catch (error) {
-        console.error("Unable to toggle fullscreen", error);
-      }
-    });
+  fullscreenToggle.addEventListener("click", async () => {
+    try {
+      await toggleFullscreen();
+    } catch (error) {
+      console.error("Unable to toggle fullscreen", error);
+    }
+  });
 }
 
 
@@ -74,28 +87,28 @@ function formatTime(timeMs) {
 }
 
 function createRow(driver, car, laps, bestLap) {
-    const row = document.createElement("div");
-    row.classList.add("leaderboard-row");
-    
-    const driverCell = document.createElement("span");
-    driverCell.classList.add("leaderboard-col-driver");
-    driverCell.textContent = driver;
-    row.appendChild(driverCell);
+  const row = document.createElement("div");
+  row.classList.add("leaderboard-row");
 
-    const carCell = document.createElement("span");
-    carCell.classList.add("leaderboard-col-car");
-    carCell.textContent = car;
-    row.appendChild(carCell);
+  const driverCell = document.createElement("span");
+  driverCell.classList.add("leaderboard-col-driver");
+  driverCell.textContent = driver;
+  row.appendChild(driverCell);
 
-    const lapsCell = document.createElement("span");
-    lapsCell.classList.add("leaderboard-col-laps");
-    lapsCell.textContent = laps;
-    row.appendChild(lapsCell);
+  const carCell = document.createElement("span");
+  carCell.classList.add("leaderboard-col-car");
+  carCell.textContent = car;
+  row.appendChild(carCell);
 
-    const bestLapCell = document.createElement("span");
-    bestLapCell.classList.add("leaderboard-col-best-lap");
-    bestLapCell.textContent = bestLap;
-    row.appendChild(bestLapCell);
+  const lapsCell = document.createElement("span");
+  lapsCell.classList.add("leaderboard-col-laps");
+  lapsCell.textContent = laps;
+  row.appendChild(lapsCell);
 
-    return row;
+  const bestLapCell = document.createElement("span");
+  bestLapCell.classList.add("leaderboard-col-best-lap");
+  bestLapCell.textContent = bestLap ? formatTime(bestLap) : "--:--";
+  row.appendChild(bestLapCell);
+
+  return row;
 }
