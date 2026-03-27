@@ -30,15 +30,15 @@ socket.on("leaderboard:state", (state) => {
 
   if (state.currentSession) {
     rows.replaceChildren();
-    let sortedDrivers = state.currentSession.drivers.sort((a, b) => a.bestLapTime - b.bestLapTime);
-    sortedDrivers.forEach((driver) => {
+    let drivers = state.currentSession.drivers;
+    drivers.forEach((driver) => {
       let row = createRow(driver.name, driver.carNumber, driver.lapCount, driver.bestLapTime);
       rows.appendChild(row);
     });
   } else if (!state.currentSession && state.lastEndedSession) {
     rows.replaceChildren();
-    let sortedDrivers = state.lastEndedSession.drivers.sort((a, b) => a.bestLapTime - b.bestLapTime);
-    sortedDrivers.forEach((driver) => {
+    let drivers = state.lastEndedSession.drivers;
+    drivers.forEach((driver) => {
       let row = createRow(driver.name, driver.carNumber, driver.lapCount, driver.bestLapTime);
       rows.appendChild(row);
     });

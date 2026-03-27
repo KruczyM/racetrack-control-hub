@@ -1,5 +1,5 @@
 import { state } from "../raceService/raceState.js";
-
+import { buildLeaderboardSession } from "../raceService/leaderBoardService.js";
 export function emitFrontDeskState(target) {
   target.emit("front-desk:state",{
     upcomingSessions: state.upcomingSessions,
@@ -24,8 +24,8 @@ export function emitLapTrackerState(target) {
 
 export function emitLeaderboardState(target) {
   target.emit("leaderboard:state", {
-    currentSession: state.currentSession,
-    lastEndedSession: state.lastEndedSession,
+    currentSession: buildLeaderboardSession(state.currentSession),
+    lastEndedSession: buildLeaderboardSession(state.lastEndedSession),
     raceMode: state.raceControl.raceMode,
     timer: state.timer,
   });
