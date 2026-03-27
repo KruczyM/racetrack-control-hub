@@ -3,38 +3,6 @@ body[data-role="race-control"] {
   overflow: hidden;
 }
 
-.session-status {
-  padding: 0.75rem 1rem;
-  border: 1px solid rgba(240, 184, 78, 0.45);
-  border-radius: 999px;
-  background: rgba(240, 184, 78, 0.14);
-  color: var(--tracker-muted);
-  font-weight: 700;
-  margin-right: 1rem;
-}
-
-#session-status-badge {
-    margin-left: auto; 
-    margin-right: 0.5rem; 
-}
-
-[data-session-state="active"] .session-status {
-  border-color: rgba(41, 194, 117, 0.45);
-  background: rgba(41, 194, 117, 0.14);
-  color: var(--tracker-text);
-}
-
-[data-session-state="disabled"] .session-status {
-  border-color: rgba(240, 184, 78, 0.45);
-  background: rgba(240, 184, 78, 0.14);
-}
-
-[data-session-state="ended"] .session-status {
-  border-color: rgba(222, 91, 109, 0.42);
-  background: rgba(222, 91, 109, 0.12);
-}
-
-
 .race-control-page {
   height: 100%;
   margin: 0;
