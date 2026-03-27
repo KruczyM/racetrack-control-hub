@@ -4,6 +4,9 @@ const flagText = document.getElementById("leaderboard-flag");
 const flagColor = document.getElementById("flag-color");
 const timer = document.getElementById("leaderboard-timer");
 const rows = document.getElementById("leaderboard-rows");
+const emptyState = document.getElementById("leaderboard-empty-state");
+
+
 const socket = io({
   auth: {
     publicView: view,
@@ -28,21 +31,21 @@ socket.on("leaderboard:state", (state) => {
     timer.textContent = "00:00";
   }
 
-  if (state.currentSession) {
+  const sessionToRender = state.currentSession ?? state.lastEndedSession;
+
+  if (!sessionToRender) {
     rows.replaceChildren();
-    let drivers = state.currentSession.drivers;
-    drivers.forEach((driver) => {
-      let row = createRow(driver.name, driver.carNumber, driver.lapCount, driver.bestLapTime);
-      rows.appendChild(row);
-    });
-  } else if (!state.currentSession && state.lastEndedSession) {
-    rows.replaceChildren();
-    let drivers = state.lastEndedSession.drivers;
-    drivers.forEach((driver) => {
-      let row = createRow(driver.name, driver.carNumber, driver.lapCount, driver.bestLapTime);
-      rows.appendChild(row);
-    });
+    emptyState?.classList.remove("hidden");
+    return;
   }
+
+  emptyState?.classList.add("hidden");
+  rows.replaceChildren();
+
+  sessionToRender.drivers.forEach((driver) => {
+    const row = createRow(driver.name, driver.carNumber, driver.lapCount, driver.bestLapTime);
+    rows.appendChild(row);
+  });
 
 });
 
