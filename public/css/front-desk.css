@@ -76,6 +76,7 @@
 
 .session-card {
   flex: 1;
+  min-width: 0;
   border: 1px solid var(--color-border);
   border-left: 4px solid transparent;
   border-radius: var(--radius-card);
@@ -86,7 +87,7 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
   cursor: pointer;
   letter-spacing: 0.02em;
@@ -115,15 +116,35 @@
 }
 
 .session-card-name {
+  flex: 1;
+  min-width: 0;
+  display: block;
   font-weight: 800;
   font-size: 1rem;
   letter-spacing: 0.01em;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-height: 1.25;
 }
 
 .session-card-meta {
+  flex-shrink: 0;
   color: var(--color-text-muted);
   font-size: 0.92rem;
   white-space: nowrap;
+}
+
+.front-desk-page #detail-session-name {
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  vertical-align: baseline;
 }
 
 .session-edit-input {
@@ -187,6 +208,11 @@
   color: var(--color-text-success-soft);
   font-size: 0.92rem;
   line-height: 1.4;
+}
+
+#add-session-success {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .success-message--inline {

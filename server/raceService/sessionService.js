@@ -9,6 +9,9 @@ export function sessionCreate(sessionName) {
     if (typeof sessionName !== "string") {
         return { success: false, error: "Session name must be a string" };
     }
+    if (sessionName.length > 20) {
+        return { success: false, error: "Session name can't be longer than 20 characters" };
+    }
 
     const newSession = {
         id: Date.now().toString(),
@@ -52,6 +55,10 @@ export function sessionUpdate(sessionId, newName) {
 
     if (normalizedName === session.name) {
         return { success: false, error: "No changes detected" };
+    }
+
+    if (normalizedName.length > 20) {
+        return { success: false, error: "Session name can't be longer than 20 characters" };
     }
 
     const oldName = session.name;
