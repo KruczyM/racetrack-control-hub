@@ -22,6 +22,17 @@ export const recordLapCrossing = (payload) => {
     const referenceCrossingAt = previousCrossingAt ?? currentSession.startedAt ?? crossingAt;
     const lapTime = Math.max(0, crossingAt - referenceCrossingAt);
 
+    const isFinishPhase = currentSession.phase === "finish";
+
+    if (isFinishPhase && driver.finishCrossingRecordedAt) {
+        return {
+            success: false,
+            error: "Car already crossed the finish line after race finish",
+            code: "FINISH_ALREADY_CROSSED",
+        };
+    }
+
+
     driver.lapCount += 1;
     driver.lastCrossingAt = crossingAt;
     driver.lastLapTime = lapTime;
@@ -30,6 +41,10 @@ export const recordLapCrossing = (payload) => {
         driver.bestLapTime = lapTime;
     }
 
+    if (isFinishPhase){
+        driver.finishCrossingRecordedAt = crossingAt;
+    }
+    
     if (!previousCrossingAt) {
         return {
             success: true,

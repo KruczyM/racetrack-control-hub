@@ -1,6 +1,6 @@
 class FrontDeskClient {
     sessionList = [];
-    currentRunnungSession = null;
+    // currentRunnungSession = null;
     currentActiveSessionId = null;
     editingDriverId = null;
     errorAddSession = false;
@@ -13,7 +13,7 @@ class FrontDeskClient {
     init = () => {
         socket.on('front-desk:state', (state) => {
             this.sessionList = Array.isArray(state.upcomingSessions) ? state.upcomingSessions : [];
-            this.currentRunnungSession = state.currentActiveSession;
+            // this.currentRunnungSession = state.currentActiveSession;
             this.syncSelectedSession();
             this.syncEditingDriver();
             this.renderSessions();
@@ -101,9 +101,9 @@ class FrontDeskClient {
         // Keep the selected session only if it still exists in the current state.
         // Otherwise restore it from localStorage or clear the selection.
         const sessionIds = new Set(this.sessionList.map((session) => session.id));
-        if (this.currentRunnungSession) {
-            sessionIds.add(this.currentRunnungSession.id);
-        }
+        // if (this.currentRunnungSession) {
+        //     sessionIds.add(this.currentRunnungSession.id);
+        // }
         this.currentActiveSessionId = this.resolveSelectedId({
             currentId: this.currentActiveSessionId,
             storedId: this.getStoredValue(this.selectedSessionStorageKey),
@@ -133,9 +133,9 @@ class FrontDeskClient {
     };
 
     getActiveSession = () => {
-        if (this.currentRunnungSession?.id === this.currentActiveSessionId && this.currentActiveSessionId !== null) {
-            return this.currentRunnungSession;
-        }
+        // if (this.currentRunnungSession?.id === this.currentActiveSessionId && this.currentActiveSessionId !== null) {
+        //     return this.currentRunnungSession;
+        // }
 
         return this.sessionList.find(
             (session) => session.id === this.currentActiveSessionId
@@ -197,6 +197,8 @@ class FrontDeskClient {
         let spanName = document.createElement('span');
         spanName.className = 'session-card-name';
         spanName.innerText = session.name;
+        spanName.title = session.name;
+        button.title = session.name;
         button.appendChild(spanName);
 
         let spanAmount = document.createElement('span');
@@ -299,7 +301,7 @@ class FrontDeskClient {
     renderSessions = () => {
         const emptyState = document.getElementById('sessions-empty-state');
         const ulSession = document.getElementById('session-list');
-        const isEmpty = this.sessionList.length === 0 && this.currentRunnungSession === null;
+        const isEmpty = this.sessionList.length === 0 // && this.currentRunnungSession === null;
 
         emptyState.classList.toggle('hidden', !isEmpty);
         ulSession.replaceChildren();
@@ -308,9 +310,9 @@ class FrontDeskClient {
             return;
         }
 
-        if (this.currentRunnungSession) {
-            this.renderSessionCard(this.currentRunnungSession);
-        }
+        // if (this.currentRunnungSession) {
+        //     this.renderSessionCard(this.currentRunnungSession);
+        // }
 
         this.sessionList.forEach((session) => {
             this.renderSessionCard(session, { removable: true });

@@ -5,6 +5,7 @@ const flagColor = document.getElementById("flag-color");
 const timer = document.getElementById("leaderboard-timer");
 const rows = document.getElementById("leaderboard-rows");
 const emptyState = document.getElementById("leaderboard-empty-state");
+const sessionName = document.getElementById("leaderboard-session-name");
 
 
 const socket = io({
@@ -34,9 +35,16 @@ socket.on("leaderboard:state", (state) => {
   const sessionToRender = state.currentSession ?? state.lastEndedSession;
 
   if (!sessionToRender) {
+    if (sessionName) {
+      sessionName.textContent = "Waiting for session";
+    }
     rows.replaceChildren();
     emptyState?.classList.remove("hidden");
     return;
+  }
+
+  if (sessionName) {
+    sessionName.textContent = sessionToRender.name || "Unnamed session";
   }
 
   emptyState?.classList.add("hidden");
