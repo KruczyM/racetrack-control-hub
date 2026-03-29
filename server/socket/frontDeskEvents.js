@@ -63,9 +63,7 @@ export const registerSessionEvents = (io, socket) => {
     });
 
     socket.on("session:remove", (payload, ack) => {
-        const isFirstSession = state.upcomingSessions[0]?.id === payload.sessionId;
         const result = sessionRemove(payload);
-
 
         if (!result.success) {
             ack?.({
@@ -85,10 +83,10 @@ export const registerSessionEvents = (io, socket) => {
         });
 
         emitFrontDeskState(io.to("front-desk"));
-        if (isFirstSession ) {
-            emitRaceControlState(io.to("race-control"));
-            emitNextRaceState(io.to("next-race"));
-        }
+        //in every case also raceControl and NextRace need to get whole changed new raceState
+        emitRaceControlState(io.to("race-control"));
+        emitNextRaceState(io.to("next-race"));
+        
     });
 
     socket.on("driver:add", (payload, ack) => {
