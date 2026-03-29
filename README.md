@@ -77,7 +77,7 @@ To test interfaces on external networks, we utilize ngrok. The active link will 
 ## User Guide
 
 ### Accessing the System
-When the server is running, open your browser at `localhost:3000` (or use the provided **ngrok** URL). You will see the main navigation page. We recommend opening all **seven views** in separate windows (or devices) to observe the real-time synchronization.
+When the server is running, open your browser at `localhost:3030` (or use the provided **ngrok** URL). You will see the main navigation page. We recommend opening all **seven views** in separate windows (or devices) to observe the real-time synchronization.
 
 * **Optimization Note:** *Race Control* is designed for mobile use, while the *Lap-Line Tracker* is optimized for tablets.
 

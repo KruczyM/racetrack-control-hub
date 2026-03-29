@@ -284,7 +284,7 @@ export function driverUpdate(sessionId, driverId, newName, newNumber) {
         }
     }
 
-    if (newNumber === driver.carNumber) {
+    if (newNumber === driver.carNumber || newNumber === null || newNumber === undefined) {
         state.upcomingSessions[sessionIndex].drivers[driverIndex].name = newName;
         return { success: true, oldName: driver.name, name: newName, carNumber: newNumber, option: "nameOnly" };
     }
