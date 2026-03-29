@@ -98,6 +98,9 @@ function updateUI(state, data){
 
 //helper that makes listenerst for socket events
 function setSocketListeners(){
+    socket.off("race-control:state"); 
+    socket.off("race:error");
+    
     socket.on("race-control:state", (data) => {
     console.log("RaceControlClient received new data", data);
     if (!data) return;
