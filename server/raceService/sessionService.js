@@ -245,11 +245,7 @@ export function driverRemove(sessionId, driverId) {
 
 export function driverUpdate(sessionId, driverId, newName, newNumber) {
     newName = String(newName).trim();
-    newNumber = parseInt(newNumber);
 
-    if (typeof newNumber !== "number" && !isNaN(newNumber)) {
-        return { success: false, error: "Car number must be a number" };
-    }
     const session = state.upcomingSessions.find(s => s.id === sessionId);
     const sessionIndex = state.upcomingSessions.findIndex(s => s.id === sessionId);
     if (!session) {
@@ -260,6 +256,18 @@ export function driverUpdate(sessionId, driverId, newName, newNumber) {
 
     if (!driver) {
         return { success: false, error: "Driver not found in session" };
+    }
+
+    const rawNewNumber = String(newNumber ?? "").trim();
+
+    if (rawNewNumber === "") {
+        newNumber = driver.carNumber;
+    } else {
+        newNumber = parseInt(rawNewNumber, 10);
+
+        if (Number.isNaN(newNumber)) {
+            return { success: false, error: "Car number must be a number" };
+        }
     }
 
     if (newName === driver.name && newNumber === driver.carNumber) {
