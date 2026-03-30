@@ -5,12 +5,15 @@ class FrontDeskClient {
     editingDriverId = null;
     errorAddSession = false;
     shouldScrollToBottom = false;
+    uiBound = false;
 
     // localStorage keys used to restore the selected session and edited driver after refresh
     selectedSessionStorageKey = 'frontDeskSelectedSessionId';
     editingDriverStorageKey = 'frontDeskEditingDriverId';
 
     init = () => {
+        this.bindUi();
+
         socket.on('front-desk:state', (state) => {
             this.sessionList = Array.isArray(state.upcomingSessions) ? state.upcomingSessions : [];
             // this.currentRunnungSession = state.currentActiveSession;
@@ -26,6 +29,13 @@ class FrontDeskClient {
                 this.shouldScrollToBottom = false;
             }
         });
+
+    };
+
+    bindUi = () => {
+        if (this.uiBound) {
+            return;
+        }
 
         document.getElementById('add-session-btn').addEventListener('click', () => {
             this.clearMessages();
@@ -70,6 +80,8 @@ class FrontDeskClient {
                 this.shouldScrollToBottom = true;
             });
         });
+
+        this.uiBound = true;
     };
 
     getStoredValue = (key) => {

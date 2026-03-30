@@ -88,6 +88,7 @@ async function logout() {
     logoutSocket();
 
     if (pageRole === 'front-desk') {
+        frontDeskClient.clearMessages();
         window.localStorage.removeItem('frontDeskSelectedSessionId');
         window.localStorage.removeItem('frontDeskEditingDriverId');
     }

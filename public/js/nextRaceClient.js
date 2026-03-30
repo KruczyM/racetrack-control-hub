@@ -16,6 +16,9 @@ const nextRaceClient = {
 }
 
 function setSocketListenerNextRace(){
+  
+    socket.off("race-control:state"); 
+    
     socket.on("next-race:state", (data) => {
     console.log("Next race received new data", data);
     if (!data) return;
