@@ -18,9 +18,18 @@ export const recordLapCrossing = (payload) => {
     }
 
     const crossingAt = Date.now();
-    const previousCrossingAt = driver.lastCrossingAt;
-    const referenceCrossingAt = previousCrossingAt ?? currentSession.startedAt ?? crossingAt;
-    const lapTime = Math.max(0, crossingAt - referenceCrossingAt);
+
+    if (!driver.lastCrossingAt) {
+        driver.lastCrossingAt = crossingAt;
+
+        return {
+            success: true,
+            session: currentSession,
+            driver,
+            crossingAt,
+            isFirstCrossing: true,
+        };
+    }
 
     const isFinishPhase = currentSession.phase === "finish";
 
@@ -32,6 +41,7 @@ export const recordLapCrossing = (payload) => {
         };
     }
 
+    const lapTime = Math.max(0,crossingAt - driver.lastCrossingAt);
 
     driver.lapCount += 1;
     driver.lastCrossingAt = crossingAt;
@@ -44,16 +54,7 @@ export const recordLapCrossing = (payload) => {
     if (isFinishPhase){
         driver.finishCrossingRecordedAt = crossingAt;
     }
-    
-    if (!previousCrossingAt) {
-        return {
-            success: true,
-            session: currentSession,
-            driver,
-            crossingAt,
-            isFirstCrossing: true,
-        };
-    }
+
 
     return {
         success: true,
